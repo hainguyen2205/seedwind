@@ -18,6 +18,7 @@ Mỗi ngày người chơi nên có một lựa chọn đáng nghĩ: *thể lự
 | Phím | Tác dụng |
 |---|---|
 | WASD hoặc phím mũi tên | Di chuyển 4 hướng, đi chéo được |
+| M, T | Đổi mùa, đổi thời tiết. Chỉ để xem thử, bỏ khi bước 5 tự đổi theo ngày |
 | 1 đến 9 | Chọn ô trên thanh công cụ |
 | Space | Dùng vật đang cầm lên ô trước mặt |
 | E | Thu hoạch, tương tác: cửa, giường, chủ cửa hàng, thùng bán hàng |
@@ -88,14 +89,14 @@ Một ô đất có thể là: cỏ → đã cuốc → đã gieo. Ô đã cuố
 
 | Mùa | Cây | Mã | Số ngày | Giá hạt | Giá bán | Số vụ mỗi mùa | Lãi mỗi ô mỗi mùa |
 |---|---|---|---|---|---|---|---|
-| Xuân | Cải xanh | `cai_xanh` | 3 | 10 | 20 | 2 | 20 |
-| Xuân | Dâu tây | `dau_tay` | 5 | 25 | 60 | 1 | 35 |
-| Hạ | Rau muống | `rau_muong` | 2 | 12 | 20 | 3 | 24 |
-| Hạ | Dưa hấu | `dua_hau` | 6 | 45 | 110 | 1 | 65 |
-| Thu | Khoai lang | `khoai_lang` | 3 | 18 | 34 | 2 | 32 |
-| Thu | Bí đỏ | `bi_do` | 6 | 55 | 130 | 1 | 75 |
-| Đông | Củ cải trắng | `cu_cai_trang` | 3 | 20 | 38 | 2 | 36 |
-| Đông | Bắp cải | `bap_cai` | 5 | 45 | 95 | 1 | 50 |
+| Xuân | Cải xanh | `mustard_greens` | 3 | 10 | 20 | 2 | 20 |
+| Xuân | Dâu tây | `strawberry` | 5 | 25 | 60 | 1 | 35 |
+| Hạ | Rau muống | `water_spinach` | 2 | 12 | 20 | 3 | 24 |
+| Hạ | Dưa hấu | `watermelon` | 6 | 45 | 110 | 1 | 65 |
+| Thu | Khoai lang | `sweet_potato` | 3 | 18 | 34 | 2 | 32 |
+| Thu | Bí đỏ | `pumpkin` | 6 | 55 | 130 | 1 | 75 |
+| Đông | Củ cải trắng | `daikon` | 3 | 20 | 38 | 2 | 36 |
+| Đông | Bắp cải | `cabbage` | 5 | 45 | 95 | 1 | 50 |
 
 **Ý đồ:** cây nhanh ít vốn, quay vòng được nhưng phải gieo lại nhiều lần. Cây chậm lãi hơn trên mỗi ô
 nhưng cần vốn và phải gieo đầu mùa. Dưa hấu và bí đỏ phải gieo đúng ngày 1.
@@ -157,7 +158,9 @@ Toạ độ tính bằng ô, góc trên bên trái là (0, 0). Đây là bản p
 | Lối ra | 39 | 14 | Có | Trước bước 6 chưa dẫn đi đâu, mép bản đồ chặn lại |
 | Khu trồng | 10–25 | 16–25 | Có | 16 × 10 ô, nơi duy nhất cuốc được |
 | Ao | 29–35 | 18–22 | Không | |
-| Cây to | 14, 20, 27, 33 | 6, 4, 8, 6 | Chỉ chặn ở gốc | Bốn cây, ghép cột và hàng theo thứ tự. Tán che được nhân vật |
+| Cây to, bụi, đá, đồ trang trí | | | Chỉ chặn ở gốc | Vị trí ghi trong `props` của `src/data/areas.ts`. Tán cây che nhân vật thì mờ đi |
+| Cối xay gió | 23 | 12 | Chỉ chặn ở chân | Cánh quay liên tục, lúc nhanh lúc chậm. Ở v1 chỉ để trang trí |
+| Rau mẫu | 11–16 và 19–24 | 17–24 | Có | Chỉ để trang trí, đổi theo mùa, bước 2 thay bằng cây trồng thật |
 
 Khi vào game, nhân vật đứng ở ô (6, 8), nhìn xuống dưới. Màu từng loại ô nằm ở mục "Màu gợi ý cho từng mùa"
 trong `04-hinh-anh-am-thanh.md`, bước 1 dùng màu mùa xuân.

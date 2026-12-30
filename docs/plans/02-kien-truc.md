@@ -51,21 +51,23 @@ seedwind/
 | Thư mục | File của bước 1 |
 |---|---|
 | `src/` | `main.ts` |
-| `src/core/` | `types.ts`, `state.ts`, `movement.ts` |
-| `src/data/` | `areas.ts` |
+| `src/core/` | `types.ts`, `state.ts`, `movement.ts`, `collision.ts`, `rng.ts`, `season.ts` |
+| `src/data/` | `areas.ts`, `props.ts`, `seasons.ts` |
 | `src/input/` | `keyboard.ts` |
-| `src/render/` | `world.ts`, `tiles.ts`, `player.ts`, `camera.ts` |
-| `tests/` | `movement.test.ts` |
+| `src/render/` | `world.ts`, `tiles.ts`, `scenery.ts`, `player.ts`, `wildlife.ts`, `weather.ts`, `effects.ts`, `camera.ts` |
+| `src/render/art/` | `pixels.ts`, `nature.ts`, `buildings.ts`, `windmill.ts`, `snow.ts`, `farmer.ts`: hình pixel vẽ bằng code |
+| `src/ui/` | `SeasonPicker.svelte`: bảng chọn mùa và thời tiết để xem thử |
+| `tests/` | `movement.test.ts`, `season.test.ts` |
 
 ## Kiểu dữ liệu chính
 
 Mẫu TypeScript của Vite có thể bật luật không cho dùng `enum`, nên dùng kiểu hợp (`'a' | 'b'`).
 
 ```ts
-export type Season = 'xuan' | 'ha' | 'thu' | 'dong';
-export type Weather = 'nang' | 'mua' | 'tuyet';
-export type Direction = 'len' | 'xuong' | 'trai' | 'phai';
-export type AreaId = 'nong_trai' | 'lang';
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+export type Weather = 'sunny' | 'rain' | 'snow';
+export type Direction = 'up' | 'down' | 'left' | 'right';
+export type AreaId = 'farm' | 'village';
 
 export interface CropDef {
   id: string;
@@ -87,7 +89,7 @@ export interface SoilTile {
 }
 
 export interface ItemStack {
-  itemId: string;      // ví dụ 'hat_cai_xanh', 'cai_xanh', 'cuoc'
+  itemId: string;      // ví dụ 'mustard_greens_seed', 'mustard_greens', 'hoe'
   count: number;
 }
 
@@ -280,7 +282,7 @@ Mỗi khu là một mục dữ liệu, có đường dẫn bản đồ và danh 
 export interface AreaDef {
   id: AreaId;
   name: string;
-  map: string;                       // 'assets/maps/nong_trai.tmj'
+  map: string;                       // 'assets/maps/farm.tmj'
   exits: { x: number; y: number; to: AreaId; toX: number; toY: number }[];
 }
 ```

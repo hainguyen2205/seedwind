@@ -70,22 +70,22 @@ app.ticker.add((ticker) => {
 
 ### 1c. Bối cảnh nông trại
 
-- [ ] Ghi bản đồ 40 × 30 vào `data/areas.ts` theo mục "Bối cảnh nông trại" trong `01-thiet-ke-game.md`.
-- [ ] Vẽ mỗi loại ô nền một màu: cỏ, đường, nước, đất trồng. Với 1.200 ô thì mỗi ô một đối tượng vẫn ổn.
-- [ ] Vẽ nhà, cây to và hàng rào thành vật thể riêng, không vẽ chung với nền.
-- [ ] Vật ở dưới màn hình che vật ở trên, dùng `sortableChildren` và `zIndex`.
-- [ ] Camera đi theo nhân vật, không lộ ra ngoài mép bản đồ.
+- [x] Ghi bản đồ 40 × 30 vào `data/areas.ts` theo mục "Bối cảnh nông trại" trong `01-thiet-ke-game.md`.
+- [x] Vẽ nền: cỏ, đường, nước, đất trồng. Vẽ sẵn thành một ảnh lớn lúc khởi động, không vẽ lại từng ô mỗi khung hình.
+- [x] Vẽ nhà, cây to và hàng rào thành vật thể riêng, không vẽ chung với nền.
+- [x] Vật ở dưới màn hình che vật ở trên, dùng `sortableChildren` và `zIndex`.
+- [x] Camera đi theo nhân vật, không lộ ra ngoài mép bản đồ.
 
 ### 1d. Hành động nhân vật
 
-- [x] Vẽ nhân vật là một ô vuông vàng 16 × 16, có dấu nhỏ cho biết đang nhìn hướng nào.
+- [x] Vẽ nhân vật 16 × 25 nhìn được 4 hướng, có dáng đi, dáng đứng thở và bụi chân.
 - [x] Ghi lại phím **đang được giữ** bằng một `Set` theo `event.code`. Xoá hết khi cửa sổ mất focus.
 - [x] Viết `core/movement.ts`: di chuyển theo `dt`, khoảng 80 pixel gốc mỗi giây, đi chéo không nhanh hơn đi thẳng.
-- [ ] Va chạm với nước, hàng rào, tường nhà, gốc cây. Hộp va chạm nhỏ hơn hình, chỉ ở chân (10 × 6).
+- [x] Va chạm với nước, hàng rào, tường nhà, gốc cây. Hộp va chạm nhỏ hơn hình, chỉ ở chân (10 × 6).
 - [ ] Viền sáng ở ô trước mặt nhân vật.
 - [ ] Phím 1, 2, 3 chọn cuốc, bình tưới, hạt cải xanh. Space làm động tác của vật đang cầm, E làm động tác nhặt.
 - [ ] Đang làm động tác thì đứng yên, xong mới đi tiếp. Thời lượng ghi ở mục "Hành động nhân vật" trong `01-thiet-ke-game.md`.
-- [ ] Test `movement.ts`: đi chéo đúng tốc độ, không xuyên tường, trượt được dọc tường, không ra ngoài bản đồ.
+- [x] Test `movement.ts`: đi chéo đúng tốc độ, không xuyên tường, trượt được dọc tường, không ra ngoài bản đồ.
 
 **Gợi ý:**
 
@@ -194,16 +194,16 @@ thể lực chạy đúng cả vòng rồi mới làm túi đồ.
 
 - [ ] Thêm đủ 8 loại cây theo bảng trong `01-thiet-ke-game.md`, chưa cần cột giá. Túi có sẵn hạt của cả 8 loại.
 - [ ] Chỉ gieo được cây đúng mùa, sai mùa thì trả về `refused`.
-- [ ] Bảng màu hoặc tileset riêng cho từng mùa, chọn qua dữ liệu trong `data/seasons.ts`.
+- [x] Bảng màu hoặc tileset riêng cho từng mùa, chọn qua dữ liệu trong `data/seasons.ts`.
 - [ ] Sang mùa mới: cây trái mùa héo, có màn hình giới thiệu mùa.
 - [ ] Thời tiết ngẫu nhiên theo seed, ngày đầu luôn nắng, mưa tự tưới cây.
-- [ ] Hiệu ứng: cánh hoa mùa xuân, lá mùa thu, mưa, tuyết.
+- [x] Hiệu ứng: cánh hoa mùa xuân, lá mùa thu, mưa, tuyết. Đang đổi bằng `SeasonPicker.svelte`, bỏ file này khi mùa tự đổi theo ngày.
 - [ ] Tuỳ chọn tắt hiệu ứng trong màn hình tạm dừng.
 - [ ] Test: đổi mùa, sang năm mới, mưa tưới đủ mọi ô.
 
 **Gợi ý:** tạo sẵn khoảng 150 hạt rồi dùng lại. Hạt rơi khỏi màn hình thì đưa về phía trên, đừng tạo mới và huỷ liên tục.
 
-**Hay vấp:** viết `if (season === 'thu')` khắp nơi. Nếu thấy mình viết lần thứ hai, chuyển nó vào `data/seasons.ts`.
+**Hay vấp:** viết `if (season === 'autumn')` khắp nơi. Nếu thấy mình viết lần thứ hai, chuyển nó vào `data/seasons.ts`.
 
 **Xong khi:** chơi trọn 28 ngày, bốn mùa nhìn khác nhau rõ rệt, sang năm 2 không lỗi.
 

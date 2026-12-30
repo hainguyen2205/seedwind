@@ -1,5 +1,7 @@
-export type Direction = "len" | "xuong" | "trai" | "phai";
-export type AreaId = "nong_trai";
+export type Direction = "up" | "down" | "left" | "right";
+export type AreaId = "farm";
+export type Season = "spring" | "summer" | "autumn" | "winter";
+export type Weather = "sunny" | "rain" | "snow";
 
 export interface PlayerState {
     area: AreaId;
@@ -9,5 +11,7 @@ export interface PlayerState {
 }
 
 export interface GameState {
+    season: Season;
+    weather: Weather;
     player: PlayerState;
 }

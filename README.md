@@ -2,7 +2,7 @@
 
 Game nông trại 2D bốn mùa chạy trên trình duyệt, viết bằng TypeScript, PixiJS và Svelte 5.
 
-Dự án mới ở bước 1: nhân vật đi lại được bằng WASD hoặc phím mũi tên, chưa có bản đồ. Kế hoạch nằm trong [docs/plans](docs/plans/00-tong-quan.md), việc đang làm nằm trong [lộ trình](docs/plans/03-lo-trinh.md).
+Dự án mới ở bước 1: đi dạo quanh nông trại bằng WASD hoặc phím mũi tên, đổi mùa bằng phím M và thời tiết bằng phím T, chưa trồng trọt được. Kế hoạch nằm trong [docs/plans](docs/plans/00-tong-quan.md), việc đang làm nằm trong [lộ trình](docs/plans/03-lo-trinh.md).
 
 ## Chạy trên máy
 

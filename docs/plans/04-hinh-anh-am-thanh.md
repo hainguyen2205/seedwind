@@ -7,7 +7,7 @@
 3. **Hình chính thức** (từ bước 5): thay dần từng nhóm. Nhóm nào người chơi nhìn nhiều nhất thì thay trước:
    nhân vật, đất và cây trồng, rồi mới đến nhà cửa và đồ trang trí.
 
-Code gọi hình bằng tên (`cai_xanh_2`), không gọi bằng đường dẫn. Nhờ vậy thay hình không phải sửa code.
+Code gọi hình bằng tên (`mustard_greens_2`), không gọi bằng đường dẫn. Nhờ vậy thay hình không phải sửa code.
 
 ## Quy cách
 

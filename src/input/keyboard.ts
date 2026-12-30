@@ -9,7 +9,7 @@ export const heldKeys = new Set<string>();
 
 export function listenToKeyboard(): void {
     window.addEventListener("keydown", (event) => {
-        // macOS không gửi keyup của phím khác khi đang giữ Cmd, nên phím đó sẽ bị kẹt trong heldKeys.
+        // macOS sends no keyup for other keys while Cmd is held, so they would stay stuck in heldKeys.
         if (event.metaKey) {
             heldKeys.clear();
             return;

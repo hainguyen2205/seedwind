@@ -1,3 +1,5 @@
+import { overlaps } from "./collision";
+import type { Box } from "./collision";
 import type { Direction, PlayerState } from "./types";
 
 export const PLAYER_SPEED = 80;
@@ -8,22 +10,29 @@ export interface MoveInput {
     y: -1 | 0 | 1;
 }
 
-export function movePlayer(player: PlayerState, input: MoveInput, dt: number): void {
+export function movePlayer(player: PlayerState, input: MoveInput, dt: number, obstacles: Box[]): void {
     const directions = pressedDirections(input);
     if (directions.length === 0) return;
 
     const distance = (PLAYER_SPEED * dt) / Math.hypot(input.x, input.y);
-    player.x += input.x * distance;
-    player.y += input.y * distance;
+    const nextX = player.x + input.x * distance;
+    if (!isBlocked(nextX, player.y, obstacles)) player.x = nextX;
+    const nextY = player.y + input.y * distance;
+    if (!isBlocked(player.x, nextY, obstacles)) player.y = nextY;
 
     if (!directions.includes(player.facing)) player.facing = directions[0];
 }
 
+function isBlocked(x: number, y: number, obstacles: Box[]): boolean {
+    const feet = { x: x - FOOT_BOX.width / 2, y: y - FOOT_BOX.height, ...FOOT_BOX };
+    return obstacles.some((obstacle) => overlaps(feet, obstacle));
+}
+
 function pressedDirections(input: MoveInput): Direction[] {
     const directions: Direction[] = [];
-    if (input.x < 0) directions.push("trai");
-    if (input.x > 0) directions.push("phai");
-    if (input.y < 0) directions.push("len");
-    if (input.y > 0) directions.push("xuong");
+    if (input.x < 0) directions.push("left");
+    if (input.x > 0) directions.push("right");
+    if (input.y < 0) directions.push("up");
+    if (input.y > 0) directions.push("down");
     return directions;
 }
