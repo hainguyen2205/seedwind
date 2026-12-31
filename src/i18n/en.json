@@ -1,0 +1,19 @@
+{
+    "areas": {
+        "farm": "Farm",
+        "village": "Village"
+    },
+    "seasonLabel": "Season",
+    "seasons": {
+        "spring": "Spring",
+        "summer": "Summer",
+        "autumn": "Autumn",
+        "winter": "Winter"
+    },
+    "weatherLabel": "Weather",
+    "weathers": {
+        "sunny": "Sunny",
+        "rain": "Rain",
+        "snow": "Snow"
+    }
+}

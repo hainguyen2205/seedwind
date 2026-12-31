@@ -20,6 +20,13 @@ export function listenToKeyboard(): void {
     window.addEventListener("blur", () => heldKeys.clear());
 }
 
+export function onKeyPress(code: string, action: () => void): void {
+    window.addEventListener("keydown", (event) => {
+        const isShortcut = event.metaKey || event.ctrlKey || event.altKey;
+        if (event.code === code && !event.repeat && !isShortcut) action();
+    });
+}
+
 export function readMoveInput(): MoveInput {
     return { x: readAxis(LEFT_KEYS, RIGHT_KEYS), y: readAxis(UP_KEYS, DOWN_KEYS) };
 }

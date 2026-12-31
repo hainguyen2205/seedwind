@@ -1,38 +1,44 @@
 import { Application } from "pixi.js";
-import { mount } from "svelte";
 import "./app.css";
-import { buildObstacles } from "./core/collision";
-import { movePlayer } from "./core/movement";
-import { createState } from "./core/state";
-import { farm } from "./data/areas";
-import { listenToKeyboard, readMoveInput } from "./input/keyboard";
-import { createWorld } from "./render/world";
-import SeasonPicker from "./ui/SeasonPicker.svelte";
+import { createGame } from "./core/game";
+import { farm } from "./data/areas/farm";
+import { village } from "./data/areas/village";
+import { listenToKeyboard, onKeyPress, readMoveInput } from "./input/keyboard";
+import { SCREEN_BACKDROP } from "./render/tokens/light";
+import { createView } from "./view/view";
 
-const MAX_FRAME_SECONDS = 0.1;
+const LONGEST_STEP = 0.1;
+const VILLAGE_HASH = "#village";
 
 const app = new Application();
 await app.init({
-    background: "#5E9F3D",
+    background: SCREEN_BACKDROP,
     resizeTo: window,
     resolution: window.devicePixelRatio,
     autoDensity: true,
-    roundPixels: true,
+    antialias: true,
 });
 document.body.appendChild(app.canvas);
 window.addEventListener("resize", () => {
     app.renderer.resolution = window.devicePixelRatio;
 });
 
-const state = createState();
-const obstacles = buildObstacles(farm);
-const world = createWorld(farm, state);
-app.stage.addChild(world.container);
-listenToKeyboard();
-mount(SeasonPicker, { target: document.body, props: { game: state } });
+const area = window.location.hash === VILLAGE_HASH ? village : farm;
+const game = createGame(area);
+const { state } = game;
+const view = createView(area, state.environment.season, state.player);
+app.stage.addChild(view.container);
 
-app.ticker.add((ticker) => {
-    const dt = Math.min(ticker.deltaMS / 1000, MAX_FRAME_SECONDS);
-    movePlayer(state.player, readMoveInput(), dt, obstacles);
-    world.update(state, app.screen, dt);
+let isWholeMapShown = false;
+listenToKeyboard();
+onKeyPress("KeyB", () => (isWholeMapShown = !isWholeMapShown));
+onKeyPress("KeyM", () => (window.location.hash = area === farm ? VILLAGE_HASH : ""));
+window.addEventListener("hashchange", () => window.location.reload());
+
+let seconds = 0;
+app.ticker.add(({ deltaMS }) => {
+    const dt = Math.min(deltaMS / 1000, LONGEST_STEP);
+    seconds += dt;
+    game.advance(readMoveInput(), dt);
+    view.update({ environment: state.environment, player: state.player, seconds, dt }, app.screen, isWholeMapShown);
 });

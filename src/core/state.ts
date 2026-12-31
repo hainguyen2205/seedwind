@@ -1,14 +1,14 @@
-import { farm, TILE_SIZE } from "../data/areas";
-import type { GameState } from "./types";
+import { farm } from "../data/areas/farm";
+import { TILE_SIZE } from "./grid";
+import type { AreaDef, GameState } from "./types";
 
-export function createState(): GameState {
+export function createState(area: AreaDef = farm): GameState {
     return {
-        season: "spring",
-        weather: "sunny",
+        environment: { season: "spring", weather: "sunny" },
         player: {
-            area: farm.id,
-            x: (farm.start.column + 0.5) * TILE_SIZE,
-            y: (farm.start.row + 0.5) * TILE_SIZE,
+            area: area.id,
+            x: (area.start.column + 0.5) * TILE_SIZE,
+            y: (area.start.row + 0.5) * TILE_SIZE,
             facing: "down",
         },
     };

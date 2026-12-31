@@ -1,49 +1,44 @@
 <script lang="ts">
-    import { changeSeason, seasonAfter, toggleWeather } from "../core/season";
-    import type { GameState, Season } from "../core/types";
+    import { seasonAfter } from "../core/environment";
+    import type { Game } from "../core/game";
     import { SEASON_ORDER, SEASONS } from "../data/seasons";
+    import { i18n } from "../i18n/i18n";
 
-    let { game }: { game: GameState } = $props();
-
-    const WEATHER_NAMES = { sunny: "Nắng", rain: "Mưa", snow: "Tuyết" };
+    let { game }: { game: Game } = $props();
 
     // The game loop owns the state and Svelte cannot see it change, so the picker keeps its own copy to show.
-    const readShown = () => ({ season: game.season, weather: game.weather });
+    const readShown = () => ({ ...game.state.environment });
     let shown = $state(readShown());
     const wetWeather = $derived(SEASONS[shown.season].precipitation);
 
-    function pickSeason(season: Season): void {
-        changeSeason(game, season);
-        shown = readShown();
-    }
+    $effect(() => game.subscribe(() => (shown = readShown())));
 
-    function switchWeather(): void {
-        toggleWeather(game);
-        shown = readShown();
+    function toggleWeather(): void {
+        game.dispatch({ type: "toggleWeather" });
     }
 
     function handleKey(event: KeyboardEvent): void {
         if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-        if (event.code === "KeyM") pickSeason(seasonAfter(game.season));
-        if (event.code === "KeyT") switchWeather();
+        if (event.code === "KeyM") game.dispatch({ type: "changeSeason", season: seasonAfter(shown.season) });
+        if (event.code === "KeyT") toggleWeather();
     }
 </script>
 
 <svelte:window onkeydown={handleKey} />
 
 <div class="picker">
-    <div class="group" role="group" aria-label="Mùa">
+    <div class="group" role="group" aria-label={i18n.text.seasonLabel}>
         {#each SEASON_ORDER as season (season)}
-            <button aria-pressed={shown.season === season} onclick={() => pickSeason(season)}>
-                {SEASONS[season].name}
+            <button aria-pressed={shown.season === season} onclick={() => game.dispatch({ type: "changeSeason", season })}>
+                {i18n.text.seasons[season]}
             </button>
         {/each}
         <kbd>M</kbd>
     </div>
-    <div class="group" role="group" aria-label="Thời tiết">
+    <div class="group" role="group" aria-label={i18n.text.weatherLabel}>
         {#each ["sunny", wetWeather] as const as weather (weather)}
-            <button aria-pressed={shown.weather === weather} onclick={() => shown.weather !== weather && switchWeather()}>
-                {WEATHER_NAMES[weather]}
+            <button aria-pressed={shown.weather === weather} onclick={() => shown.weather !== weather && toggleWeather()}>
+                {i18n.text.weathers[weather]}
             </button>
         {/each}
         <kbd>T</kbd>

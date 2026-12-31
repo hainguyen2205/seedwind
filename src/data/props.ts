@@ -1,30 +1,27 @@
-export type PropKind =
-    | "cherry_tree"
-    | "oak_tree"
-    | "bush"
-    | "rock"
-    | "stump"
-    | "mailbox"
-    | "barrel"
-    | "sign"
-    | "scarecrow"
-    | "windmill";
-
-export interface PropDef {
-    kind: PropKind;
-    column: number;
-    row: number;
-}
+import type { PropKind } from "../core/types";
 
 export const PROP_FOOTPRINT: Record<PropKind, { width: number; height: number }> = {
-    cherry_tree: { width: 10, height: 6 },
-    oak_tree: { width: 10, height: 6 },
-    bush: { width: 16, height: 6 },
-    rock: { width: 12, height: 6 },
-    stump: { width: 12, height: 6 },
+    cherry_tree: { width: 12, height: 7 },
+    oak_tree: { width: 14, height: 8 },
+    pine_tree: { width: 12, height: 7 },
+    bush: { width: 20, height: 7 },
+    rock: { width: 14, height: 7 },
+    stump: { width: 14, height: 7 },
     mailbox: { width: 6, height: 4 },
-    barrel: { width: 12, height: 6 },
-    sign: { width: 10, height: 4 },
+    barrel: { width: 13, height: 7 },
+    sign: { width: 6, height: 4 },
     scarecrow: { width: 6, height: 4 },
-    windmill: { width: 44, height: 22 },
+    hay: { width: 24, height: 10 },
+    cow: { width: 30, height: 9 },
+    chicken: { width: 8, height: 4 },
+    windmill: { width: 68, height: 32 },
+    pinwheel: { width: 4, height: 3 },
+    lamp_post: { width: 6, height: 4 },
+    flower_bed: { width: 36, height: 11 },
+    well: { width: 28, height: 13 },
+    notice_board: { width: 30, height: 5 },
+    fox_pillar: { width: 24, height: 9 },
+    fish_pillar: { width: 24, height: 9 },
+    deer_pillar: { width: 24, height: 9 },
+    owl_pillar: { width: 24, height: 9 },
 };

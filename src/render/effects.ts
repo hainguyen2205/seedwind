@@ -1,7 +1,8 @@
 import { Container, Sprite } from "pixi.js";
 import type { Texture } from "pixi.js";
-import type { TileKind } from "../data/areas";
+import type { TileKind } from "../core/types";
 import { paintTexture, spriteTexture } from "./art/pixels";
+import { between, pick } from "./art/random";
 
 interface Particle {
     sprite: Sprite;
@@ -14,13 +15,19 @@ interface Particle {
     opacity: number;
 }
 
-export type StepSurface = Exclude<TileKind, "grass"> | "snow" | "puddle";
+export type StepSurface = Exclude<TileKind, "grass" | "pasture"> | "snow" | "puddle";
 
 const FOOTPRINT_COLOR = "#A9BCCD";
 const STEP_COLORS: Record<StepSurface, string[]> = {
     path: ["#F6ECD0", "#EBD8A8", "#FFF8E6"],
     soil: ["#C89A62", "#B5824A", "#DDB584"],
     water: ["#BFE6F2"],
+    yard: ["#F6ECD0", "#EBD8A8"],
+    stone: ["#D8D6CC", "#C4C2B8"],
+    plaza: ["#D8D6CC", "#C4C2B8"],
+    stairs: ["#D8D6CC", "#C4C2B8"],
+    cliff: ["#D8D6CC", "#C4C2B8"],
+    bridge: ["#D19A5C", "#B07A45"],
     snow: ["#FFFFFF", "#DCE8F1"],
     puddle: ["#CFE9F5", "#8FBFDC"],
 };
@@ -135,12 +142,4 @@ export function createEffects() {
     }
 
     return { container, footstep, kickUpBits, smoke, splash, update };
-}
-
-export function between(low: number, high: number): number {
-    return low + Math.random() * (high - low);
-}
-
-function pick<T>(items: T[]): T {
-    return items[Math.floor(Math.random() * items.length)];
 }

@@ -1,0 +1,31 @@
+import type { Container } from "pixi.js";
+import type { Environment } from "../../core/types";
+
+const CHANGE_SPEED = 2.2;
+
+export interface View {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+}
+
+export interface WeatherFrame {
+    environment: Environment;
+    view: View;
+    seconds: number;
+    dt: number;
+}
+
+export interface WeatherEffect {
+    container: Container;
+    update(frame: WeatherFrame): void;
+}
+
+export function fadeTo(container: Container, alpha: number, dt: number): void {
+    container.alpha += (alpha - container.alpha) * (1 - Math.exp(-CHANGE_SPEED * dt));
+}
+
+export function wrap(value: number, span: number): number {
+    return ((value % span) + span) % span;
+}

@@ -1,5 +1,5 @@
 import { overlaps } from "./collision";
-import type { Box } from "./collision";
+import type { Box } from "./shapes";
 import type { Direction, PlayerState } from "./types";
 
 export const PLAYER_SPEED = 80;

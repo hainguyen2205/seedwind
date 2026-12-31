@@ -1,11 +1,12 @@
 import { describe, expect, test } from "vitest";
 import { buildObstacles } from "../src/core/collision";
-import type { Box } from "../src/core/collision";
+import { TILE_SIZE } from "../src/core/grid";
 import { FOOT_BOX, movePlayer, PLAYER_SPEED } from "../src/core/movement";
 import type { MoveInput } from "../src/core/movement";
+import type { Box } from "../src/core/shapes";
 import { createState } from "../src/core/state";
 import type { PlayerState } from "../src/core/types";
-import { farm, TILE_SIZE } from "../src/data/areas";
+import { farm } from "../src/data/areas/farm";
 
 function createPlayer(): PlayerState {
     return { area: "farm", x: 0, y: 0, facing: "down" };
@@ -75,7 +76,7 @@ describe("movement", () => {
         for (const input of inputs) {
             const { player } = createState();
             player.x = 20 * TILE_SIZE;
-            player.y = (farm.exit.row + 0.7) * TILE_SIZE;
+            player.y = (farm.exits[0].row + 0.7) * TILE_SIZE;
             for (let i = 0; i < 10; i++) walk(player, input, obstacles);
 
             expect(player.x).toBeGreaterThanOrEqual(0);

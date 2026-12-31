@@ -1,0 +1,9 @@
+export const GUST = { speed: 0.6, lullSpeed: 0.13, lean: 0.22, treeLean: 0.02 };
+export const PLANT_BRUSH = { distance: 11, speed: 10, lean: 0.9 };
+export const SAILS = { speed: 0.35, driftSpeed: 0.2, drift: 0.5 };
+export const GREAT_SAILS = { speed: 0.22, driftSpeed: 0.15, drift: 0.4 };
+export const VANE = { speed: 0.5, turn: 0.3 };
+export const PINWHEEL = { idleSpeed: 0.25, gustSpeed: 2.2 };
+export const CLOUD_DRIFT = { count: 2, speedX: 5, speedY: 0.8 };
+export const GLINT = { tilesPerGlint: 20, twinkleSpeed: 0.6, driftSpeed: 0.25, drift: 2 };
+export const CURRENT = { speed: 0.45, pointsPerRipple: 3 };
