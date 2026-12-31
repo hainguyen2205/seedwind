@@ -20,7 +20,6 @@ function layer(name, message, ...forbiddenImports) {
 
 const NOT_YET_RESTYLED = [
     "src/render/effects.ts",
-    "src/render/characters/*.ts",
     "src/render/map/{butterflies,drifting,pond}.ts",
     "src/render/objects/decor/scarecrow.ts",
     "src/render/weather/{light,rain,snow}.ts",

@@ -79,7 +79,7 @@ Khi nói về hướng thì viết đủ "hướng đông".
 Khi bị buộc dây, nó là đứa giãy đầu tiên. Giờ nó trốn trong thung lũng, và Hồ Gương phẳng lặng vì không còn ai chạy qua mặt nước.
 
 **Lồng Lộng và lời hứa với con thuyền.** Một người đi biển đãi con cá chuồn bữa cơm, nó hứa sẽ đưa người ấy về nhà. Đúng hôm đó nó bị thắt vào dây.
-Con thuyền vẫn nằm trên bãi. Nó nhớ lời hứa ấy, và vì xấu hổ nên không dám vào bờ.
+Con thuyền vẫn neo sát bờ, chưa ra khơi lần nào nữa. Nó nhớ lời hứa ấy, và vì xấu hổ nên không dám vào bờ.
 
 **Xào Xạc và ngàn cái tên.** Mỗi chiếc lá trên gạc hươu là một người từng sống ở Miền Gieo. Lá rơi thì nó nhặt lại.
 Nó không giận chuyện dây trói. Nó buồn vì sau đó không ai kể lại, nên nó ghi nhớ thay cho mọi người.

@@ -11,7 +11,7 @@ interface Flake {
     sprite: Sprite;
     x: number;
     y: number;
-    velocityX: number;
+    carry: number;
     velocityY: number;
     sway: number;
     phase: number;
@@ -22,7 +22,7 @@ export function createFlakes(
     opacity: number,
     countInCloseUp: number,
     textures: Texture[],
-    createMotion: (index: number) => Pick<Flake, "velocityX" | "velocityY" | "sway">,
+    createMotion: (index: number) => Pick<Flake, "carry" | "velocityY" | "sway">,
 ): WeatherEffect {
     const container = new Container();
     container.alpha = 0;
@@ -35,7 +35,7 @@ export function createFlakes(
         flakes.push({ sprite, x: between(0, 5000), y: between(0, 5000), phase: between(0, 6), ...createMotion(index) });
     }
 
-    function update({ environment, view, seconds, dt }: WeatherFrame): void {
+    function update({ environment, wind, view, seconds, dt }: WeatherFrame): void {
         fadeTo(container, environment.weather === weather ? opacity : 0, dt);
         container.visible = container.alpha > 0.01;
         if (!container.visible) return;
@@ -43,8 +43,11 @@ export function createFlakes(
         while (flakes.length < count) addFlake();
         flakes.forEach((flake, index) => {
             flake.sprite.visible = index < count;
-            flake.x += flake.velocityX * dt;
-            flake.y += flake.velocityY * dt;
+            const blown = flake.carry * wind.strength;
+            const slant = (wind.x * blown) / flake.velocityY;
+            flake.x += wind.x * blown * dt;
+            flake.y += (flake.velocityY + wind.y * blown * 0.5) * dt;
+            flake.sprite.skew.x = slant;
             const swayed = flake.x + Math.sin(seconds * 1.4 + flake.phase) * flake.sway;
             flake.sprite.x = wrap(swayed - view.left, view.width + WRAP_MARGIN * 2) - WRAP_MARGIN;
             flake.sprite.y = wrap(flake.y - view.top, view.height + WRAP_MARGIN * 2) - WRAP_MARGIN;

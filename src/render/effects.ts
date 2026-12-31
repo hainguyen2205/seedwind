@@ -30,6 +30,7 @@ const STEP_COLORS: Record<StepSurface, string[]> = {
     stairs: ["#D8D6CC", "#C4C2B8"],
     cliff: ["#D8D6CC", "#C4C2B8"],
     bridge: ["#D19A5C", "#B07A45"],
+    deck: ["#D19A5C", "#B07A45"],
     snow: ["#FFFFFF", "#DCE8F1"],
     puddle: ["#CFE9F5", "#8FBFDC"],
 };

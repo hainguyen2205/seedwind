@@ -15,7 +15,7 @@ Code gọi hình bằng tên (`mustard_greens_2`), không gọi bằng đường
 |---|---|
 | Ô nền | 48 × 48 điểm ảnh, ứng với 16 × 16 đơn vị trong code |
 | Vật thể | 4 điểm ảnh cho mỗi đơn vị, tức 64 điểm ảnh cho một ô |
-| Nhân vật | 64 × 100, điểm neo ở giữa chân |
+| Nhân vật | Khung 104 × 120, người cao 100, điểm neo ở giữa chân |
 | Cây trồng | 64 × 56, điểm neo ở cạnh dưới |
 | Biểu tượng vật phẩm | 64 × 64 |
 | Nhà | Theo tỷ lệ với nhân vật, xem mục "Phong cách chung" |
@@ -29,7 +29,7 @@ Khi gộp tileset, chừa 1 đến 2 pixel lặp lại quanh mỗi ô để trá
 
 | Nhóm | Số lượng | Ghi chú |
 |---|---|---|
-| Nhân vật đi | 16 khung | 4 hướng × 4 khung. Hướng trái có thể lật từ hướng phải, còn 12 khung |
+| Nhân vật đi | 24 khung | 3 hướng × 8 khung, hướng trái lật từ hướng phải. Thêm mỗi hướng một dáng đứng và một dáng chớp mắt |
 | Nhân vật dùng cuốc, bình tưới | 16 khung | 2 dụng cụ × 4 hướng × 2 khung |
 | Đất cuốc | 2 ô | Khô và ướt. Viền tự nối để sau v1 |
 | Cây trồng | 32 hình | 8 loại × 4 giai đoạn |
@@ -96,6 +96,7 @@ Token là các giá trị dùng chung, nằm trong `src/render/tokens/`. Bảng 
 | `scale.ts` | Độ nét khi vẽ, chiều cao nhân vật và chiều cao mọi vật |
 | `ground.ts` | Màu cỏ, đường, ruộng, sân, đồng cỏ, đá lát, nước, theo mùa |
 | `materials.ts` | Gỗ, tường, đá, mái ngói, kính, vải, gỗ sơn, sắt, tuyết |
+| `person.ts`, `clothes.ts` | Màu da, tóc, mắt và màu vải của quần áo |
 | `plants.ts` | Màu lá, hoa, lau, lá súng theo mùa |
 | `crops.ts` | Màu từng loại cây trồng |
 | `animals.ts` | Màu vật nuôi |

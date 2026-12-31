@@ -8,3 +8,4 @@ export const CLOUD_SHADOW = {
 export const WATER_GLINT = { color: "#D6F1FA", alpha: 0.6 };
 export const SCREEN_BACKDROP = "#26352A";
 export const EMPTY_PLOT_OUTLINE = "#5E1F20";
+export const TREE_FADE = { trunk: 0.42, leaves: 0.2 };

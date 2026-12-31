@@ -7,7 +7,18 @@ export interface RoofShades extends GroundShades {
 }
 
 export const WOOD = { outline: "#6B4434", dark: "#8F5F40", base: "#B98455", light: "#DDAE78" };
-export const BARK = { outline: "#4B3432", dark: "#5F4440", base: "#7C5A4C", light: "#A07A62" };
+export interface BarkShades {
+    outline: string;
+    dark: string;
+    base: string;
+    light: string;
+}
+
+export const BARK: BarkShades = { outline: "#4B3432", dark: "#5F4440", base: "#7C5A4C", light: "#A07A62" };
+export const OAK_BARK: BarkShades = { outline: "#5E4438", dark: "#80604D", base: "#A47F60", light: "#CBA37B" };
+export const CHERRY_BARK: BarkShades = { outline: "#5E3F3A", dark: "#84594F", base: "#A97766", light: "#D09C86" };
+export const MAPLE_BARK: BarkShades = { outline: "#594941", dark: "#7E695B", base: "#A48C78", light: "#CBB49C" };
+export const PINE_BARK: BarkShades = { outline: "#5A3B2E", dark: "#7F5742", base: "#A67658", light: "#CC9C78" };
 export const AGED_WOOD = { outline: "#3E2C2A", dark: "#543C36", base: "#6E5044", light: "#8F6B58" };
 export const WALL = { outline: "#8C6E58", deep: "#BDA684", dark: "#DAC6A0", base: "#F1E3C4", light: "#FCF3DC" };
 export const STONE = { outline: "#6C6E7E", dark: "#8E91A0", base: "#B0B2BC", light: "#D2D2D6", deep: "#7A7D8E" };

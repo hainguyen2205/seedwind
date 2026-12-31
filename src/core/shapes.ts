@@ -58,6 +58,26 @@ export function curveThrough(points: PixelPoint[]): PixelPoint[] {
     return curve;
 }
 
+export function distanceToEllipse(box: Box): Distance {
+    const radiusX = box.width / 2;
+    const radiusY = box.height / 2;
+    return (x, y) => (Math.hypot((x - box.x - radiusX) / radiusX, (y - box.y - radiusY) / radiusY) - 1) * Math.min(radiusX, radiusY);
+}
+
+export function distanceBelowLine(points: PixelPoint[]): Distance {
+    return (x, y) => {
+        const reached = points.findIndex((point) => point.x >= x);
+        const next = reached === -1 ? points.length - 1 : Math.max(1, reached);
+        const from = points[next - 1];
+        const to = points[next];
+        const along = Math.min(1, Math.max(0, (x - from.x) / (to.x - from.x)));
+        const ease = along * 0.45 + along * along * (3 - 2 * along) * 0.55;
+        const rise = to.y - from.y;
+        const steepness = (rise * (0.45 + along * (1 - along) * 3.3)) / (to.x - from.x);
+        return (from.y + rise * ease - y) / Math.hypot(1, steepness);
+    };
+}
+
 function catmullRom(before: number, from: number, to: number, after: number, t: number): number {
     const bend = 2 * before - 5 * from + 4 * to - after;
     const twist = 3 * from - before - 3 * to + after;

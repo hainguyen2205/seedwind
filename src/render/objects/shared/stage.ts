@@ -5,6 +5,7 @@ import { SEASONS } from "../../../data/seasons";
 import { brushTexture, dab } from "../../art/brush";
 import { snowCapped } from "../../art/snow";
 import { GROUND_SHADOW } from "../../tokens/light";
+import type { WindFlow } from "./wind";
 
 const SOFT_DISC = 32;
 const SOFT_BOX = { left: 6, right: 6, top: 6, bottom: 6 };
@@ -14,6 +15,7 @@ const SILHOUETTE_STRENGTH = 0.75;
 export interface Frame {
     environment: Environment;
     player: PlayerState;
+    wind: WindFlow;
     seconds: number;
     dt: number;
 }

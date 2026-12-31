@@ -1,6 +1,6 @@
-import { blendAll, distanceToBox, distanceToCurve } from "./shapes";
+import { blendAll, distanceBelowLine, distanceToBox, distanceToCurve, distanceToEllipse } from "./shapes";
 import type { Box, Distance } from "./shapes";
-import type { AreaDef, CurveDef, PixelPoint, PondDef, RiseKind, TileKind, TilePoint, TileRect, UplandDef, ZoneDef } from "./types";
+import type { AreaDef, CurveDef, DeckDef, PixelPoint, PondDef, RiseKind, SeaDef, TileKind, TilePoint, TileRect, UplandDef, ZoneDef } from "./types";
 
 export const TILE_SIZE = 16;
 export const RISE_HEIGHT: Record<RiseKind, number> = { cliff: 30, terrace: 13, ledge: 16 };
@@ -47,6 +47,14 @@ export function plazaDistance(zone: ZoneDef): Distance {
     return distanceToBox(toBox(zone), (Math.min(zone.columns, zone.rows) / 2) * TILE_SIZE);
 }
 
+export function seaDistance({ shore }: SeaDef): Distance {
+    return distanceBelowLine(shore.map(([column, row]) => ({ x: column * TILE_SIZE, y: row * TILE_SIZE })));
+}
+
+function deckDistance(deck: DeckDef): Distance {
+    return deck.look === "round_quay" ? distanceToEllipse(toBox(deck)) : distanceToBox(toBox(deck), 0);
+}
+
 function isInZone(zone: ZoneDef, column: number, row: number): boolean {
     if (!isInside(zone, column, row)) return false;
     return zone.ground !== "plaza" || plazaDistance(zone)((column + 0.5) * TILE_SIZE, (row + 0.5) * TILE_SIZE) < 0;
@@ -78,6 +86,7 @@ interface AreaShapes {
     water: Distance[];
     elevations: Elevation[];
     paths: Distance[];
+    decks: Distance[];
 }
 
 const shapesByArea = new WeakMap<AreaDef, AreaShapes>();
@@ -86,9 +95,10 @@ function shapesOf(area: AreaDef): AreaShapes {
     const known = shapesByArea.get(area);
     if (known) return known;
     const shapes = {
-        water: [...area.ponds.map(pondDistance), ...area.streams.map(curveDistance)],
+        water: [...area.ponds.map(pondDistance), ...area.streams.map(curveDistance), ...(area.sea ? [seaDistance(area.sea)] : [])],
         elevations: createElevations(area),
         paths: area.paths.map(curveDistance),
+        decks: (area.sea?.decks ?? []).map(deckDistance),
     };
     shapesByArea.set(area, shapes);
     return shapes;
@@ -96,7 +106,11 @@ function shapesOf(area: AreaDef): AreaShapes {
 
 export function isWaterAt(area: AreaDef, x: number, y: number, margin = 0): boolean {
     const isOnBridge = area.bridges.some((bridge) => isInside(bridge, Math.floor(x / TILE_SIZE), Math.floor(y / TILE_SIZE)));
-    return !isOnBridge && shapesOf(area).water.some((distance) => distance(x, y) < margin);
+    return !isOnBridge && !isOnDeck(area, x, y) && shapesOf(area).water.some((distance) => distance(x, y) < margin);
+}
+
+function isOnDeck(area: AreaDef, x: number, y: number): boolean {
+    return shapesOf(area).decks.some((distance) => distance(x, y) < 0);
 }
 
 export function elevationsOf(area: AreaDef): Elevation[] {
@@ -123,6 +137,7 @@ export function tileKindAt(area: AreaDef, column: number, row: number): TileKind
     const y = (row + 0.5) * TILE_SIZE;
     if (area.bridges.some((bridge) => isInside(bridge, column, row))) return "bridge";
     if (area.stairs.some((stairs) => isInside(stairs, column, row))) return "stairs";
+    if (isOnDeck(area, x, y)) return "deck";
     if (isWaterAt(area, x, y)) return "water";
     if (slopeAt(area, x, y) === "wall") return "cliff";
     const zone = area.zones.find((candidate) => isInZone(candidate, column, row));

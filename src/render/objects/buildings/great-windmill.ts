@@ -70,10 +70,10 @@ export function addGreatWindmill(stage: Stage, plot: TileRect): Record<string, n
     sails.anchor.set(0.5);
     sails.y = baseY - axleHeight;
     sails.zIndex = baseY + 0.2;
-    stage.animate(({ seconds }) => {
-        const windTurn = seconds * GREAT_SAILS.speed + Math.sin(seconds * GREAT_SAILS.driftSpeed) * GREAT_SAILS.drift;
+    stage.animate(({ wind, seconds }) => {
+        const windTurn = wind.travel * GREAT_SAILS.speed + Math.sin(wind.travel * GREAT_SAILS.driftSpeed) * GREAT_SAILS.drift;
         for (const turning of [sails, sailsShade, sailsShadow]) turning.rotation = windTurn;
-        vane.scale.x = 1 - VANE.turn * (0.5 + 0.5 * Math.sin(seconds * VANE.speed));
+        vane.scale.x = (wind.x || VANE.seenEndOn) * (1 - VANE.turn * (0.5 + 0.5 * Math.sin(seconds * VANE.speed)));
     });
     fadeWhenHidingPlayer(stage, { sprites: [tower, sails, vane], x, baseY, ...SIZE });
     return {};

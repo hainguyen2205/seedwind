@@ -9,6 +9,7 @@ import { createPlayerView } from "./characters/player";
 import { createEffects } from "./effects";
 import { createAreaView } from "./map/area";
 import type { AreaView } from "./map/area";
+import { createWindFlow } from "./objects/shared/wind";
 import { createWeather } from "./weather/weather";
 
 const WORLD_SCALE = 3;
@@ -21,6 +22,7 @@ export function createWorld(area: AreaDef, state: GameState) {
     const veil = new Sprite(Texture.WHITE);
     const layers = { below: new Container(), objects: new Container(), above: new Container() };
     const playerView = createPlayerView(state.player);
+    const blow = createWindFlow(state.environment.wind);
     const stepEffects = createEffects();
     const smokeEffects = createEffects();
     const weather = createWeather(stepEffects.splash);
@@ -70,6 +72,7 @@ export function createWorld(area: AreaDef, state: GameState) {
 
     function update({ environment, player }: GameState, screen: { width: number; height: number }, dt: number): void {
         seconds += dt;
+        const wind = blow(environment.wind, dt);
         backdrop.setSize(screen.width, screen.height);
         veil.setSize(screen.width, screen.height);
         veil.alpha = Math.max(0, veil.alpha - dt / SEASON_FADE_SECONDS);
@@ -80,7 +83,7 @@ export function createWorld(area: AreaDef, state: GameState) {
             for (const chimney of areaView.chimneys) smokeEffects.smoke(chimney.x, chimney.y);
         }
 
-        if (playerView.update(player, dt).stepped) stepOn(player, environment);
+        if (playerView.update(player, wind, dt).stepped) stepOn(player, environment);
         camera.update(player, screen, dt);
 
         const view = {
@@ -89,8 +92,8 @@ export function createWorld(area: AreaDef, state: GameState) {
             width: screen.width / WORLD_SCALE,
             height: screen.height / WORLD_SCALE,
         };
-        weather.update({ environment, view, seconds, dt });
-        areaView.update({ environment, player, seconds, dt });
+        weather.update({ environment, wind, view, seconds, dt });
+        areaView.update({ environment, player, wind, seconds, dt });
         stepEffects.update(dt);
         smokeEffects.update(dt);
     }

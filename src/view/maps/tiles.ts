@@ -14,4 +14,5 @@ export const TILE_COLORS: Record<TileKind, string> = {
     cliff: "#7C7A86",
     stairs: "#D2D2D6",
     bridge: "#B07A45",
+    deck: "#B07A45",
 };

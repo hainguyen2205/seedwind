@@ -9,7 +9,7 @@ const SNOWFLAKE_COUNT = 240;
 export function createSnow(): WeatherEffect {
     return createFlakes("snow", 1, SNOWFLAKE_COUNT, snowflakeTextures(), (index) => {
         const nearness = (index % 3) / 2;
-        return { velocityX: between(-12, -4), velocityY: 16 + nearness * 20 + between(0, 6), sway: between(3, 8) };
+        return { carry: between(4, 12), velocityY: 16 + nearness * 20 + between(0, 6), sway: between(3, 8) };
     });
 }
 

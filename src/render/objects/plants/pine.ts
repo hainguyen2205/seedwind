@@ -1,30 +1,47 @@
 import type { Texture } from "pixi.js";
 import { createRandom } from "../../../core/rng";
 import type { Season } from "../../../core/types";
+import { SEASONS } from "../../../data/seasons";
 import { brushTexture, dab, shape } from "../../art/brush";
 import { createRamp } from "../../art/ramp";
+import { TREE_FADE } from "../../tokens/light";
+import { PINE_BARK } from "../../tokens/materials";
+import { GUST } from "../../tokens/motion";
 import { PINE_NEEDLES } from "../../tokens/plants";
 import { HEIGHT } from "../../tokens/scale";
 import { fadeWhenHidingPlayer } from "../shared/cover";
 import type { PropBuilder } from "../shared/prop";
-import { trunkTexture } from "../shared/trunk";
+import { swayFoliage } from "../shared/swaying";
+import { straightTrunkTexture } from "../shared/trunk";
 
 const SIZE = { width: 54, height: HEIGHT.pine };
-const TRUNK = { thickness: 6.5, height: 24 };
+const TRUNK_THICKNESS = 6.5;
 const TIER_COUNT = 7;
 const NEEDLES_PER_TIER = 110;
 const SHAPES = 3;
+const NEEDLES_ABOVE_GROUND = 10;
 
 export const pineTree: PropBuilder = (stage) => {
-    const trunk = trunkTexture(TRUNK.thickness, TRUNK.height);
+    const trunkTexture = straightTrunkTexture(
+        { shades: PINE_BARK, marks: "upright" },
+        {
+            height: SIZE.height,
+            thickness: TRUNK_THICKNESS,
+            crown: { width: SIZE.width, height: SIZE.height - NEEDLES_ABOVE_GROUND },
+            isSnowy: SEASONS[stage.season].isSnowy,
+        },
+    );
     const shapes = Array.from({ length: SHAPES }, (_, seed) => needlesTexture(stage.season, seed + 1));
     return ({ x, y: baseY }, seed) => {
         stage.castRoundShadow(x + 5, baseY - 1, SIZE.width * 0.42, 7);
-        stage.place(trunk, x, baseY, 1);
+        const trunk = stage.place(trunkTexture, x, baseY, 1);
         const needles = stage.place(shapes[seed % SHAPES], x, baseY);
-        needles.y = baseY - 10;
+        needles.anchor.y = 1 + NEEDLES_ABOVE_GROUND / needles.texture.height;
         needles.zIndex = baseY + 0.1;
-        fadeWhenHidingPlayer(stage, { sprites: [needles], x, baseY, ...SIZE });
+        swayFoliage(stage, [trunk], x, baseY, GUST.treeLean, 0);
+        swayFoliage(stage, [needles], x, baseY, GUST.treeLean);
+        fadeWhenHidingPlayer(stage, { sprites: [trunk], x, baseY, ...SIZE, fadesTo: TREE_FADE.trunk });
+        fadeWhenHidingPlayer(stage, { sprites: [needles], x, baseY, ...SIZE, fadesTo: TREE_FADE.leaves });
     };
 };
 

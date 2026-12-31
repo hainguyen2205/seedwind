@@ -23,13 +23,13 @@ export function createClouds(): WeatherEffect {
         return cloud;
     });
 
-    function update({ environment, view, seconds, dt }: WeatherFrame): void {
+    function update({ environment, wind: { drift }, view, dt }: WeatherFrame): void {
         fadeTo(container, environment.weather === "sunny" ? 1 : 0, dt);
         const spanX = Math.max(SMALLEST_SPAN.width, view.width) + CLOUD_SIZE.width;
         const spanY = Math.max(SMALLEST_SPAN.height, view.height) + CLOUD_SIZE.height;
         clouds.forEach((cloud, index) => {
-            cloud.x = wrap(index * spanX * 0.38 + seconds * CLOUD_DRIFT.speedX, spanX) - CLOUD_SIZE.width - view.left;
-            cloud.y = wrap(index * spanY * 0.27 + 60 + seconds * CLOUD_DRIFT.speedY, spanY) - CLOUD_SIZE.height - view.top;
+            cloud.x = wrap(index * spanX * 0.38 + drift.x * CLOUD_DRIFT.speed, spanX) - CLOUD_SIZE.width - view.left;
+            cloud.y = wrap(index * spanY * 0.27 + 60 + drift.y * CLOUD_DRIFT.speed, spanY) - CLOUD_SIZE.height - view.top;
         });
     }
 

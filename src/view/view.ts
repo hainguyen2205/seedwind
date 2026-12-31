@@ -1,10 +1,11 @@
 import { Container, Graphics, Sprite, Texture } from "pixi.js";
 import { TILE_SIZE } from "../core/grid";
-import type { AreaDef, GameEvent, PlayerState, Season } from "../core/types";
+import type { AreaDef, Environment, GameEvent, PlayerState, Season } from "../core/types";
 import { createCamera } from "../render/camera";
 import { createPlayerView } from "../render/characters/player";
 import { createEffects } from "../render/effects";
 import type { Frame } from "../render/objects/shared/stage";
+import { createWindFlow } from "../render/objects/shared/wind";
 import { GROUND_COLORS } from "../render/tokens/ground";
 import { SEASON_FADE_SECONDS } from "../render/tokens/motion";
 import { createWeather } from "../render/weather/weather";
@@ -19,10 +20,11 @@ interface Screen {
     height: number;
 }
 
-export function createView(area: AreaDef, season: Season, player: PlayerState) {
+export function createView(area: AreaDef, environment: Environment, player: PlayerState) {
     const container = new Container();
     const size = { width: area.columns * TILE_SIZE, height: area.rows * TILE_SIZE };
     const playerView = createPlayerView(player);
+    const blow = createWindFlow(environment.wind);
     const splashes = createEffects();
     const weather = createWeather(splashes.splash);
     const seasonFade = new Sprite(Texture.WHITE);
@@ -39,7 +41,7 @@ export function createView(area: AreaDef, season: Season, player: PlayerState) {
 
     // Painting a season takes a moment, so each one is painted once and kept.
     const paintedSeasons = new Map<Season, SeasonView>();
-    let shown = showSeason(season);
+    let shown = showSeason(environment.season);
 
     function showSeason(season: Season): SeasonView {
         const seasonView = paintedSeasons.get(season) ?? createSeasonView(area, season);
@@ -76,8 +78,9 @@ export function createView(area: AreaDef, season: Season, player: PlayerState) {
         };
     }
 
-    function update(frame: Frame, screen: Screen, isWholeMapShown: boolean): void {
-        playerView.update(frame.player, frame.dt);
+    function update(moment: Omit<Frame, "wind">, screen: Screen, isWholeMapShown: boolean): void {
+        const frame: Frame = { ...moment, wind: blow(moment.environment.wind, moment.dt) };
+        playerView.update(frame.player, frame.wind, frame.dt);
         shown.update(frame);
         if (isWholeMapShown) showWholeMap(screen);
         else {

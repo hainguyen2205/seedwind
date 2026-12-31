@@ -10,7 +10,12 @@
 > - [x] Cách vẽ mềm, theo nét cọ, cho cả bốn mùa.
 > - [x] Khớp câu chuyện: cánh cối gỗ cũ, góc của gió, cây lá đỏ phía bắc, bãi cát phía nam, lá trôi trên sông.
 > - [x] Chia bốn tầng cao thấp: đồi nhà và cối xay, thềm giữa, tầng ruộng và ao, vũng cát.
-> - [ ] Vẽ lại nhân vật, bù nhìn, gà, vịt theo nét mới.
+> - [x] Vẽ lại nhân vật theo nét mới, có khăn đỏ bay theo gió.
+> - [x] Nhân vật nữ và nam, tách riêng người, tóc và từng món đồ để sau này làm thời trang.
+> - [x] Bộ đồ thứ hai cho Hội thả diều, có nút đổi để xem thử.
+> - [x] Gió là trạng thái chung: bốn mức, bốn hướng, cây cỏ và lá bay theo.
+> - [x] Vẽ lại thân cây có cành trong tán, cả cây mờ đi khi che nhân vật.
+> - [ ] Vẽ lại bù nhìn, gà, vịt theo nét mới.
 > - [x] Nối lại đổi mùa và thời tiết trên map mới, có thanh công cụ để xem thử.
 >
 > Làng:
@@ -223,7 +228,7 @@ thể lực chạy đúng cả vòng rồi mới làm túi đồ.
 - [x] Bảng màu hoặc tileset riêng cho từng mùa, ghi trong file của từng vật thể và `render/tokens/`.
 - [ ] Sang mùa mới: cây trái mùa héo, có màn hình giới thiệu mùa.
 - [ ] Thời tiết ngẫu nhiên theo seed, ngày đầu luôn nắng, mưa tự tưới cây.
-- [x] Hiệu ứng: cánh hoa mùa xuân, lá mùa thu, mưa, tuyết. Đang đổi bằng `SeasonPicker.svelte`, bỏ file này khi mùa tự đổi theo ngày.
+- [x] Hiệu ứng: cánh hoa mùa xuân, lá mùa thu, mưa, tuyết. Đang đổi bằng `PreviewBar.svelte`, bỏ phần mùa và thời tiết khi mùa tự đổi theo ngày.
 - [ ] Tuỳ chọn tắt hiệu ứng trong màn hình tạm dừng.
 - [ ] Test: đổi mùa, sang năm mới, mưa tưới đủ mọi ô.
 

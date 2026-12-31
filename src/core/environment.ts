@@ -1,16 +1,23 @@
 import { SEASON_ORDER, SEASONS } from "../data/seasons";
-import type { Environment, GameEvent, Season, Weather } from "./types";
+import type { Environment, GameEvent, Season, Weather, Wind } from "./types";
 
 export function changeSeason(environment: Environment, season: Season): GameEvent[] {
     if (season === environment.season) return [];
     environment.season = season;
     const weather = environment.weather === "sunny" ? "sunny" : SEASONS[season].precipitation;
-    return [{ type: "seasonChanged", season }, ...changeWeather(environment, weather)];
+    return [{ type: "seasonChanged", season }, ...changeWeather(environment, weather), ...changeWind(environment, { from: SEASONS[season].windFrom })];
 }
 
 export function toggleWeather(environment: Environment): GameEvent[] {
     const isSunny = environment.weather === "sunny";
     return changeWeather(environment, isSunny ? SEASONS[environment.season].precipitation : "sunny");
+}
+
+export function changeWind(environment: Environment, change: Partial<Wind>): GameEvent[] {
+    const wind = { ...environment.wind, ...change };
+    if (wind.level === environment.wind.level && wind.from === environment.wind.from) return [];
+    environment.wind = wind;
+    return [{ type: "windChanged", wind }];
 }
 
 export function seasonAfter(season: Season): Season {

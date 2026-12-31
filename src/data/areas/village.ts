@@ -29,7 +29,7 @@ export const village: AreaDef = {
         { rise: "cliff", column: 50.9, row: 11, columns: 3 },
         { rise: "ledge", column: 51.3, row: 31.6, columns: 3 },
     ],
-    bridges: [{ column: 50, row: 23, columns: 6, rows: 3 }],
+    bridges: [{ look: "planks", column: 50, row: 23, columns: 6, rows: 3 }],
     uplands: [
         { rise: "cliff", level: 3, column: -4, row: -4, columns: 25, rows: 10.8 },
         { rise: "cliff", level: 3, column: 19, row: -4, columns: 18, rows: 13 },

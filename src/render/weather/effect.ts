@@ -1,5 +1,6 @@
 import type { Container } from "pixi.js";
 import type { Environment } from "../../core/types";
+import type { WindFlow } from "../objects/shared/wind";
 
 const CHANGE_SPEED = 2.2;
 const CLOSE_UP_AREA = 480 * 300;
@@ -13,6 +14,7 @@ export interface View {
 
 export interface WeatherFrame {
     environment: Environment;
+    wind: WindFlow;
     view: View;
     seconds: number;
     dt: number;

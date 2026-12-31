@@ -1,16 +1,43 @@
 import { toBox } from "../../../core/grid";
-import type { TileRect } from "../../../core/types";
+import type { BridgeDef } from "../../../core/types";
+import { brushTexture, dab } from "../../art/brush";
 import { paintTexture } from "../../art/pixels";
 import type { PixelPainter } from "../../art/pixels";
 import { hash } from "../../art/random";
-import { WOOD } from "../../tokens/materials";
+import { GROUND_COLORS } from "../../tokens/ground";
+import { MOSS, STONE, WOOD } from "../../tokens/materials";
 import { HEIGHT } from "../../tokens/scale";
 import type { Stage } from "../shared/stage";
 
 const PLANK_WIDTH = 5;
 const DECK_THICKNESS = 5;
+const STEPPING_STONE = { spacing: 15, radius: 6.8 };
 
-export function addBridge(stage: Stage, bridge: TileRect): void {
+export function addBridge(stage: Stage, bridge: BridgeDef): void {
+    if (bridge.look === "stepping_stones") addSteppingStones(stage, bridge);
+    else addPlankBridge(stage, bridge);
+}
+
+function addSteppingStones(stage: Stage, bridge: BridgeDef): void {
+    const { x, y, width, height } = toBox(bridge);
+    const { foam } = GROUND_COLORS[stage.season].water;
+    const { spacing, radius } = STEPPING_STONE;
+    const texture = brushTexture(width, height, (brush) => {
+        for (let index = 0; (index + 0.5) * spacing < width; index++) {
+            const stoneX = (index + 0.5) * spacing;
+            const stoneY = height / 2 + (index % 2 ? 2.5 : -2.5);
+            const size = radius - hash(index, 8) * 1.2;
+            dab(brush, stoneX, stoneY + 2.8, size + 1.4, size * 0.62 + 1, foam);
+            dab(brush, stoneX, stoneY + 2, size + 0.4, size * 0.62, STONE.outline);
+            dab(brush, stoneX, stoneY, size, size * 0.6, STONE.base);
+            dab(brush, stoneX - 1.2, stoneY - 0.9, size * 0.66, size * 0.32, STONE.light);
+            dab(brush, stoneX + size * 0.55, stoneY + 1, 1.7, 1, MOSS.base);
+        }
+    });
+    stage.place(stage.withSnow(texture, 0), x + width / 2, y + height).zIndex = 0;
+}
+
+function addPlankBridge(stage: Stage, bridge: BridgeDef): void {
     const { x, y, width, height } = toBox(bridge);
     const centerX = x + width / 2;
     const deck = stage.place(deckTexture(width, height), centerX, y + height + DECK_THICKNESS);

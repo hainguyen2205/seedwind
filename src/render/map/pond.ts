@@ -44,7 +44,7 @@ export function createPond(pond: PondDef, season: Season) {
         spriteTexture(DUCK_ROWS, { o: "#5B4A3F", w: "#FFFDF5", W: "#DDD5C4", e: "#2B1A12", y: "#F2A33D" }),
     );
     duck.anchor.set(0.5, 1);
-    duck.visible = !isFrozen;
+    duck.visible = pond.hasDuck === true && !isFrozen;
     container.addChild(duck);
 
     function update(seconds: number): void {

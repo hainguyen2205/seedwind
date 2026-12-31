@@ -26,7 +26,7 @@ export const farm: AreaDef = {
     waterfalls: [
         { rise: "ledge", column: 57.6, row: 28, columns: 4 },
     ],
-    bridges: [{ column: 56, row: 23, columns: 7, rows: 3 }],
+    bridges: [{ look: "planks", column: 56, row: 23, columns: 7, rows: 3 }],
     uplands: [
         { rise: "cliff", level: 3, column: -4, row: -10, columns: 34.8, rows: 27.6 },
         { rise: "ledge", level: 2, column: -4, row: -10, columns: 43, rows: 34 },
@@ -77,6 +77,7 @@ export const farm: AreaDef = {
             row: 30,
             columns: 14,
             rows: 11,
+            hasDuck: true,
             lilyPads: [{ x: 44, y: 128 }, { x: 60, y: 138 }, { x: 166, y: 44 }, { x: 178, y: 56 }],
             reeds: [{ x: 30, y: 158 }, { x: 42, y: 166 }, { x: 196, y: 156 }, { x: 206, y: 148 }, { x: 8, y: 52 }],
         },

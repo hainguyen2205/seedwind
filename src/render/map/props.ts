@@ -2,6 +2,17 @@ import { bottomCenterOf } from "../../core/grid";
 import type { PropDef, PropKind } from "../../core/types";
 import { chicken } from "../objects/animals/chicken";
 import { cow } from "../objects/animals/cow";
+import { fishRack } from "../objects/coast/fish-rack";
+import { driftwood } from "../objects/coast/driftwood";
+import { duneGrass } from "../objects/coast/dune-grass";
+import { giantConch } from "../objects/coast/giant-conch";
+import { mooringPost } from "../objects/coast/mooring-post";
+import { flyingFish, gull, seaTurtle } from "../objects/coast/sea-life";
+import { boulder, seaRock, seaStack } from "../objects/coast/sea-rock";
+import { shellChimes } from "../objects/coast/shell-chimes";
+import { stoneWings } from "../objects/coast/stone-wings";
+import { tidePools } from "../objects/coast/tide-pools";
+import { windsock } from "../objects/coast/windsock";
 import { barrel } from "../objects/decor/barrel";
 import { cart } from "../objects/decor/cart";
 import { crates } from "../objects/decor/crates";
@@ -19,6 +30,10 @@ import { stuckKite } from "../objects/decor/stuck-kite";
 import { well } from "../objects/decor/well";
 import { windHarp } from "../objects/decor/wind-harp";
 import { windPillar } from "../objects/decor/wind-pillar";
+import { mineCart } from "../objects/mine/mine-cart";
+import { mineEntrance } from "../objects/mine/mine-entrance";
+import { mineLamp } from "../objects/mine/mine-lamp";
+import { saltCrystals } from "../objects/mine/salt-crystals";
 import { bush } from "../objects/plants/bush";
 import { pineTree } from "../objects/plants/pine";
 import { strangeSeed } from "../objects/plants/strange-seed";
@@ -61,6 +76,25 @@ const PROP_BUILDERS: Record<PropKind, PropBuilder> = {
     fallen_pillar: fallenPillar,
     wind_harp: windHarp,
     stuck_kite: stuckKite,
+    mooring_post: mooringPost,
+    fish_rack: fishRack,
+    windsock,
+    sea_rock: seaRock,
+    sea_stack: seaStack,
+    boulder,
+    driftwood,
+    dune_grass: duneGrass,
+    tide_pools: tidePools,
+    shell_chimes: shellChimes,
+    giant_conch: giantConch,
+    stone_wings: stoneWings,
+    flying_fish: flyingFish,
+    sea_turtle: seaTurtle,
+    gull,
+    mine_entrance: mineEntrance,
+    mine_cart: mineCart,
+    mine_lamp: mineLamp,
+    salt_crystals: saltCrystals,
 };
 
 export function addProps(stage: Stage, props: PropDef[]): void {

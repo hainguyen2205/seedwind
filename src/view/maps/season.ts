@@ -5,6 +5,7 @@ import { isDrawn } from "../../render/map/buildings";
 import { createGround } from "../../render/map/ground";
 import { createPond } from "../../render/map/pond";
 import { createCurrent } from "../../render/map/stream";
+import { createSurf } from "../../render/map/surf";
 import { createWaterfall } from "../../render/map/waterfall";
 import type { Frame } from "../../render/objects/shared/stage";
 import { createObjects } from "./objects";
@@ -19,6 +20,7 @@ export function createSeasonView(area: AreaDef, season: Season) {
         ...area.ponds.map((pond) => createPond(pond, season)),
         ...area.streams.map((stream) => createCurrent(stream, season)),
         ...area.waterfalls.map((waterfall) => createWaterfall(waterfall, season)),
+        ...(area.sea ? [createSurf(area, area.sea, season)] : []),
     ];
     const emptyPlots = drawPlots(area.buildings.filter((building) => !isDrawn(building)));
     const ground = new Container();

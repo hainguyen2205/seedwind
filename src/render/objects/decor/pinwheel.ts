@@ -18,10 +18,10 @@ export const pinwheel: PropBuilder = (stage) => {
         const wheel = stage.place(wheels[seed % wheels.length], x, y);
         wheel.anchor.set(0.5);
         wheel.y = y - HEIGHT.pinwheel + 1;
-        const gustAt = createGustMeter(x, y);
+        const gust = createGustMeter(x, y);
         wheel.rotation = seed;
-        stage.animate(({ seconds, dt }) => {
-            wheel.rotation += (PINWHEEL.idleSpeed + gustAt(seconds) * PINWHEEL.gustSpeed) * dt;
+        stage.animate(({ wind, dt }) => {
+            wheel.rotation += (PINWHEEL.idleSpeed * Math.min(1, wind.strength) + gust.power(wind) * PINWHEEL.gustSpeed) * dt;
         });
     };
 };

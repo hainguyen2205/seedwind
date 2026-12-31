@@ -32,3 +32,6 @@ export const HEIGHT = {
 };
 
 export const RUIN = { wall: 70, stub: 28, side: 44 };
+export const STONE_WINGS = { width: 140, height: 222, gap: 14 * 16 };
+export const BOAT = { width: 176, height: 150 };
+export const PERSON_CANVAS = { width: 26, height: 30, ground: 28 };

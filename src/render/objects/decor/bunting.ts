@@ -42,9 +42,9 @@ export function addBunting(stage: Stage, { from, to }: BuntingDef): void {
         const flag = stage.place(flags[index % flags.length], x, baseY);
         flag.anchor.set(0.5, 0);
         flag.y = y - 0.3;
-        const gustAt = createGustMeter(x, y);
-        stage.animate(({ seconds }) => {
-            flag.skew.x = gustAt(seconds) * GUST.lean;
+        const gust = createGustMeter(x, y);
+        stage.animate(({ wind }) => {
+            flag.skew.x = gust.push(wind) * GUST.lean;
         });
     }
 }

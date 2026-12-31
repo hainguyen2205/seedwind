@@ -10,7 +10,7 @@
 | Đồi Gió | Wind Hill | `wind_hill` | 48 × 40 | | Cối xay cổ | v1 |
 | Làng Hội Gió | Windmeet Village | `village` | 64 × 48 | | Cối xay lớn | v1 |
 | Rừng Lá Đỏ | Red Forest | `red_forest` | 60 × 50 | Thu | Cây Sáo | v2 |
-| Bờ Biển | Beach | `beach` | 64 × 36 | Hạ | Thuyền chờ gió | v2 |
+| Bờ Biển | Beach | `beach` | 88 × 36 | Hạ | Thuyền chờ gió | v2 |
 | Thung Lũng Hoa | Flower Valley | `flower_valley` | 56 × 44 | Xuân | Cây Chuông | v3 |
 | Núi Tuyết | Snow Mountain | `snow_mountain` | 50 × 60 | Đông | Cổng Hú | v3 |
 | Phố Cũ | Old Quarter | `old_quarter` | 48 × 40 | | Hàng cối xay cụt cánh | v4 |
@@ -145,8 +145,11 @@ Chữ v1, v2... sau mỗi hoạt động là bản dự kiến có hoạt độn
 - **Vị trí:** toàn bộ rìa nam, nơi thấp nhất. Mép bắc từ tây sang đông có: lối mòn Nông Trại, Sông Lá, đường về Làng, Suối Cối, đường cũ về Phố Cũ (sau này).
   Cần **một cầu gỗ** qua cửa Sông Lá và **một dãy đá** qua cửa Suối Cối.
 - **Bối cảnh:** cảng của Thành Hội Gió từng ở đây. Khi gió mất thì thuyền lớn không ra khơi được nữa.
+- **Ba khu từ tây sang đông:** cửa mỏ dưới chân vách đá và cửa Sông Lá chia hai nhánh; bãi làng chài có cầu gỗ và con thuyền; vịnh của Lồng Lộng.
 - **Địa hình, khí hậu:** bãi cát dài, ghềnh đá, hai cửa sông nước lợ. Ban ngày gió từ biển vào, ban đêm gió từ đất ra, nên thuyền cá đi lúc rạng sáng.
-- **Công trình:** cầu gỗ câu cá, giàn phơi cá, trụ buộc thuyền bằng đá đẽo quá to so với bến nhỏ. **Điểm mốc:** thuyền chờ gió.
+- **Công trình:** cầu gỗ câu cá, giàn phơi cá, trụ buộc thuyền bằng đá đẽo quá to so với bến nhỏ. **Điểm mốc:** thuyền chờ gió, nổi trên mặt nước, ba sợi dây giữ vào trụ đá trên bãi.
+- **Vịnh của Lồng Lộng:** bến đá tròn khắc hình cá chuồn, đôi vây đá khổng lồ bị dây quấn đứng dưới nước, hai giàn chuông vỏ sò và vỏ ốc lớn. Thỉnh thoảng con cá bằng nắng nhảy qua giữa đôi vây.
+- **Mỏ Biển:** mới có cửa hầm ở góc tây. Bên trong sẽ là một map nhỏ riêng, làm sau.
 - **Sinh vật, tài nguyên:** vỏ sò, muối, gỗ dạt, ngọc trai, rong biển. Cua, hải âu, rùa biển vào mùa hạ.
 - **Hoạt động:** nhặt đồ dạt (đổi theo gió và sóng, nhiều hơn sau mưa lớn), câu cá, mời Lồng Lộng (v2).
 - **Vai trò:** cửa ra thế giới bên ngoài. Thứ lạ tới từ biển.

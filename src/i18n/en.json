@@ -1,7 +1,18 @@
 {
     "areas": {
         "farm": "Farm",
-        "village": "Village"
+        "village": "Village",
+        "beach": "Beach"
+    },
+    "genderLabel": "Character",
+    "genders": {
+        "female": "Girl",
+        "male": "Boy"
+    },
+    "outfitLabel": "Clothes",
+    "outfits": {
+        "farm_work": "Farm work",
+        "kite_festival": "Kite festival"
     },
     "seasonLabel": "Season",
     "seasons": {
@@ -15,5 +26,19 @@
         "sunny": "Sunny",
         "rain": "Rain",
         "snow": "Snow"
+    },
+    "windLabel": "Wind",
+    "windLevels": {
+        "calm": "Calm",
+        "gentle": "Gentle",
+        "moderate": "Moderate",
+        "strong": "Strong"
+    },
+    "windFromLabel": "Wind from",
+    "compass": {
+        "north": "North",
+        "east": "East",
+        "south": "South",
+        "west": "West"
     }
 }

@@ -5,6 +5,7 @@ import { createCanvas, toTexture } from "./canvas";
 
 export type Brush = CanvasRenderingContext2D;
 export type Point = [x: number, y: number];
+export type CurveStep = Point | [bendX: number, bendY: number, x: number, y: number];
 
 interface Blade {
     x: number;
@@ -70,6 +71,34 @@ export function shape(brush: Brush, points: [x: number, y: number][], fill: stri
     brush.strokeStyle = outline;
     brush.lineWidth = width;
     brush.stroke();
+}
+
+export function curve(brush: Brush, steps: CurveStep[], width: number, color: string): void {
+    brush.beginPath();
+    traceCurve(brush, steps);
+    brush.strokeStyle = color;
+    brush.lineWidth = width;
+    brush.stroke();
+}
+
+export function curvedShape(brush: Brush, steps: CurveStep[], fill: string | CanvasGradient, outline?: string, width = OUTLINE.object): void {
+    brush.beginPath();
+    traceCurve(brush, steps);
+    brush.closePath();
+    brush.fillStyle = fill;
+    brush.fill();
+    if (!outline) return;
+    brush.strokeStyle = outline;
+    brush.lineWidth = width;
+    brush.stroke();
+}
+
+function traceCurve(brush: Brush, steps: CurveStep[]): void {
+    steps.forEach((step, index) => {
+        if (step.length === 4) brush.quadraticCurveTo(...step);
+        else if (index === 0) brush.moveTo(...step);
+        else brush.lineTo(...step);
+    });
 }
 
 export function sideLight(brush: Brush, left: number, right: number, [light, base, dark]: [string, string, string]): CanvasGradient {

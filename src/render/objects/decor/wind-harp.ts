@@ -22,9 +22,9 @@ export const windHarp: PropBuilder = (stage) => {
         stage.place(frame, x, y, 1);
         const glow = stage.place(singing, x, y, 1);
         glow.zIndex = y + 0.1;
-        const gustAt = createGustMeter(x, y);
-        stage.animate(({ seconds }) => {
-            glow.alpha = gustAt(seconds) * HARP.brightness;
+        const gust = createGustMeter(x, y);
+        stage.animate(({ wind }) => {
+            glow.alpha = Math.min(1, gust.power(wind)) * HARP.brightness;
         });
     };
 };

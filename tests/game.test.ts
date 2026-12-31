@@ -16,10 +16,10 @@ describe("game", () => {
         game.dispatch({ type: "changeSeason", season: "winter" });
 
         expect(game.state.environment.season).toBe("winter");
-        expect(events).toEqual([{ type: "seasonChanged", season: "winter" }]);
+        expect(events).toContainEqual({ type: "seasonChanged", season: "winter" });
     });
 
-    test("reports the weather too when rain turns into snow", () => {
+    test("reports the weather and wind too when rain turns into snow", () => {
         const { game, events } = createRecordedGame();
         game.dispatch({ type: "toggleWeather" });
         events.length = 0;
@@ -29,6 +29,7 @@ describe("game", () => {
         expect(events).toEqual([
             { type: "seasonChanged", season: "winter" },
             { type: "weatherChanged", weather: "snow" },
+            { type: "windChanged", wind: { level: "gentle", from: "north" } },
         ]);
     });
 

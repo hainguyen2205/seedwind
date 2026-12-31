@@ -2,15 +2,16 @@ import { Application } from "pixi.js";
 import { mount } from "svelte";
 import "./app.css";
 import { createGame } from "./core/game";
+import { beach } from "./data/areas/beach";
 import { farm } from "./data/areas/farm";
 import { village } from "./data/areas/village";
 import { listenToKeyboard, onKeyPress, readMoveInput } from "./input/keyboard";
 import { SCREEN_BACKDROP } from "./render/tokens/light";
-import SeasonPicker from "./ui/SeasonPicker.svelte";
+import PreviewBar from "./ui/PreviewBar.svelte";
 import { createView } from "./view/view";
 
 const LONGEST_STEP = 0.1;
-const VILLAGE_HASH = "#village";
+const MAPS = [farm, village, beach];
 
 const app = new Application();
 await app.init({
@@ -25,18 +26,18 @@ window.addEventListener("resize", () => {
     app.renderer.resolution = window.devicePixelRatio;
 });
 
-const area = window.location.hash === VILLAGE_HASH ? village : farm;
+const area = MAPS.find(({ id }) => window.location.hash === `#${id}`) ?? farm;
 const game = createGame(area);
 const { state } = game;
-const view = createView(area, state.environment.season, state.player);
+const view = createView(area, state.environment, state.player);
 app.stage.addChild(view.container);
 game.subscribe(view.handleEvent);
-mount(SeasonPicker, { target: document.body, props: { game } });
+mount(PreviewBar, { target: document.body, props: { game } });
 
 let isWholeMapShown = false;
 listenToKeyboard();
 onKeyPress("KeyB", () => (isWholeMapShown = !isWholeMapShown));
-onKeyPress("KeyM", () => (window.location.hash = area === farm ? VILLAGE_HASH : ""));
+onKeyPress("KeyM", () => (window.location.hash = MAPS[(MAPS.indexOf(area) + 1) % MAPS.length].id));
 window.addEventListener("hashchange", () => window.location.reload());
 
 let seconds = 0;

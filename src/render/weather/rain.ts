@@ -13,7 +13,7 @@ export function createRain(splashOnGround: (x: number, y: number) => void): Weat
     const textures = [raindropTexture("#DDF0FA"), raindropTexture("#A9CDE6")];
     const drops = createFlakes("rain", RAIN_OPACITY, RAINDROP_COUNT, textures, () => {
         const speed = between(300, 380);
-        return { velocityX: -speed / 4, velocityY: speed, sway: 0 };
+        return { carry: speed / 4, velocityY: speed, sway: 0 };
     });
     let splashesDue = 0;
 
@@ -31,6 +31,6 @@ export function createRain(splashOnGround: (x: number, y: number) => void): Weat
 
 function raindropTexture(color: string): Texture {
     return paintTexture(3, 9, (painter) => {
-        for (let y = 0; y < 9; y++) painter.rect(2 - Math.floor(y / 4), y, 1, 1, color);
+        for (let y = 0; y < 9; y++) painter.rect(1, y, 1, 1, color);
     });
 }

@@ -5,7 +5,7 @@ Kiểu đồ họa này được duyệt ngày 31/12/2026. Ảnh chuẩn để �
 
 ![Nông trại mùa xuân](images/chuan-nong-trai-xuan.jpg)
 
-Nhân vật trong ảnh còn là hình cũ, chưa phải chuẩn.
+Nhân vật trong ảnh còn là hình cũ. Hình chuẩn hiện nay nằm ở `src/render/characters/`, màu ở `tokens/person.ts` và `tokens/clothes.ts`.
 
 ## Bộ gồm bốn lớp
 
@@ -29,7 +29,7 @@ Muốn đổi cả game thì sửa token. Muốn vẽ thứ mới thì ghép t�
 | Sáng bên trái, tối bên phải | `sideLight` | `art/brush.ts` |
 | Vật tròn có khối, ví dụ quả, trứng | `roundLight` | `art/brush.ts` |
 | Tán lá | `paintLeaves` | `objects/shared/leaves.ts` |
-| Thân cây | `trunkTexture` | `objects/shared/trunk.ts` |
+| Thân cây có cành, thân cây thông | `branchingTrunkTexture`, `straightTrunkTexture` | `objects/shared/trunk.ts` |
 | Bông hoa | `paintBloom` | `objects/shared/bloom.ts` |
 
 ### Công trình
@@ -52,6 +52,8 @@ Muốn đổi cả game thì sửa token. Muốn vẽ thứ mới thì ghép t�
 | Đồ vật đứng yên, tự có bóng và tuyết | `simpleProp` | `objects/shared/prop.ts` |
 | Bóng tròn, bóng hộp, bóng theo dáng vật | `castRoundShadow`, `castBoxShadow`, `castSilhouette` | `objects/shared/stage.ts` |
 | Cây nhỏ đung đưa theo gió | `plantSwaying` | `objects/shared/swaying.ts` |
+| Tán lá, bụi cây lay theo gió | `swayFoliage` | `objects/shared/swaying.ts` |
+| Lá rụng và bay theo gió | `createShedding` | `objects/shared/shedding.ts` |
 | Mờ đi khi che nhân vật | `fadeWhenHidingPlayer` | `objects/shared/cover.ts` |
 | Nền cỏ, đường, ruộng, sân, đá lát, quảng trường tròn, cát có vỏ sò, vách đá, nước | Tự có khi khai báo map | `map/ground.ts` |
 | Các tầng cao thấp, có vách và bóng đổ | Khai báo `uplands` với `level` và `rise`: `cliff` (vách cao), `ledge` (vách thấp), `terrace` (bệ đá đẽo). Nối bằng `stairs` cùng `rise` | `map/relief.ts` |
@@ -63,7 +65,7 @@ Muốn đổi cả game thì sửa token. Muốn vẽ thứ mới thì ghép t�
 | Dây cờ | Khai báo `buntings`, nối từ cột đèn này sang cột đèn kia | `objects/decor/bunting.ts` |
 | Phế tích | Ghép `ruin_wall`, `ruin_side`, `ruin_stub`, `broken_pillar`, `fallen_pillar` trong `props` | `objects/decor/ruin.ts` |
 | Lá trôi theo dòng nước | `carriesLeaves: true` ở `streams` | `map/stream.ts` |
-| Vật quay hoặc lay theo gió | `createGustMeter` | `objects/shared/wind.ts` |
+| Vật quay hoặc lay theo gió | `createGustMeter`: `power` là độ mạnh, `push` có thêm hướng trái phải | `objects/shared/wind.ts` |
 
 ## Thêm một map
 
@@ -95,6 +97,23 @@ export const crate = simpleProp(1, () =>
     }),
 );
 ```
+
+## Thêm một món đồ hoặc kiểu tóc cho nhân vật
+
+Nhân vật được ghép từ các lớp, vẽ từ sau ra trước: chân và giày, thân áo, quần, tay, khăn, tóc sau, đầu và mặt, tóc trước, mũ.
+Mọi lớp bám vào cùng một bộ khung xương (`characters/skeleton.ts`), nên động tác mới chỉ cần thêm dáng ở đó, quần áo tự đi theo.
+Nữ và nam dùng chung khung, chỉ khác mặt và kiểu tóc ban đầu. Vì vậy mỗi món đồ chỉ vẽ một lần và ai cũng mặc được.
+
+| Muốn thêm | Sửa ở |
+|---|---|
+| Màu khác của món đã có | Thêm tên vào `Outfit` (`core/types.ts`), màu vào `tokens/clothes.ts`, một dòng vào `characters/outfit/wardrobe.ts` |
+| Một món dáng mới | Như trên, thêm một file vẽ trong `characters/outfit/` theo khuôn `Hat`, `Neckwear`, `Top`, `Bottom` hoặc `Shoes` ở `characters/layers.ts` |
+| Một kiểu tóc | Tên vào `HairStyle`, file vẽ trong `characters/hair/`, rồi thêm vào `hair/hair.ts` |
+| Một bộ đồ gồm nhiều món | Tên vào `OutfitSet` (`core/types.ts`), chữ vào `i18n/en.json`, danh sách món vào `OUTFITS` trong `data/appearance.ts` |
+| Bộ đồ lúc bắt đầu | `STARTING_OUTFIT` trong `data/appearance.ts` |
+
+Đặt tên mà chưa vẽ hình thì `npm run check` báo lỗi. Tóc phải vẽ đủ cả đỉnh đầu, vì người chơi có thể bỏ mũ.
+Quần yếm trùm lên áo thì đặt `coversTop: true`, quần để áo buông ra ngoài thì đặt `false`.
 
 ## Thêm một vật phẩm trong túi đồ
 

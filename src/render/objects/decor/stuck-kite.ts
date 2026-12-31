@@ -23,9 +23,9 @@ export const stuckKite: PropBuilder = (stage) => {
         kiteSprite.y = caughtAt;
         kiteSprite.rotation = TILT;
         for (const sprite of [tailSprite, kiteSprite]) sprite.zIndex = y + 0.3;
-        const gustAt = createGustMeter(x, y);
-        stage.animate(({ seconds }) => {
-            tailSprite.skew.x = gustAt(seconds) * GUST.lean;
+        const gust = createGustMeter(x, y);
+        stage.animate(({ wind }) => {
+            tailSprite.skew.x = gust.push(wind) * GUST.lean;
         });
     };
 };

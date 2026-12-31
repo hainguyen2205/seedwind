@@ -71,8 +71,8 @@ function addTower(stage: Stage, x: number, baseY: number): void {
     sails.anchor.set(0.5);
     sails.y = baseY - SAILS_HEIGHT * UNIT_SIZE;
     sails.zIndex = baseY + 0.2;
-    stage.animate(({ seconds }) => {
-        const windTurn = seconds * SAILS.speed + Math.sin(seconds * SAILS.driftSpeed) * SAILS.drift;
+    stage.animate(({ wind: { travel } }) => {
+        const windTurn = travel * SAILS.speed + Math.sin(travel * SAILS.driftSpeed) * SAILS.drift;
         sails.rotation = windTurn;
         sailsShade.rotation = windTurn;
         sailsShadow.rotation = windTurn;

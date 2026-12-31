@@ -38,8 +38,16 @@ export function pathShader(path: GroundShades): Shader {
 }
 
 export function bankPainter({ grass, bankSand }: GroundColors) {
-    const slope = createRamp([bankSand, grass.edge, grass.cool], TONES);
-    const wall = createRamp([BANK_WALL.dark, BANK_WALL.base, bankSand], TONES);
+    return slopingBank([bankSand, grass.edge, grass.cool], [BANK_WALL.dark, BANK_WALL.base, bankSand]);
+}
+
+export function sandBankPainter({ sand, water }: GroundColors) {
+    return slopingBank([sand.edge, sand.dark, sand.base], [water.shallow, water.foam, sand.edge]);
+}
+
+function slopingBank(slopeShades: string[], wallShades: string[]) {
+    const slope = createRamp(slopeShades, TONES);
+    const wall = createRamp(wallShades, TONES);
     return (x: number, y: number, distance: number, distanceAbove: number): string => {
         if (distance > 0) return slope(distance / 5.6);
         return wall(distanceAbove / EDGE.bankHeight + (smoothNoise(x / 2.2, y / 7) - 0.5) * 0.5);

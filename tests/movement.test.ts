@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { startingAppearance } from "../src/core/appearance";
 import { buildObstacles } from "../src/core/collision";
 import { TILE_SIZE } from "../src/core/grid";
 import { FOOT_BOX, movePlayer, PLAYER_SPEED } from "../src/core/movement";
@@ -9,7 +10,7 @@ import type { PlayerState } from "../src/core/types";
 import { farm } from "../src/data/areas/farm";
 
 function createPlayer(): PlayerState {
-    return { area: "farm", x: 0, y: 0, facing: "down" };
+    return { area: "farm", x: 0, y: 0, facing: "down", appearance: startingAppearance("female") };
 }
 
 function walk(player: PlayerState, input: MoveInput, obstacles: Box[]): void {

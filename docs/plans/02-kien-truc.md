@@ -21,9 +21,9 @@ Lợi ích thấy ngay: test luật chơi không cần trình duyệt, và cây 
 > `maps/map.ts` và `maps/tiles.ts` vẽ một map bất kỳ bằng ô màu, để dành phác bố cục các map sau. Bố cục của mỗi map nằm trong `data/areas/`.
 > `maps/plots.ts` vẽ khung cho những công trình chưa có hình.
 > `maps/objects.ts` lấy hình từ `render/objects/`. Phím B đổi giữa nhìn gần theo nhân vật và nhìn cả map.
-> Phím M đổi giữa nông trại và làng để xem thử, bước 6 thay bằng đi qua lối ra.
+> Phím M chuyển lần lượt qua các map để xem thử, bước 6 thay bằng đi qua lối ra.
 > `maps/season.ts` ghép nền và vật thể của một mùa. Mỗi mùa chỉ vẽ một lần rồi giữ lại, nên lần đầu chọn một mùa sẽ khựng khoảng một giây.
-> Thanh `ui/SeasonPicker.svelte` đổi mùa (phím N) và thời tiết (phím T) để xem thử, trước khi có đồng hồ ở bước 5.
+> Thanh `ui/PreviewBar.svelte` đổi mùa (phím N), thời tiết (phím T), mức gió (phím V), hướng gió (phím H), nhân vật nữ, nam (phím G) và bộ đồ (phím O) để xem thử, trước khi có đồng hồ ở bước 5.
 > `render/world.ts` và `render/map/area.ts` tạm chưa nối vào game, sẽ được đưa lại từng phần.
 
 ```
@@ -70,7 +70,7 @@ seedwind/
 | Thư mục | File của bước 1 |
 |---|---|
 | `src/` | `main.ts` |
-| `src/core/` | `types.ts`, `grid.ts`, `game.ts`, `actions.ts`, `state.ts`, `environment.ts`, `movement.ts`, `collision.ts`, `rng.ts` |
+| `src/core/` | `types.ts`, `grid.ts`, `game.ts`, `actions.ts`, `state.ts`, `environment.ts`, `movement.ts`, `collision.ts`, `appearance.ts` (giới tính, tóc, đồ đang mặc), `rng.ts` |
 | `src/data/` | `areas/farm.ts`, `props.ts`, `seasons.ts` |
 | `src/i18n/` | `en.json`, `i18n.ts` |
 | `src/input/` | `keyboard.ts` |
@@ -78,10 +78,10 @@ seedwind/
 | `src/render/map/` | `area.ts` ghép các phần còn lại: `ground.ts` (nền, dùng `shaders.ts` để tô từng loại đất, `shapes.ts` để bo mép, `relief.ts` để vẽ vách và bóng giữa các tầng, `plaza-marks.ts` để vẽ bệ và vạch màu của trụ gió), `buildings.ts`, `props.ts`, `plants.ts`, `meadow.ts` (cỏ cao, hoa dại), `pond.ts`, `stream.ts` (dòng chảy, lá trôi), `waterfall.ts` (thác), `glints.ts` (ánh nước), `butterflies.ts`, `drifting.ts` (cánh hoa, lá bay) |
 | `src/render/objects/` | `plants/` (cây, bụi, hoa, cỏ, cỏ cao, lau, gốc cây, hạt giống lạ), `crops/` (cây trồng, lúa mì), `buildings/` (nhà, cối xay kèm nhà kho, chuồng, rào, cầu, bậc thang), `animals/` (bò, gà), `decor/` (đá, thùng nước, xe kéo, thùng gỗ, cỏ khô, hòm thư, biển, bù nhìn, chong chóng, đèn, luống hoa, giếng, bảng tin, trụ gió, phế tích, đàn gió, diều, dây cờ). Phần dùng chung nằm trong `shared/`, cách dùng ở `06-bo-quy-chuan-hinh-anh.md` |
 | `src/render/weather/` | `weather.ts` ghép các phần còn lại: `clouds.ts`, `light.ts`, `rain.ts`, `snow.ts` |
-| `src/render/characters/` | `player.ts`, `farmer.ts` (hình người nông dân) |
+| `src/render/characters/` | `player.ts` (người chơi trên map), `person.ts` ghép các lớp thành một người, `skeleton.ts` (khung xương và dáng đi), `body.ts` (đầu, mặt, tay), `hair/` (mỗi kiểu tóc một file), `outfit/` (mỗi món đồ một file, danh sách ở `wardrobe.ts`) |
 | `src/render/tokens/` | Màu, ánh sáng, chuyển động, độ chi tiết dùng chung cho mọi map. Quy tắc nằm trong `04-hinh-anh-am-thanh.md` |
 | `src/render/art/` | `brush.ts` (nét cọ mềm cho cây cỏ), `pixels.ts` (vẽ công trình), `canvas.ts`, `ramp.ts` (chuyển màu), `random.ts`, `snow.ts` (phủ tuyết lên một hình) |
-| `src/ui/` | `SeasonPicker.svelte`: bảng chọn mùa và thời tiết để xem thử |
+| `src/ui/` | `PreviewBar.svelte`: bảng chọn mùa, thời tiết và nhân vật để xem thử |
 | `tests/` | `movement.test.ts`, `environment.test.ts`, `game.test.ts` |
 
 ### Thư mục nào được import thư mục nào
@@ -113,6 +113,7 @@ Chỉ `main.ts` thấy tất cả và nối chúng lại.
 | Một map mới | Một file trong `data/areas/`: `paths` và `streams` (đường, sông, là các điểm nối thành đường cong), `bridges`, `uplands` và `stairs` (các tầng đất cao và lối lên; `level` là tầng, `rise` là kiểu vách: `cliff`, `terrace`, `ledge`, `look` là kiểu lối lên), `zones`, `fences`, `ponds`, `woods` (vùng rừng tự mọc cây), `buildings`, `props`, `exits`. Phần nào không có thì để `[]`, không phải viết code vẽ |
 | Một loại nền mới (như bùn) | Tên trong `ZoneGround` (`core/types.ts`), màu trong `tokens/ground.ts`, cách tô trong `ZONE_SHADERS` (`render/map/shaders.ts`) |
 | Một công trình | Tên trong `BuildingKind`, hình trong `render/objects/buildings/`, rồi thêm vào `BUILDERS` ở `render/map/buildings.ts`. Chưa có hình thì map tự vẽ khung giữ chỗ |
+| Một món đồ, một kiểu tóc | Xem mục "Thêm một món đồ hoặc kiểu tóc cho nhân vật" trong `06-bo-quy-chuan-hinh-anh.md` |
 | Luật của một mùa | `data/seasons.ts` |
 | Một hiệu ứng thời tiết | Một file mới trong `render/weather/`, rồi thêm vào danh sách ở `weather.ts` |
 
@@ -120,7 +121,9 @@ Thiếu tên, cỡ va chạm hay hình của một đồ vật thì `npm run che
 
 ### Bối cảnh chung và vật thể
 
-`state.environment` giữ mùa và thời tiết, từ bước 3 thêm ngày giờ. Chỉ hàm trong `core/` được sửa nó.
+`state.environment` giữ mùa, thời tiết và gió, từ bước 3 thêm ngày giờ.
+Gió có mức (`calm`, `gentle`, `moderate`, `strong`) và hướng thổi tới (`from`). Đổi mùa thì gió đổi sang hướng của mùa đó, khai báo ở `windFrom` trong `data/seasons.ts`.
+Phần vẽ không đọc thẳng gió này mà dùng `frame.wind`, đã được làm mượt: gió lặng dần rồi mới đổi hướng. Độ mạnh từng mức nằm ở `WIND` trong `tokens/motion.ts`. Chỉ hàm trong `core/` được sửa nó.
 `game.state` chỉ đọc: gán thẳng vào nó thì `npm run check` báo lỗi. Muốn đổi thì gọi `game.dispatch(...)`,
 muốn biết khi nào đổi thì gọi `game.subscribe(...)`. Riêng việc đi lại chạy mỗi khung hình qua `game.advance(...)`.
 
@@ -188,8 +191,8 @@ export interface GameState {
 }
 
 export type Action =
-  | { type: 'changeSeason'; season: Season } // để xem thử, bỏ cùng SeasonPicker ở bước 5
-  | { type: 'toggleWeather' }                // để xem thử, bỏ cùng SeasonPicker ở bước 5
+  | { type: 'changeSeason'; season: Season } // để xem thử, bỏ cùng PreviewBar ở bước 5
+  | { type: 'toggleWeather' }                // để xem thử, bỏ cùng PreviewBar ở bước 5
   | { type: 'use'; x: number; y: number }
   | { type: 'harvest'; x: number; y: number }
   | { type: 'select'; slot: number }

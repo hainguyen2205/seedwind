@@ -19,7 +19,7 @@ Mỗi ngày người chơi nên có một lựa chọn đáng nghĩ: *thể lự
 |---|---|
 | WASD hoặc phím mũi tên | Di chuyển 4 hướng, đi chéo được |
 | B | Xem cả map. Chỉ để xem thử |
-| M | Đổi giữa Nông Trại và Làng. Chỉ để xem thử, bỏ khi bước 6 đi qua được lối ra |
+| M | Chuyển lần lượt qua các map. Chỉ để xem thử, bỏ khi bước 6 đi qua được lối ra |
 | M, T (đang tạm ngắt) | Đổi mùa, đổi thời tiết. Khi nối lại phải chọn phím khác cho mùa, vì M đang dùng để đổi map |
 | 1 đến 9 | Chọn ô trên thanh công cụ |
 | Space | Dùng vật đang cầm lên ô trước mặt |
