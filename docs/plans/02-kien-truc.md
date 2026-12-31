@@ -17,6 +17,13 @@ Lợi ích thấy ngay: test luật chơi không cần trình duyệt, và cây 
 
 ## Cấu trúc thư mục
 
+> **Đang làm: thiết kế map trước.** `main.ts` hiện vẽ qua `src/view/`: nền map (`render/map/ground.ts`) và những vật thể đã đưa lên map.
+> `maps/map.ts` và `maps/tiles.ts` vẽ một map bất kỳ bằng ô màu, để dành phác bố cục các map sau. Bố cục của mỗi map nằm trong `data/areas/`.
+> `maps/plots.ts` vẽ khung cho những công trình chưa có hình.
+> `maps/objects.ts` lấy hình từ `render/objects/`. Phím B đổi giữa nhìn gần theo nhân vật và nhìn cả map.
+> Phím M đổi giữa nông trại và làng để xem thử, bước 6 thay bằng đi qua lối ra.
+> Phần còn lại của `render/`, cùng `ui/` và `input/`, tạm chưa nối vào game, sẽ được đưa lại từng phần.
+
 ```
 seedwind/
 ├── docs/                 bộ kế hoạch này
@@ -24,17 +31,27 @@ seedwind/
 ├── src/
 │   ├── main.ts           khởi động, nối các phần với nhau
 │   ├── core/             KHÔNG import pixi.js hay svelte
-│   │   ├── types.ts
+│   │   ├── types.ts      mọi kiểu dữ liệu dùng chung, không import gì
+│   │   ├── grid.ts       lưới ô: cỡ ô, ô nào là cỏ, đất, nước
+│   │   ├── game.ts       cửa duy nhất vào core: giữ state, nhận hành động, báo sự kiện
 │   │   ├── state.ts      tạo trạng thái mới
-│   │   ├── actions.ts    cuốc, gieo, tưới, thu hoạch; mua, bán từ bước 7
+│   │   ├── environment.ts    bối cảnh chung: đổi mùa, đổi thời tiết
+│   │   ├── actions.ts    chuyển mỗi hành động tới đúng luật: đổi mùa, cuốc, gieo, tưới, thu hoạch; mua, bán từ bước 7
 │   │   ├── clock.ts      nhịp đồng hồ
 │   │   ├── day.ts        xử lý khi qua ngày
 │   │   ├── inventory.ts
 │   │   ├── movement.ts   di chuyển và va chạm
 │   │   ├── rng.ts        số ngẫu nhiên có seed
 │   │   └── save.ts       lưu, đọc, nâng cấp file lưu
-│   ├── data/             crops.ts, items.ts, seasons.ts, areas.ts
-│   ├── render/           world.ts, tiles.ts, player.ts, camera.ts, effects.ts
+│   ├── data/             crops.ts, items.ts, seasons.ts, props.ts
+│   │   └── areas/        mỗi khu vực một file: farm.ts, village.ts từ bước 6
+│   ├── render/           world.ts ghép các phần dưới đây lại với nhau
+│   │   ├── map/          vẽ một khu vực: mặt đất, ao, chỗ đặt đồ vật và cây nhỏ
+│   │   ├── objects/      chia theo nhóm, mỗi vật thể một file, giữ hình của nó trong cả bốn mùa
+│   │   ├── weather/      mỗi hiệu ứng một file: mưa, tuyết, mây, ánh sáng
+│   │   ├── characters/   người chơi, sau này thêm dân làng
+│   │   └── art/          cọ vẽ và dụng cụ tô màu dùng chung
+│   ├── i18n/             en.json chứa mọi chữ người chơi nhìn thấy, i18n.ts đọc nó
 │   ├── input/            keyboard.ts
 │   └── ui/               Svelte, từ bước 4
 │       ├── App.svelte    chọn cửa sổ nào đang mở
@@ -51,13 +68,70 @@ seedwind/
 | Thư mục | File của bước 1 |
 |---|---|
 | `src/` | `main.ts` |
-| `src/core/` | `types.ts`, `state.ts`, `movement.ts`, `collision.ts`, `rng.ts`, `season.ts` |
-| `src/data/` | `areas.ts`, `props.ts`, `seasons.ts` |
+| `src/core/` | `types.ts`, `grid.ts`, `game.ts`, `actions.ts`, `state.ts`, `environment.ts`, `movement.ts`, `collision.ts`, `rng.ts` |
+| `src/data/` | `areas/farm.ts`, `props.ts`, `seasons.ts` |
+| `src/i18n/` | `en.json`, `i18n.ts` |
 | `src/input/` | `keyboard.ts` |
-| `src/render/` | `world.ts`, `tiles.ts`, `scenery.ts`, `player.ts`, `wildlife.ts`, `weather.ts`, `effects.ts`, `camera.ts` |
-| `src/render/art/` | `pixels.ts`, `nature.ts`, `buildings.ts`, `windmill.ts`, `snow.ts`, `farmer.ts`: hình pixel vẽ bằng code |
+| `src/render/` | `world.ts`, `camera.ts`, `effects.ts` (bụi chân, khói) |
+| `src/render/map/` | `area.ts` ghép các phần còn lại: `ground.ts` (nền, dùng `shaders.ts` để tô từng loại đất và `shapes.ts` để bo mép), `buildings.ts`, `props.ts`, `plants.ts`, `meadow.ts` (cỏ cao, hoa dại), `pond.ts`, `glints.ts` (ánh nước), `butterflies.ts`, `drifting.ts` (cánh hoa, lá bay) |
+| `src/render/objects/` | `plants/` (cây, bụi, hoa, cỏ, lau, gốc cây), `crops/` (cây trồng, lúa mì), `buildings/` (nhà, cối xay, chuồng, rào, cầu, bậc thang), `animals/` (bò, gà), `decor/` (đá, thùng nước, cỏ khô, hòm thư, biển, bù nhìn, chong chóng, đèn, luống hoa, giếng, bảng tin, trụ gió). Phần dùng chung nằm trong `shared/`, cách dùng ở `06-bo-quy-chuan-hinh-anh.md` |
+| `src/render/weather/` | `weather.ts` ghép các phần còn lại: `clouds.ts`, `light.ts`, `rain.ts`, `snow.ts` |
+| `src/render/characters/` | `player.ts`, `farmer.ts` (hình người nông dân) |
+| `src/render/tokens/` | Màu, ánh sáng, chuyển động, độ chi tiết dùng chung cho mọi map. Quy tắc nằm trong `04-hinh-anh-am-thanh.md` |
+| `src/render/art/` | `brush.ts` (nét cọ mềm cho cây cỏ), `pixels.ts` (vẽ công trình), `canvas.ts`, `ramp.ts` (chuyển màu), `random.ts`, `snow.ts` (phủ tuyết lên một hình) |
 | `src/ui/` | `SeasonPicker.svelte`: bảng chọn mùa và thời tiết để xem thử |
-| `tests/` | `movement.test.ts`, `season.test.ts` |
+| `tests/` | `movement.test.ts`, `environment.test.ts`, `game.test.ts` |
+
+### Thư mục nào được import thư mục nào
+
+ESLint kiểm tra bảng này, import sai thì `npm run lint` báo lỗi.
+
+| Thư mục | Được import | Không được import |
+|---|---|---|
+| `core/` | `data/` | `pixi.js`, `svelte`, `render/`, `ui/`, `input/`, `i18n/` |
+| `data/`, `i18n/` | chỉ `core/types.ts` | mọi thư mục khác |
+| `input/` | `core/` | `pixi.js`, `svelte`, `render/`, `ui/`, `i18n/` |
+| `render/` | `core/`, `data/`, `pixi.js` | `svelte`, `ui/`, `input/`, `i18n/` |
+| `view/` | `core/`, `data/`, `render/`, `pixi.js` | `svelte`, `ui/`, `input/`, `i18n/` |
+| `ui/` | `core/`, `data/`, `i18n/`, `svelte` | `pixi.js`, `render/`, `input/` |
+
+Chỉ `main.ts` thấy tất cả và nối chúng lại.
+
+### Muốn thêm gì thì sửa ở đâu
+
+| Muốn thêm | Sửa ở |
+|---|---|
+| Một luật chơi | `core/`, kèm test trong `tests/` |
+| Một hành động của người chơi | `Action` và `GameEvent` trong `core/types.ts`, rồi `core/actions.ts` |
+| Một chữ hiển thị | `i18n/en.json` và `Messages` trong `i18n/i18n.ts` |
+| Một đồ vật | Tên trong `PropKind` (`core/types.ts`), cỡ va chạm trong `data/props.ts`, hình là một file mới trong nhóm phù hợp của `render/objects/`, rồi thêm vào danh sách ở `render/map/props.ts` |
+| Vị trí đồ vật trên bản đồ | File của khu đó trong `data/areas/` |
+| Hình của một vật theo mùa | File của vật đó trong `render/objects/` |
+| Màu, độ đậm bóng, tốc độ gió, mật độ hoa cỏ | `render/tokens/`, đổi một chỗ là mọi map đổi theo |
+| Một map mới | Một file trong `data/areas/`: `paths` và `streams` (đường, sông, là các điểm nối thành đường cong), `bridges`, `uplands` và `stairs` (đất cao có vách đá, chỉ lên được bằng bậc thang), `zones`, `fences`, `ponds`, `woods` (vùng rừng tự mọc cây), `buildings`, `props`, `exits`. Phần nào không có thì để `[]`, không phải viết code vẽ |
+| Một loại nền mới (như cát) | Tên trong `ZoneGround` (`core/types.ts`), màu trong `tokens/ground.ts`, cách tô trong `ZONE_SHADERS` (`render/map/shaders.ts`) |
+| Một công trình | Tên trong `BuildingKind`, hình trong `render/objects/buildings/`, rồi thêm vào `BUILDERS` ở `render/map/buildings.ts`. Chưa có hình thì map tự vẽ khung giữ chỗ |
+| Luật của một mùa | `data/seasons.ts` |
+| Một hiệu ứng thời tiết | Một file mới trong `render/weather/`, rồi thêm vào danh sách ở `weather.ts` |
+
+Thiếu tên, cỡ va chạm hay hình của một đồ vật thì `npm run check` báo lỗi ngay.
+
+### Bối cảnh chung và vật thể
+
+`state.environment` giữ mùa và thời tiết, từ bước 3 thêm ngày giờ. Chỉ hàm trong `core/` được sửa nó.
+`game.state` chỉ đọc: gán thẳng vào nó thì `npm run check` báo lỗi. Muốn đổi thì gọi `game.dispatch(...)`,
+muốn biết khi nào đổi thì gọi `game.subscribe(...)`. Riêng việc đi lại chạy mỗi khung hình qua `game.advance(...)`.
+
+Một vật thể đổi hình theo bối cảnh bằng hai cách:
+
+- **Theo mùa:** hình được vẽ một lần cho mỗi mùa. File của vật có bảng `Record<Season, ...>`, thiếu mùa nào thì báo lỗi kiểu.
+- **Theo thời tiết hoặc thời gian:** gọi `stage.animate(({ environment, seconds }) => ...)`, hàm bên trong chạy mỗi khung hình.
+
+### Chữ hiển thị
+
+Game hiện chỉ có tiếng Anh. Mọi chữ nằm trong `i18n/en.json`, giao diện lấy bằng `i18n.text.seasons[season]`.
+`core/` và `data/` chỉ dùng mã như `'spring'` hay `'no_energy'`, không chứa chữ. Thêm một mã mới mà quên đặt chữ
+thì `npm run check` báo lỗi. Thêm ngôn ngữ mới là thêm một file JSON cùng cấu trúc và cách chọn ngôn ngữ trong `i18n.ts`.
 
 ## Kiểu dữ liệu chính
 
@@ -71,7 +145,6 @@ export type AreaId = 'farm' | 'village';
 
 export interface CropDef {
   id: string;
-  name: string;
   season: Season;
   days: number;        // số ngày được tưới để chín
   stages: number;      // số hình từ lúc gieo đến lúc chín
@@ -93,14 +166,18 @@ export interface ItemStack {
   count: number;
 }
 
-export interface GameState {
-  version: number;
-  seed: number;
+export interface Environment {
   year: number;
   season: Season;
   day: number;         // 1 đến 7
   minutes: number;     // 360 là 06:00, 1440 là 24:00
   weather: Weather;
+}
+
+export interface GameState {
+  version: number;
+  seed: number;
+  environment: Environment;
   energy: number;
   player: { area: AreaId; x: number; y: number; facing: Direction };
   bag: (ItemStack | null)[];
@@ -109,6 +186,8 @@ export interface GameState {
 }
 
 export type Action =
+  | { type: 'changeSeason'; season: Season } // để xem thử, bỏ cùng SeasonPicker ở bước 5
+  | { type: 'toggleWeather' }                // để xem thử, bỏ cùng SeasonPicker ở bước 5
   | { type: 'use'; x: number; y: number }
   | { type: 'harvest'; x: number; y: number }
   | { type: 'select'; slot: number }
@@ -116,6 +195,8 @@ export type Action =
   | { type: 'sleep' };
 
 export type GameEvent =
+  | { type: 'seasonChanged'; season: Season }
+  | { type: 'weatherChanged'; weather: Weather }
   | { type: 'hoed' | 'watered' | 'planted'; x: number; y: number }
   | { type: 'harvested'; x: number; y: number; itemId: string }
   | { type: 'bagChanged' }
@@ -244,10 +325,10 @@ Bốn điều cần nhớ:
 3. Component không tự sửa `view.energy` hay `view.bag`. Muốn đổi thì gửi hành động vào `core/`.
 4. Vị trí nhân vật, camera và hạt mưa không bao giờ vào `$state`.
 
-## Hình pixel nét
+## Độ nét của hình
 
-- Ô gốc 16 × 16 pixel, phóng to số nguyên lần (2, 3 hoặc 4).
-- Đặt chế độ lấy mẫu `nearest` **trước khi** tải ảnh.
+- Ô rộng 16 đơn vị trong code. Vật thể vẽ 4 điểm ảnh cho mỗi đơn vị (`ART_DENSITY`), nền vẽ 3 (`GROUND_DENSITY`) vì ảnh nền rất lớn.
+- Hình lấy mẫu `linear` để mép mềm, hợp với nét cọ.
 - Làm tròn vị trí camera theo pixel màn hình, nếu không sẽ thấy khe hở giữa các ô.
 
 ## Lưu game
@@ -281,7 +362,6 @@ Mỗi khu là một mục dữ liệu, có đường dẫn bản đồ và danh 
 ```ts
 export interface AreaDef {
   id: AreaId;
-  name: string;
   map: string;                       // 'assets/maps/farm.tmj'
   exits: { x: number; y: number; to: AreaId; toX: number; toY: number }[];
 }

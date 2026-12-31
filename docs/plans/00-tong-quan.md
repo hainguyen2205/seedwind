@@ -1,6 +1,7 @@
 # Tổng quan dự án
 
 Game nông trại 2D bốn mùa, chạy trên trình duyệt, viết bằng TypeScript, PixiJS và Svelte.
+Thế giới mở nhẹ nhàng, xoay quanh gió và chút cổ tích. Ý tưởng, câu chuyện, bản đồ và luật chơi nằm trong [docs/game](../game/README.md).
 Tên game và tên repo là `seedwind`.
 
 ## Mục tiêu
@@ -13,13 +14,13 @@ Tên game và tên repo là `seedwind`.
 
 | Có trong v1 | Để sau v1 |
 |---|---|
-| Một nông trại, một khu làng nhỏ có cửa hàng | Rừng, bờ biển, hầm mỏ |
-| Đi lại, cuốc, gieo, tưới, thu hoạch | Chăn nuôi, câu cá, nấu ăn, chế tạo |
+| Nông Trại, Đồi Gió, Làng có cửa hàng | Rừng Lá Đỏ, Bờ Biển, Thung Lũng Hoa, Núi Tuyết |
+| Đi lại, cuốc, gieo, tưới, thu hoạch | Thu thập và kết hợp vật phẩm, câu cá, nuôi gia cầm, gia súc và cá (map đã chừa sẵn khu) |
 | 4 mùa, mỗi mùa 7 ngày, 2 loại cây | Lễ hội, sự kiện theo mùa |
 | Thời gian trong ngày, thể lực, ngủ qua ngày | Nâng cấp dụng cụ, mở rộng nhà |
-| Trời nắng và trời mưa (tuyết vào mùa đông) | Bão, gió ảnh hưởng đến cây |
+| Trời nắng và trời mưa (tuyết vào mùa đông) | Gió theo hướng, gió mang vật phẩm tới vườn |
 | Lưu game trên trình duyệt | Tài khoản, lưu trên server, nhiều người chơi |
-| Một chủ cửa hàng | Dân làng có lịch sinh hoạt, tình bạn, nhiệm vụ |
+| Chủ cửa hàng, bà kể chuyện, thợ mộc, đứng yên một chỗ và có vài câu thoại mỗi mùa | Ba dân làng còn lại, lịch sinh hoạt, tình bạn, nhiệm vụ |
 | Tiền, mua bán, mục tiêu 2.000 xu (làm cuối cùng, ở bước 7) | Giá lên xuống, chợ phiên |
 
 Khi nảy ra ý tưởng mới, ghi vào mục "Kho ý tưởng" ở cuối file này rồi làm tiếp bước đang dở.
@@ -69,13 +70,15 @@ Repo tạo từ mẫu Svelte nên Svelte đã cài sẵn, nhưng bước 1 đế
 
 ## Các file trong bộ kế hoạch
 
+Thư mục này chỉ giữ tài liệu kỹ thuật. Tài liệu game có mục lục riêng ở [docs/game](../game/README.md).
+
 | File | Đọc khi nào |
 |---|---|
 | `00-tong-quan.md` | Đầu tiên, và mỗi khi muốn thêm tính năng |
-| `01-thiet-ke-game.md` | Khi cần bối cảnh, hành động nhân vật, luật chơi hoặc con số |
 | `02-kien-truc.md` | Trước bước 1 đọc phần cấu trúc thư mục và các lớp vẽ, trước bước 2 đọc hết |
 | `03-lo-trinh.md` | Hằng ngày, đây là danh sách việc cần làm |
 | `04-hinh-anh-am-thanh.md` | Khi bắt đầu thay ô màu bằng hình |
+| `06-bo-quy-chuan-hinh-anh.md` | Trước khi vẽ map, vật thể hay vật phẩm mới |
 
 ## Những chỗ dễ bỏ dở
 
@@ -88,7 +91,7 @@ Repo tạo từ mẫu Svelte nên Svelte đã cài sẵn, nhưng bước 1 đế
 
 ## Kho ý tưởng
 
-- Gió là luật chơi: hướng gió đổi mỗi ngày, thổi hạt sang ô bên cạnh, quay cối xay, làm đổ cây chưa rào.
+- Gió thổi hạt sang ô bên cạnh. Phần gió đã chốt nằm trong [06-luat-choi.md](../game/06-luat-choi.md).
 - Bù nhìn, chim ăn hạt.
 - Cây ra quả nhiều lần, không cần gieo lại.
 - Chợ phiên cuối mùa, giá nông sản lên xuống.

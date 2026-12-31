@@ -1,4 +1,4 @@
-# Thiết kế game (v1)
+# Luật chơi v1
 
 Mọi con số ở đây là điểm xuất phát. Khi chơi thử thấy không vui thì đổi, và sửa luôn trong file này.
 
@@ -18,7 +18,9 @@ Mỗi ngày người chơi nên có một lựa chọn đáng nghĩ: *thể lự
 | Phím | Tác dụng |
 |---|---|
 | WASD hoặc phím mũi tên | Di chuyển 4 hướng, đi chéo được |
-| M, T | Đổi mùa, đổi thời tiết. Chỉ để xem thử, bỏ khi bước 5 tự đổi theo ngày |
+| B | Xem cả map. Chỉ để xem thử |
+| M | Đổi giữa Nông Trại và Làng. Chỉ để xem thử, bỏ khi bước 6 đi qua được lối ra |
+| M, T (đang tạm ngắt) | Đổi mùa, đổi thời tiết. Khi nối lại phải chọn phím khác cho mùa, vì M đang dùng để đổi map |
 | 1 đến 9 | Chọn ô trên thanh công cụ |
 | Space | Dùng vật đang cầm lên ô trước mặt |
 | E | Thu hoạch, tương tác: cửa, giường, chủ cửa hàng, thùng bán hàng |
@@ -123,8 +125,9 @@ Mô phỏng một năm, trời không mưa, có tính giới hạn thể lực, 
 Đọc bảng này: ít đất thì cây chậm lợi hơn, nhiều đất thì cây nhanh lợi hơn vì đỡ kẹt vốn.
 Chưa có chiến thuật nào thắng tuyệt đối, đó là điều mình muốn.
 
-**Mục tiêu của v1:** kiếm đủ 2.000 xu trước khi hết năm đầu tiên để chuộc lại giấy tờ nông trại.
-Đạt được thì hiện màn hình tổng kết, sau đó vẫn chơi tiếp được.
+**Mục tiêu của v1:** kiếm đủ 2.000 xu trước khi hết năm đầu tiên để sửa cối xay cổ trên Đồi Gió.
+Đạt được thì xem cối xay quay lại, rồi hiện màn hình tổng kết, sau đó vẫn chơi tiếp được.
+Hết năm đầu mà chưa đủ thì không thua: năm hai chơi tiếp với số tiền đang có, mục tiêu giữ nguyên.
 
 ## Thời tiết
 
@@ -139,10 +142,13 @@ Ngày đầu tiên của game luôn nắng, để người chơi học cách tư
 
 ## Khu vực
 
+Bảng này chỉ gồm các map của v1. Tất cả các map và cách chúng nối nhau nằm trong [05-ban-do.md](05-ban-do.md).
+
 | Khu | Kích thước (ô) | Có gì | Từ bước |
 |---|---|---|---|
-| Nông trại | 40 × 30 | Nhà có giường, khu trồng 16 × 10, ao, lối ra phía đông, thùng bán hàng (bước 7) | 1 |
-| Làng | 30 × 24 | Cửa hàng, bảng tin, lối về nông trại phía tây | 6 |
+| Nông trại | 80 × 60 | Nhà có giường, sân cối xay gió, sáu luống trồng, khu gia cầm, khu gia súc, ao nuôi, sông có cầu, rừng bao quanh, ba lối ra (Làng, Rừng Lá Đỏ, Bờ Biển), thùng bán hàng (bước 7) | 1 |
+| Đồi Gió | 48 × 40 | Cối xay cổ, lối về làng phía nam | 6 |
+| Làng | 64 × 48 | Trung tâm của thế giới: quảng trường tròn có cối xay gió lớn, cửa hàng, bốn nhà dân, bảng tin, bốn trụ gió, suối có cầu, năm lối ra. Vị trí ghi trong `src/data/areas/village.ts` | 6 |
 
 ### Bối cảnh nông trại
 
@@ -150,20 +156,26 @@ Toạ độ tính bằng ô, góc trên bên trái là (0, 0). Đây là bản p
 
 | Thành phần | Cột x | Hàng y | Đi qua được | Ghi chú |
 |---|---|---|---|---|
-| Cỏ | 0–39 | 0–29 | Có | Nền của mọi ô không có gì khác |
-| Hàng rào | 0 và 39 | 0 và 29 | Không | Chạy quanh mép, hở một ô ở lối ra |
-| Nhà | 4–9 | 3–6 | Không | Cửa ở ô (6, 6), phần mái che được nhân vật |
-| Đường dọc | 6 | 7–13 | Có | Từ cửa nhà xuống đường ngang |
-| Đường ngang | 6–39 | 14 | Có | Ra tới lối ra phía đông |
-| Lối ra | 39 | 14 | Có | Trước bước 6 chưa dẫn đi đâu, mép bản đồ chặn lại |
-| Khu trồng | 10–25 | 16–25 | Có | 16 × 10 ô, nơi duy nhất cuốc được |
-| Ao | 29–35 | 18–22 | Không | |
-| Cây to, bụi, đá, đồ trang trí | | | Chỉ chặn ở gốc | Vị trí ghi trong `props` của `src/data/areas.ts`. Tán cây che nhân vật thì mờ đi |
-| Cối xay gió | 23 | 12 | Chỉ chặn ở chân | Cánh quay liên tục, lúc nhanh lúc chậm. Ở v1 chỉ để trang trí |
-| Rau mẫu | 11–16 và 19–24 | 17–24 | Có | Chỉ để trang trí, đổi theo mùa, bước 2 thay bằng cây trồng thật |
+| Cỏ | 0–79 | 0–59 | Có | Nền của mọi ô không có gì khác |
+| Rừng | Dải bắc, tây, nam và bờ đông | | Chỉ chặn ở gốc | Bao quanh thay cho hàng rào. Cây tự mọc theo `woods`, tự chừa đường, nước và nhà |
+| Nhà | 13–20 | 12–15 | Không | Cửa nhìn xuống phía nam, phần mái che được nhân vật |
+| Sân cối xay gió | 23–31 | 11–17 | Có | 9 × 7 ô lát đá. Cối xay đứng ở ô (27, 15), chỉ chặn ở chân |
+| Đường lớn | 17–79 | 20–25 | Có | Uốn cong từ nhà qua cầu, rộng 2,5 ô |
+| Khu trồng trọt | 7–32 | 27–41 | Có | Có rào, hai cổng: bắc (15–16, 27) và đông (32, 34–35) |
+| Ô đất | Bắt đầu ở cột 9, 17, 25 | Bắt đầu ở hàng 30, 36 | Có | Sáu luống, mỗi luống 6 × 4, tổng 144 ô. Lối đi giữa các luống rộng 2 ô |
+| Khu gia cầm | 37–46 | 9–18 | Có | Có rào, cổng nam (41–42, 18). Chuồng gà ở 38–42, 11–13 |
+| Khu gia súc | 49–61 | 7–20 | Có | Có rào, cổng nam (55–56, 20). Chuồng lớn ở 50–57, 9–12 |
+| Góc của gió | Chưa đặt | | Có | Góc cỏ sát ruộng để trồng hạt giống lạ. Cần chọn chỗ và vẽ thêm, không cuốc được |
+| Ao nuôi | 41–54 | 31–41 | Không | 14 × 11 ô, bo góc |
+| Sông | Quanh cột 63–69 | 0–59 | Không | Chảy từ bắc xuống nam, rộng 4 ô |
+| Cầu | 63–69 | 24–26 | Có | Chỗ duy nhất qua sông |
+| Lối ra Làng | 79 | 24 | Có | Lối chính. Trước bước 6 mọi lối ra đều bị mép bản đồ chặn lại |
+| Lối ra Rừng Lá Đỏ | 34 | 0 | Có | Đường mòn xuyên rừng thông |
+| Lối ra Bờ Biển | 50 | 59 | Có | Đường mòn đi dọc sông |
+| Đồ trang trí, vật nuôi | | | Chỉ chặn ở chân | Vị trí ghi trong `props` của `src/data/areas/farm.ts`. Tán cây che nhân vật thì mờ đi. Vật nuôi mới đứng yên để đối chiếu tỷ lệ |
+| Rau mẫu | Ba luống | | Có | Chỉ để trang trí, đổi theo mùa, bước 2 thay bằng cây trồng thật |
 
-Khi vào game, nhân vật đứng ở ô (6, 8), nhìn xuống dưới. Màu từng loại ô nằm ở mục "Màu gợi ý cho từng mùa"
-trong `04-hinh-anh-am-thanh.md`, bước 1 dùng màu mùa xuân.
+Khi vào game, nhân vật đứng ở ô (16, 17) trước cửa nhà, nhìn xuống dưới. Màu từng loại ô nằm trong `src/render/tokens/ground.ts`.
 
 ## Giao diện
 

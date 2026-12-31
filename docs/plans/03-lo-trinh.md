@@ -1,5 +1,26 @@
 # Lộ trình 7 bước
 
+> **Đang làm:** thiết kế 3 map đợt 1 (Nông Trại, Đồi Gió, Làng) trong `src/view/`, trước khi làm tiếp bước 1.
+> Nông trại:
+> - [x] Bố cục 80 × 60, tỷ lệ theo nhân vật, độ nét gấp đôi.
+> - [x] Nền, sông, cầu, đường mòn, rừng bao quanh, ba lối ra.
+> - [x] Nhà, cối xay gió, chuồng gà, chuồng lớn, rào cho từng khu.
+> - [x] Cây, bụi, đá, đồ nhỏ, rau mẫu, lá súng và lau sậy.
+> - [x] Nhân vật đi lại trên map, camera đi theo.
+> - [x] Cách vẽ mềm, theo nét cọ, cho cả bốn mùa.
+> - [ ] Vẽ lại nhân vật, bù nhìn, gà, vịt theo nét mới.
+> - [ ] Nối lại đổi mùa và thời tiết trên map mới.
+>
+> Làng:
+> - [x] Nền, quảng trường tròn, năm con đường, suối, cầu, rừng, khung giữ chỗ cho công trình.
+> - [x] Triền đồi có vách đá và bậc thang, ruộng lúa mì, hoa văn bốn hướng gió giữa quảng trường.
+> - [x] Chong chóng, đèn, luống hoa, giếng, bảng tin.
+> - [x] Cối xay gió lớn có chong chóng chỉ hướng trên đỉnh, bốn trụ gió khắc tinh linh.
+> - [x] Cửa hàng và bốn nhà dân, mỗi nhà một dáng và một màu mái.
+> - [ ] Chuông gió, dây cờ, diều, tượng chỉ hướng gió trên mái.
+>
+> Thứ tự làm map nằm trong [05-ban-do.md](../game/05-ban-do.md).
+
 Đánh dấu `[x]` khi xong. Mỗi bước có **Xong khi** để biết lúc nào nên dừng và sang bước sau.
 Cỡ của bước: S là nhỏ, M là vừa, L là lớn, chỉ để so sánh các bước với nhau.
 
@@ -10,7 +31,7 @@ Cỡ của bước: S là nhỏ, M là vừa, L là lớn, chỉ để so sánh 
 | 3 | Thời gian, ngủ, cây lớn, thu hoạch | M |
 | 4 | Giao diện Svelte, túi đồ, lưu game | L |
 | 5 | Bốn mùa và thời tiết | M |
-| 6 | Làng và chuyển khu vực | L |
+| 6 | Làng, Đồi Gió và chuyển khu vực | L |
 | 7 | Tiền tệ, cửa hàng, mục tiêu | M |
 
 **Tiền tệ để đến bước 7.** Trước đó không có tiền, giá, mua hay bán. Hạt giống có sẵn trong tay và gieo không bị trừ.
@@ -70,7 +91,7 @@ app.ticker.add((ticker) => {
 
 ### 1c. Bối cảnh nông trại
 
-- [x] Ghi bản đồ 40 × 30 vào `data/areas.ts` theo mục "Bối cảnh nông trại" trong `01-thiet-ke-game.md`.
+- [x] Ghi bản đồ nông trại (nay là 80 × 60) vào `data/areas/farm.ts` theo mục "Bối cảnh nông trại" trong [07-luat-choi-v1.md](../game/07-luat-choi-v1.md).
 - [x] Vẽ nền: cỏ, đường, nước, đất trồng. Vẽ sẵn thành một ảnh lớn lúc khởi động, không vẽ lại từng ô mỗi khung hình.
 - [x] Vẽ nhà, cây to và hàng rào thành vật thể riêng, không vẽ chung với nền.
 - [x] Vật ở dưới màn hình che vật ở trên, dùng `sortableChildren` và `zIndex`.
@@ -84,7 +105,7 @@ app.ticker.add((ticker) => {
 - [x] Va chạm với nước, hàng rào, tường nhà, gốc cây. Hộp va chạm nhỏ hơn hình, chỉ ở chân (10 × 6).
 - [ ] Viền sáng ở ô trước mặt nhân vật.
 - [ ] Phím 1, 2, 3 chọn cuốc, bình tưới, hạt cải xanh. Space làm động tác của vật đang cầm, E làm động tác nhặt.
-- [ ] Đang làm động tác thì đứng yên, xong mới đi tiếp. Thời lượng ghi ở mục "Hành động nhân vật" trong `01-thiet-ke-game.md`.
+- [ ] Đang làm động tác thì đứng yên, xong mới đi tiếp. Thời lượng ghi ở mục "Hành động nhân vật" trong [07-luat-choi-v1.md](../game/07-luat-choi-v1.md).
 - [x] Test `movement.ts`: đi chéo đúng tốc độ, không xuyên tường, trượt được dọc tường, không ra ngoài bản đồ.
 
 **Gợi ý:**
@@ -192,9 +213,9 @@ thể lực chạy đúng cả vòng rồi mới làm túi đồ.
 
 **Học:** đổi bộ hình theo dữ liệu, particle, lớp phủ màu.
 
-- [ ] Thêm đủ 8 loại cây theo bảng trong `01-thiet-ke-game.md`, chưa cần cột giá. Túi có sẵn hạt của cả 8 loại.
+- [ ] Thêm đủ 8 loại cây theo bảng trong [07-luat-choi-v1.md](../game/07-luat-choi-v1.md), chưa cần cột giá. Túi có sẵn hạt của cả 8 loại.
 - [ ] Chỉ gieo được cây đúng mùa, sai mùa thì trả về `refused`.
-- [x] Bảng màu hoặc tileset riêng cho từng mùa, chọn qua dữ liệu trong `data/seasons.ts`.
+- [x] Bảng màu hoặc tileset riêng cho từng mùa, ghi trong file của từng vật thể và `render/tokens/`.
 - [ ] Sang mùa mới: cây trái mùa héo, có màn hình giới thiệu mùa.
 - [ ] Thời tiết ngẫu nhiên theo seed, ngày đầu luôn nắng, mưa tự tưới cây.
 - [x] Hiệu ứng: cánh hoa mùa xuân, lá mùa thu, mưa, tuyết. Đang đổi bằng `SeasonPicker.svelte`, bỏ file này khi mùa tự đổi theo ngày.
@@ -203,23 +224,25 @@ thể lực chạy đúng cả vòng rồi mới làm túi đồ.
 
 **Gợi ý:** tạo sẵn khoảng 150 hạt rồi dùng lại. Hạt rơi khỏi màn hình thì đưa về phía trên, đừng tạo mới và huỷ liên tục.
 
-**Hay vấp:** viết `if (season === 'autumn')` khắp nơi. Nếu thấy mình viết lần thứ hai, chuyển nó vào `data/seasons.ts`.
+**Hay vấp:** viết `if (season === 'autumn')` khắp nơi. Nếu thấy mình viết lần thứ hai, chuyển nó thành dữ liệu:
+luật vào `data/seasons.ts`, màu và hình vào bảng theo mùa trong file của vật thể.
 
 **Xong khi:** chơi trọn 28 ngày, bốn mùa nhìn khác nhau rõ rệt, sang năm 2 không lỗi.
 
 ---
 
-## Bước 6: Làng và chuyển khu vực (L)
+## Bước 6: Làng, Đồi Gió và chuyển khu vực (L)
 
 **Học:** phần mềm Tiled, tải và giải phóng asset, chuyển cảnh.
 
 - [ ] Vẽ lại nông trại bằng Tiled, xuất JSON (`.tmj`), nhúng tileset vào bản đồ.
 - [ ] Viết bộ đọc bản đồ cho các lớp: `ground`, `detail`, `above`, `collision` và lớp đối tượng `objects`.
 - [ ] Lối ra, giường, cửa hàng là đối tượng trong Tiled, không ghi toạ độ trong code.
-- [ ] Vẽ làng 30 × 24, có cửa hàng nhưng chưa mua bán được.
+- [ ] Vẽ làng 64 × 48, có cửa hàng nhưng chưa mua bán được.
+- [ ] Vẽ Đồi Gió 48 × 40, có cối xay cổ.
 - [ ] Chuyển cảnh: tối dần → bỏ khu cũ → tải khu mới → đặt nhân vật → sáng dần.
 - [ ] Chặn phím trong lúc chuyển cảnh.
-- [ ] Chủ cửa hàng có vài câu chào thay đổi theo mùa, hiện trong `Dialog.svelte`.
+- [ ] Chủ cửa hàng, bà kể chuyện và thợ mộc đứng trước nhà, có vài câu thay đổi theo mùa, hiện trong `Dialog.svelte`.
 - [ ] Nâng `version` của file lưu, save từ bước 5 vẫn mở được.
 - [ ] Test: ngủ ở nông trại sau khi đi làng, cây vẫn lớn đúng.
 
@@ -228,7 +251,7 @@ thể lực chạy đúng cả vòng rồi mới làm túi đồ.
 **Hay vấp:** số ô trong Tiled bắt đầu từ 1, số 0 là ô trống. Bản đồ có ô lật hoặc xoay sẽ cho ra con số rất lớn, vì các bit cao
 được dùng làm cờ. Ở v1 cứ tránh lật và xoay ô.
 
-**Xong khi:** đi lại giữa hai khu 20 lần, game không chậm dần, cây ở nông trại vẫn lớn khi bạn ở làng.
+**Xong khi:** đi lại giữa các khu 20 lần, game không chậm dần, cây ở nông trại vẫn lớn khi bạn ở làng.
 
 ---
 
@@ -261,9 +284,10 @@ Chọn **một** hướng, chơi thử rồi mới làm hướng tiếp theo:
 - [ ] Âm thanh và nhạc nền theo mùa.
 - [ ] Điều khiển cảm ứng cho điện thoại.
 - [ ] Nâng cấp dụng cụ: cuốc và tưới nhiều ô một lần.
-- [ ] Gió là luật chơi (xem kho ý tưởng trong `00-tong-quan.md`).
-- [ ] Khu rừng: hái lượm, chặt cây.
-- [ ] Bờ biển: câu cá.
+- [ ] Gió là luật chơi (xem [06-luat-choi.md](../game/06-luat-choi.md)).
+- [ ] Rừng Lá Đỏ và Bờ Biển: thu thập, câu cá.
+- [ ] Kết hợp vật phẩm.
+- [ ] Thung Lũng Hoa và Núi Tuyết, các tinh linh gió.
 - [ ] Dân làng: lịch sinh hoạt, quà tặng, nhiệm vụ.
 
 ## Danh sách kiểm tra cuối mỗi bước

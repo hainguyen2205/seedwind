@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1010" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="1010" fill="#eef0dc"/>
+  <path d="M150 70 Q300 10 520 50 Q700 10 880 50 Q1040 80 1090 220 Q1040 300 860 270 Q760 250 640 262 Q520 270 440 262 Q240 300 130 250 Q70 150 150 70 Z" fill="#d5dcdc"/>
+  <path d="M0 880 Q200 850 400 872 Q620 900 820 870 Q1020 848 1200 880 V1010 H0 Z" fill="#8fc3d6"/>
+  <path d="M0 850 Q200 818 400 840 Q620 868 820 838 Q1020 816 1200 848 V880 Q1020 848 820 870 Q620 900 400 872 Q200 850 0 880 Z" fill="#efdfae"/>
+
+  <g stroke="#2f3a33" stroke-width="2">
+    <ellipse cx="320" cy="165" rx="145" ry="72" fill="#c9cbb0" stroke-dasharray="8 6"/>
+    <ellipse cx="690" cy="140" rx="165" ry="82" fill="#f7fafb"/>
+    <ellipse cx="640" cy="345" rx="130" ry="68" fill="#c5dc92"/>
+    <ellipse cx="300" cy="400" rx="165" ry="92" fill="#dc9468"/>
+    <ellipse cx="620" cy="548" rx="150" ry="82" fill="#f0cf86"/>
+    <ellipse cx="275" cy="660" rx="170" ry="96" fill="#a9cb7c"/>
+    <ellipse cx="985" cy="480" rx="150" ry="96" fill="#efb6c8"/>
+    <ellipse cx="885" cy="705" rx="118" ry="66" fill="#c9bfae" stroke-dasharray="8 6"/>
+    <ellipse cx="545" cy="842" rx="265" ry="58" fill="#f3e3b0"/>
+  </g>
+
+  <g fill="none" stroke="#4a93b8" stroke-linecap="round">
+    <path d="M560 175 Q470 260 425 335 Q385 410 392 500 Q412 600 400 690 Q392 780 425 892" stroke-width="9"/>
+    <path d="M715 190 Q742 280 730 350 Q728 420 722 480 Q712 560 716 640 Q716 760 700 892" stroke-width="7"/>
+    <path d="M810 165 Q900 250 955 340 Q975 390 985 432" stroke-width="6"/>
+    <path d="M1055 468 Q1098 560 1080 700 Q1062 810 1080 880" stroke-width="7"/>
+  </g>
+  <ellipse cx="995" cy="462" rx="62" ry="34" fill="#9fd3e4" stroke="#4a93b8" stroke-width="3"/>
+  <g fill="#ffffff" stroke="#4a93b8" stroke-width="2">
+    <rect x="718" y="400" width="24" height="14" rx="3"/>
+    <rect x="928" y="318" width="24" height="14" rx="3"/>
+  </g>
+
+  <g fill="none" stroke="#7a5230" stroke-width="5" stroke-linecap="round">
+    <path d="M640 222 V277"/>
+    <path d="M640 413 V466"/>
+    <path d="M770 545 Q810 530 840 510"/>
+    <path d="M505 495 Q470 470 450 442"/>
+    <path d="M478 578 Q460 600 442 632"/>
+    <path d="M605 630 V786"/>
+  </g>
+  <g fill="none" stroke="#7a5230" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round">
+    <path d="M255 564 V491"/>
+    <path d="M330 754 Q345 780 365 800"/>
+  </g>
+  <g fill="none" stroke="#8a4a6a" stroke-width="4" stroke-dasharray="14 8">
+    <path d="M305 308 V237"/>
+    <path d="M465 165 H525"/>
+    <path d="M735 600 Q765 640 785 670"/>
+    <path d="M835 765 Q805 795 775 815"/>
+  </g>
+
+  <g fill="#33586e" stroke="#33586e" stroke-width="4">
+    <path d="M925 60 V100" fill="none"/><path d="M915 98 H935 L925 118 Z" stroke="none"/>
+    <path d="M1185 318 H1155" fill="none"/><path d="M1157 308 V328 L1138 318 Z" stroke="none"/>
+    <path d="M545 985 V945" fill="none"/><path d="M535 947 H555 L545 927 Z" stroke="none"/>
+    <path d="M60 455 H95" fill="none"/><path d="M93 445 V465 L113 455 Z" stroke="none"/>
+  </g>
+
+  <g fill="#26302a" text-anchor="middle" font-weight="bold" font-size="22">
+    <text x="320" y="160">Cao Nguyên Lặng</text>
+    <text x="690" y="128">Núi Tuyết</text>
+    <text x="630" y="340">Đồi Gió</text>
+    <text x="285" y="392">Rừng Lá Đỏ</text>
+    <text x="610" y="540">Làng Hội Gió</text>
+    <text x="255" y="655">Nông Trại</text>
+    <text x="960" y="540">Thung Lũng Hoa</text>
+    <text x="885" y="702">Phố Cũ</text>
+    <text x="560" y="832">Bờ Biển</text>
+  </g>
+  <g fill="#26302a" text-anchor="middle" font-size="16">
+    <text x="320" y="184">mở rộng</text>
+    <text x="690" y="150">cổng đá hú</text>
+    <text x="630" y="362">cối xay cổ</text>
+    <text x="285" y="414">cây sáo</text>
+    <text x="610" y="562">cối xay lớn</text>
+    <text x="255" y="677">cối xay nhỏ</text>
+    <text x="995" y="468">Hồ Gương</text>
+    <text x="885" y="724">mở rộng</text>
+    <text x="560" y="854">thuyền chờ gió</text>
+  </g>
+  <g fill="#1f5c7a" font-size="16" font-style="italic">
+    <text x="412" y="735">Sông Lá</text>
+    <text x="704" y="725" text-anchor="end">Suối Cối</text>
+    <text x="1094" y="700">Suối Gương</text>
+    <text x="750" y="414">thác</text>
+    <text x="962" y="331">thác</text>
+  </g>
+  <g fill="#33586e" font-size="17" font-weight="bold">
+    <text x="940" y="84">Hướng bắc: Hun Hút (cú)</text>
+    <text x="1190" y="296" text-anchor="end">Hướng đông: Lất Phất (cáo)</text>
+    <text x="565" y="970">Hướng nam: Lồng Lộng (cá chuồn)</text>
+    <text x="14" y="425">Hướng tây:</text>
+    <text x="14" y="490">Xào Xạc</text>
+    <text x="14" y="510">(hươu)</text>
+  </g>
+
+  <g transform="translate(20 905)">
+    <rect width="395" height="92" rx="8" fill="#ffffff" fill-opacity="0.88"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M14 20 H64" stroke="#7a5230" stroke-width="5"/>
+      <path d="M14 46 H64" stroke="#7a5230" stroke-width="4" stroke-dasharray="3 9"/>
+      <path d="M14 72 H64" stroke="#8a4a6a" stroke-width="4" stroke-dasharray="14 8"/>
+    </g>
+    <g fill="#26302a" font-size="15">
+      <text x="76" y="25">Đường chính</text>
+      <text x="76" y="51">Lối tắt từ Nông Trại</text>
+      <text x="76" y="77">Lối của map mở rộng (nét đứt)</text>
+    </g>
+  </g>
+</svg>
