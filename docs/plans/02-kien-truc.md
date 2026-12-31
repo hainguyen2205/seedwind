@@ -22,7 +22,9 @@ Lợi ích thấy ngay: test luật chơi không cần trình duyệt, và cây 
 > `maps/plots.ts` vẽ khung cho những công trình chưa có hình.
 > `maps/objects.ts` lấy hình từ `render/objects/`. Phím B đổi giữa nhìn gần theo nhân vật và nhìn cả map.
 > Phím M đổi giữa nông trại và làng để xem thử, bước 6 thay bằng đi qua lối ra.
-> Phần còn lại của `render/`, cùng `ui/` và `input/`, tạm chưa nối vào game, sẽ được đưa lại từng phần.
+> `maps/season.ts` ghép nền và vật thể của một mùa. Mỗi mùa chỉ vẽ một lần rồi giữ lại, nên lần đầu chọn một mùa sẽ khựng khoảng một giây.
+> Thanh `ui/SeasonPicker.svelte` đổi mùa (phím N) và thời tiết (phím T) để xem thử, trước khi có đồng hồ ở bước 5.
+> `render/world.ts` và `render/map/area.ts` tạm chưa nối vào game, sẽ được đưa lại từng phần.
 
 ```
 seedwind/
@@ -73,8 +75,8 @@ seedwind/
 | `src/i18n/` | `en.json`, `i18n.ts` |
 | `src/input/` | `keyboard.ts` |
 | `src/render/` | `world.ts`, `camera.ts`, `effects.ts` (bụi chân, khói) |
-| `src/render/map/` | `area.ts` ghép các phần còn lại: `ground.ts` (nền, dùng `shaders.ts` để tô từng loại đất và `shapes.ts` để bo mép), `buildings.ts`, `props.ts`, `plants.ts`, `meadow.ts` (cỏ cao, hoa dại), `pond.ts`, `glints.ts` (ánh nước), `butterflies.ts`, `drifting.ts` (cánh hoa, lá bay) |
-| `src/render/objects/` | `plants/` (cây, bụi, hoa, cỏ, lau, gốc cây), `crops/` (cây trồng, lúa mì), `buildings/` (nhà, cối xay, chuồng, rào, cầu, bậc thang), `animals/` (bò, gà), `decor/` (đá, thùng nước, cỏ khô, hòm thư, biển, bù nhìn, chong chóng, đèn, luống hoa, giếng, bảng tin, trụ gió). Phần dùng chung nằm trong `shared/`, cách dùng ở `06-bo-quy-chuan-hinh-anh.md` |
+| `src/render/map/` | `area.ts` ghép các phần còn lại: `ground.ts` (nền, dùng `shaders.ts` để tô từng loại đất, `shapes.ts` để bo mép, `relief.ts` để vẽ vách và bóng giữa các tầng, `plaza-marks.ts` để vẽ bệ và vạch màu của trụ gió), `buildings.ts`, `props.ts`, `plants.ts`, `meadow.ts` (cỏ cao, hoa dại), `pond.ts`, `stream.ts` (dòng chảy, lá trôi), `waterfall.ts` (thác), `glints.ts` (ánh nước), `butterflies.ts`, `drifting.ts` (cánh hoa, lá bay) |
+| `src/render/objects/` | `plants/` (cây, bụi, hoa, cỏ, cỏ cao, lau, gốc cây, hạt giống lạ), `crops/` (cây trồng, lúa mì), `buildings/` (nhà, cối xay kèm nhà kho, chuồng, rào, cầu, bậc thang), `animals/` (bò, gà), `decor/` (đá, thùng nước, xe kéo, thùng gỗ, cỏ khô, hòm thư, biển, bù nhìn, chong chóng, đèn, luống hoa, giếng, bảng tin, trụ gió, phế tích, đàn gió, diều, dây cờ). Phần dùng chung nằm trong `shared/`, cách dùng ở `06-bo-quy-chuan-hinh-anh.md` |
 | `src/render/weather/` | `weather.ts` ghép các phần còn lại: `clouds.ts`, `light.ts`, `rain.ts`, `snow.ts` |
 | `src/render/characters/` | `player.ts`, `farmer.ts` (hình người nông dân) |
 | `src/render/tokens/` | Màu, ánh sáng, chuyển động, độ chi tiết dùng chung cho mọi map. Quy tắc nằm trong `04-hinh-anh-am-thanh.md` |
@@ -108,8 +110,8 @@ Chỉ `main.ts` thấy tất cả và nối chúng lại.
 | Vị trí đồ vật trên bản đồ | File của khu đó trong `data/areas/` |
 | Hình của một vật theo mùa | File của vật đó trong `render/objects/` |
 | Màu, độ đậm bóng, tốc độ gió, mật độ hoa cỏ | `render/tokens/`, đổi một chỗ là mọi map đổi theo |
-| Một map mới | Một file trong `data/areas/`: `paths` và `streams` (đường, sông, là các điểm nối thành đường cong), `bridges`, `uplands` và `stairs` (đất cao có vách đá, chỉ lên được bằng bậc thang), `zones`, `fences`, `ponds`, `woods` (vùng rừng tự mọc cây), `buildings`, `props`, `exits`. Phần nào không có thì để `[]`, không phải viết code vẽ |
-| Một loại nền mới (như cát) | Tên trong `ZoneGround` (`core/types.ts`), màu trong `tokens/ground.ts`, cách tô trong `ZONE_SHADERS` (`render/map/shaders.ts`) |
+| Một map mới | Một file trong `data/areas/`: `paths` và `streams` (đường, sông, là các điểm nối thành đường cong), `bridges`, `uplands` và `stairs` (các tầng đất cao và lối lên; `level` là tầng, `rise` là kiểu vách: `cliff`, `terrace`, `ledge`, `look` là kiểu lối lên), `zones`, `fences`, `ponds`, `woods` (vùng rừng tự mọc cây), `buildings`, `props`, `exits`. Phần nào không có thì để `[]`, không phải viết code vẽ |
+| Một loại nền mới (như bùn) | Tên trong `ZoneGround` (`core/types.ts`), màu trong `tokens/ground.ts`, cách tô trong `ZONE_SHADERS` (`render/map/shaders.ts`) |
 | Một công trình | Tên trong `BuildingKind`, hình trong `render/objects/buildings/`, rồi thêm vào `BUILDERS` ở `render/map/buildings.ts`. Chưa có hình thì map tự vẽ khung giữ chỗ |
 | Luật của một mùa | `data/seasons.ts` |
 | Một hiệu ứng thời tiết | Một file mới trong `render/weather/`, rồi thêm vào danh sách ở `weather.ts` |

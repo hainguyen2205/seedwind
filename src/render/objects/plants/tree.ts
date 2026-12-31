@@ -4,7 +4,7 @@ import type { Season } from "../../../core/types";
 import { brushTexture, line } from "../../art/brush";
 import { BARK, SNOW } from "../../tokens/materials";
 import { GUST } from "../../tokens/motion";
-import { CHERRY_LEAVES, OAK_LEAVES } from "../../tokens/plants";
+import { CHERRY_LEAVES, MAPLE_LEAVES, OAK_LEAVES } from "../../tokens/plants";
 import type { LeafShades } from "../../tokens/plants";
 import { HEIGHT } from "../../tokens/scale";
 import { fadeWhenHidingPlayer } from "../shared/cover";
@@ -26,9 +26,11 @@ interface TreeSize {
 
 const OAK_SIZE: TreeSize = { height: HEIGHT.oak, canopyWidth: 84, canopyHeight: 70, trunk: 9 };
 const CHERRY_SIZE: TreeSize = { height: HEIGHT.cherry, canopyWidth: 74, canopyHeight: 58, trunk: 7.5 };
+const MAPLE_SIZE: TreeSize = { height: HEIGHT.maple, canopyWidth: 76, canopyHeight: 64, trunk: 8 };
 
 export const cherryTree = tree(CHERRY_LEAVES, CHERRY_SIZE);
 export const oakTree = tree(OAK_LEAVES, OAK_SIZE);
+export const mapleTree = tree(MAPLE_LEAVES, MAPLE_SIZE);
 
 function tree(leavesBySeason: Record<Season, LeafShades[] | null>, size: TreeSize): PropBuilder {
     return (stage) => {

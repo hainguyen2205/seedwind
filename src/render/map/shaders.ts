@@ -2,11 +2,12 @@ import { TILE_SIZE } from "../../core/grid";
 import type { PixelPoint, ZoneDef, ZoneGround } from "../../core/types";
 import { createRamp } from "../art/ramp";
 import { hash, smoothNoise } from "../art/random";
-import { EDGE, PLAZA, SCATTER, WASH } from "../tokens/detail";
-import { BANK_WALL, CLIFF_WALL, COMPASS } from "../tokens/ground";
+import { EDGE, OLD_PAVING, PLAZA, SCATTER, WASH } from "../tokens/detail";
+import { BANK_WALL, CLIFF_WALL, COMPASS, CUT_STONE_WALL } from "../tokens/ground";
 import type { GroundColors, GroundShades, MeadowShades } from "../tokens/ground";
 
 export type Shader = (x: number, y: number, distance: number, turfShade: number) => string;
+export type WallPainter = (x: number, y: number, down: number) => string;
 
 export const ZONE_SHADERS: Record<ZoneGround, (colors: GroundColors, zone: ZoneDef) => Shader> = {
     soil: ({ soil }) => soilShader(soil),
@@ -14,10 +15,14 @@ export const ZONE_SHADERS: Record<ZoneGround, (colors: GroundColors, zone: ZoneD
     plaza: ({ paving, grass }, zone) => plazaShader(paving, grass, middleOf(zone)),
     yard: ({ yard }) => yardShader(yard),
     pasture: ({ pasture }) => pastureShader(pasture),
+    sand: ({ sand }) => sandShader(sand),
+    old_paving: ({ paving, grass }) => pavingShader(paving, grass, OLD_PAVING.missingStones),
 };
 
 const TONES = 40;
 const STONE_SIZE = { width: 14, height: 9.5, corner: 3 };
+const CLIFF_COURSE = 7.3;
+const CUT_STONE = { width: 13, course: 5.5, coping: 2.2, seam: 0.6 };
 
 export function meadowPainter(grass: MeadowShades): (x: number, y: number, toEdge: number, glow?: number) => string {
     const tones = createRamp([grass.edge, grass.cool, grass.dark, grass.base, grass.light, grass.sun], TONES);
@@ -41,11 +46,21 @@ export function bankPainter({ grass, bankSand }: GroundColors) {
     };
 }
 
-export function cliffPainter({ grass }: GroundColors) {
+export function cuttingPainter({ path, bankSand }: GroundColors) {
+    const sunny = createRamp([BANK_WALL.base, path.edge, path.dark, bankSand], TONES);
+    const shady = createRamp([BANK_WALL.dark, BANK_WALL.base, path.edge], TONES);
+    return (x: number, y: number, up: number, isFacingSun: boolean): string => {
+        const crumble = (smoothNoise(x / 2.4, y / 4) - 0.5) * 0.5;
+        return isFacingSun ? sunny(0.2 + up * 0.6 + crumble) : shady(0.75 - up * 0.6 + crumble);
+    };
+}
+
+export function cliffPainter({ grass }: GroundColors, height: number): WallPainter {
+    const courses = Math.round(height / CLIFF_COURSE);
     const tones = createRamp([CLIFF_WALL.deep, CLIFF_WALL.dark, CLIFF_WALL.base, CLIFF_WALL.light], TONES);
     const moss = createRamp([CLIFF_WALL.dark, grass.edge, grass.cool], TONES);
     return (x: number, y: number, down: number): string => {
-        const course = Math.floor((down + (smoothNoise(x / 12, 5) - 0.5) * 0.3) * 3);
+        const course = Math.floor((down + (smoothNoise(x / 12, 5) - 0.5) * 0.3) * courses);
         const shifted = x / 13 + hash(course, 11) + (smoothNoise(x / 9, y / 9) - 0.5) * 0.4;
         const block = Math.floor(shifted);
         const fromSeam = Math.min(shifted - block, block + 1 - shifted);
@@ -53,6 +68,22 @@ export function cliffPainter({ grass }: GroundColors) {
         const level = 0.78 - down * 0.5 + (hash(block, course) - 0.5) * 0.3 + (smoothNoise(x / 3, y / 3) - 0.5) * 0.14;
         const seam = fromSeam < 0.07 ? 0.28 : 0;
         return isMossy ? moss(0.9 - down * 0.5 - seam) : tones(level - seam);
+    };
+}
+
+export function cutStonePainter(height: number): WallPainter {
+    const tones = createRamp([CUT_STONE_WALL.deep, CUT_STONE_WALL.dark, CUT_STONE_WALL.base, CUT_STONE_WALL.light], TONES);
+    return (x, y, down) => {
+        const depth = down * height;
+        if (depth < CUT_STONE.coping) return tones(0.98 - (smoothNoise(x / 4, 3) - 0.5) * 0.2);
+        const course = Math.floor((depth - CUT_STONE.coping) / CUT_STONE.course);
+        const shifted = x / CUT_STONE.width + (course % 2) / 2;
+        const block = Math.floor(shifted);
+        const toSide = Math.min(shifted - block, block + 1 - shifted) * CUT_STONE.width;
+        const isUnderCoping = depth < CUT_STONE.coping + CUT_STONE.seam * 1.6;
+        const toCourse = (depth - CUT_STONE.coping) % CUT_STONE.course;
+        if (isUnderCoping || toSide < CUT_STONE.seam || (course > 0 && toCourse < CUT_STONE.seam)) return tones(0.04);
+        return tones(0.6 - down * 0.24 + (hash(block, course) - 0.5) * 0.24 + (smoothNoise(x / 3, y / 3) - 0.5) * 0.12);
     };
 }
 
@@ -80,7 +111,8 @@ function soilShader(soil: GroundShades): Shader {
     };
 }
 
-function pavingShader(paving: GroundShades, grass: MeadowShades): Shader {
+function pavingShader(paving: GroundShades, grass: MeadowShades, missingStones = 0): Shader {
+    const turfAt = meadowPainter(grass);
     const tones = createRamp([paving.edge, paving.dark, paving.base, paving.light], TONES);
     const joints = createRamp([paving.edge, grass.edge, grass.dark], TONES);
     return (x, y, distance, turfShade) => {
@@ -89,6 +121,7 @@ function pavingShader(paving: GroundShades, grass: MeadowShades): Shader {
         const row = Math.floor(bentY / STONE_SIZE.height);
         const shifted = bentX + hash(row, 3) * STONE_SIZE.width;
         const column = Math.floor(shifted / STONE_SIZE.width);
+        if (hash(column + 3, row + 9) < missingStones) return turfAt(x, y, EDGE.softness);
         const fromX = shifted - (column + 0.5) * STONE_SIZE.width;
         const fromY = bentY - (row + 0.5) * STONE_SIZE.height;
         const cornerX = Math.max(0, Math.abs(fromX) - STONE_SIZE.width / 2 + STONE_SIZE.corner);
@@ -154,7 +187,7 @@ function starPoint(x: number, y: number, tip: number, notch: number): { depth: n
     return { depth: 1 - along / tip - (Math.abs(side) * (1 - corner / tip)) / corner, side };
 }
 
-function middleOf(zone: ZoneDef): PixelPoint {
+export function middleOf(zone: ZoneDef): PixelPoint {
     return { x: (zone.column + zone.columns / 2) * TILE_SIZE, y: (zone.row + zone.rows / 2) * TILE_SIZE };
 }
 
@@ -169,6 +202,16 @@ function yardShader(yard: GroundShades): Shader {
 function pastureShader(pasture: GroundShades): Shader {
     const tones = createRamp([pasture.edge, pasture.dark, pasture.base, pasture.light], TONES);
     return (x, y, distance) => tones(0.18 + brushStrokes(x, y, WASH.pasture) * 0.8 - nearness(-distance) * 0.2);
+}
+
+function sandShader(sand: GroundShades): Shader {
+    const tones = createRamp([sand.edge, sand.dark, sand.base, sand.light], TONES);
+    return (x, y, distance, turfShade) => {
+        const bend = (smoothNoise(x / 26, y / 18) - 0.5) * 16;
+        const ripple = Math.sin((y + bend) / 2.6) * 0.05 * smoothNoise(x / 30 + 9, y / 24);
+        const level = 0.44 + brushStrokes(x, y, WASH.dirt) * 0.5 + ripple;
+        return tones(level - nearness(-distance) * 0.3 - turfShade * 0.1);
+    };
 }
 
 function nearness(distance: number): number {

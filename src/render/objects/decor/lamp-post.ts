@@ -6,6 +6,7 @@ import { simpleProp } from "../shared/prop";
 const SIZE = { width: 20, height: HEIGHT.lampPost };
 const POST_X = 6;
 const LAMP_X = 14;
+export const LAMP_POST_OFFSET = POST_X - SIZE.width / 2;
 
 export const lampPost = simpleProp(1, () =>
     brushTexture(SIZE.width, SIZE.height, (brush) => {

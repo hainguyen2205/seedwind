@@ -24,6 +24,16 @@ export function distanceToBox(box: Box, rounding: number): Distance {
     };
 }
 
+export function blendAll(distances: Distance[], reach: number): Distance {
+    return (x, y) => distances.reduce((nearest, distance) => blend(nearest, distance(x, y), reach), Infinity);
+}
+
+function blend(a: number, b: number, reach: number): number {
+    if (a === Infinity) return b;
+    const closeness = Math.max(reach - Math.abs(a - b), 0) / reach;
+    return Math.min(a, b) - (closeness * closeness * reach) / 4;
+}
+
 export function distanceToCurve(points: PixelPoint[], width: number): Distance {
     const curve = curveThrough(points);
     return (x, y) => {

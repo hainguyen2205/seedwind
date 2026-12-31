@@ -7,3 +7,7 @@ export const PINWHEEL = { idleSpeed: 0.25, gustSpeed: 2.2 };
 export const CLOUD_DRIFT = { count: 2, speedX: 5, speedY: 0.8 };
 export const GLINT = { tilesPerGlint: 20, twinkleSpeed: 0.6, driftSpeed: 0.25, drift: 2 };
 export const CURRENT = { speed: 0.45, pointsPerRipple: 3 };
+export const WATERFALL = { streaks: 15, speed: 0.95, puffs: 7, churn: 2.1, ripples: 3, rippleSpeed: 0.22 };
+export const HARP = { brightness: 0.9 };
+export const FLOATING_LEAVES = { count: 9, speed: 0.55, turn: 0.35 };
+export const SEASON_FADE_SECONDS = 0.7;

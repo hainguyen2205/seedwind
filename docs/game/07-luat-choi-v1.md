@@ -146,7 +146,7 @@ Bảng này chỉ gồm các map của v1. Tất cả các map và cách chúng 
 
 | Khu | Kích thước (ô) | Có gì | Từ bước |
 |---|---|---|---|
-| Nông trại | 80 × 60 | Nhà có giường, sân cối xay gió, sáu luống trồng, khu gia cầm, khu gia súc, ao nuôi, sông có cầu, rừng bao quanh, ba lối ra (Làng, Rừng Lá Đỏ, Bờ Biển), thùng bán hàng (bước 7) | 1 |
+| Nông trại | 68 × 48 | Nhà có giường, cối xay gió kèm nhà kho, sáu luống trồng, khu gia cầm, khu gia súc, ao nuôi, sông có cầu, rừng bao quanh, ba lối ra (Làng, Rừng Lá Đỏ, Bờ Biển), thùng bán hàng (bước 7) | 1 |
 | Đồi Gió | 48 × 40 | Cối xay cổ, lối về làng phía nam | 6 |
 | Làng | 64 × 48 | Trung tâm của thế giới: quảng trường tròn có cối xay gió lớn, cửa hàng, bốn nhà dân, bảng tin, bốn trụ gió, suối có cầu, năm lối ra. Vị trí ghi trong `src/data/areas/village.ts` | 6 |
 
@@ -156,26 +156,32 @@ Toạ độ tính bằng ô, góc trên bên trái là (0, 0). Đây là bản p
 
 | Thành phần | Cột x | Hàng y | Đi qua được | Ghi chú |
 |---|---|---|---|---|
-| Cỏ | 0–79 | 0–59 | Có | Nền của mọi ô không có gì khác |
+| Cỏ | 0–67 | 0–47 | Có | Nền của mọi ô không có gì khác |
 | Rừng | Dải bắc, tây, nam và bờ đông | | Chỉ chặn ở gốc | Bao quanh thay cho hàng rào. Cây tự mọc theo `woods`, tự chừa đường, nước và nhà |
-| Nhà | 13–20 | 12–15 | Không | Cửa nhìn xuống phía nam, phần mái che được nhân vật |
-| Sân cối xay gió | 23–31 | 11–17 | Có | 9 × 7 ô lát đá. Cối xay đứng ở ô (27, 15), chỉ chặn ở chân |
-| Đường lớn | 17–79 | 20–25 | Có | Uốn cong từ nhà qua cầu, rộng 2,5 ô |
-| Khu trồng trọt | 7–32 | 27–41 | Có | Có rào, hai cổng: bắc (15–16, 27) và đông (32, 34–35) |
-| Ô đất | Bắt đầu ở cột 9, 17, 25 | Bắt đầu ở hàng 30, 36 | Có | Sáu luống, mỗi luống 6 × 4, tổng 144 ô. Lối đi giữa các luống rộng 2 ô |
-| Khu gia cầm | 37–46 | 9–18 | Có | Có rào, cổng nam (41–42, 18). Chuồng gà ở 38–42, 11–13 |
-| Khu gia súc | 49–61 | 7–20 | Có | Có rào, cổng nam (55–56, 20). Chuồng lớn ở 50–57, 9–12 |
-| Góc của gió | Chưa đặt | | Có | Góc cỏ sát ruộng để trồng hạt giống lạ. Cần chọn chỗ và vẽ thêm, không cuốc được |
-| Ao nuôi | 41–54 | 31–41 | Không | 14 × 11 ô, bo góc |
-| Sông | Quanh cột 63–69 | 0–59 | Không | Chảy từ bắc xuống nam, rộng 4 ô |
-| Cầu | 63–69 | 24–26 | Có | Chỗ duy nhất qua sông |
-| Lối ra Làng | 79 | 24 | Có | Lối chính. Trước bước 6 mọi lối ra đều bị mép bản đồ chặn lại |
-| Lối ra Rừng Lá Đỏ | 34 | 0 | Có | Đường mòn xuyên rừng thông |
-| Lối ra Bờ Biển | 50 | 59 | Có | Đường mòn đi dọc sông |
+| Đồi nhà ở | 0–30 | 0–17 | Có | Tầng cao nhất, dành riêng cho nhà và cối xay. Một lối lên duy nhất ở giữa nhà và cối xay: bậc đất chặn gỗ (19–21, 17–19) |
+| Thềm giữa | 0–67 | tới hàng 24 ở phía tây, 28 ở phía đông | Có | Đường lớn và hai khu chuồng. Ba lối xuống tầng dưới: dốc đất ở (13–14, 24) và (35–37, 24), bậc đất chặn gỗ ở (53–55, 28) |
+| Tầng ruộng và ao | 0–67 | tới hàng 42 | Có | Thấp hơn thềm giữa một bậc. Sông đổ thành thác nhỏ ở hàng 28 |
+| Vũng cát | 35–56 | 42–47 | Có | Tầng thấp nhất, xuống bằng dốc đất lẫn cát (51–53, 42) |
+| Nhà | 10–17 | 8–11 | Không | Cửa nhìn xuống phía nam, phần mái che được nhân vật |
+| Cối xay kèm nhà kho | 20–28 | 8–11 | Không | Một công trình: kho mái đỏ ở phía tây, tháp cối xay ở phía đông. Kho mới là hình, chưa cất đồ được |
+| Sân nhà và cối xay | 8–29 | 9–16 | Có | Một sân lát đá chung cho cả hai, chừa khoảng trống phía trước (hàng 12–16). Xe kéo và thùng gỗ đứng trước cối xay |
+| Đường lớn | 14–67 | 20–25 | Có | Chạy dưới chân đồi nhà ở rồi qua cầu, rộng 2,5 ô |
+| Khu trồng trọt | 5–30 | 26–40 | Có | Có rào, hai cổng: bắc (13–14, 26) và đông (30, 33–34) |
+| Ô đất | Bắt đầu ở cột 7, 15, 23 | Bắt đầu ở hàng 29, 35 | Có | Sáu luống, mỗi luống 6 × 4, tổng 144 ô. Lối đi giữa các luống rộng 2 ô |
+| Khu gia cầm | 34–43 | 8–17 | Có | Có rào, cổng nam (38–39, 17). Chuồng gà ở 35–39, 10–12 |
+| Khu gia súc | 45–55 | 6–19 | Có | Có rào, cổng nam (50–51, 19). Chuồng lớn ở 46–53, 8–11 |
+| Góc của gió | 32–38 | 35–40 | Có | Góc cỏ cao ngay ngoài cổng đông của ruộng, không cuốc được. Ụ đất trồng hạt giống lạ ở ô (34,5, 37), chỉ chặn ở chân ụ |
+| Bãi cát | 37–53 | 44–47 | Có | Cát và vỏ sò báo trước Bờ Biển, mép loang tự nhiên vào cỏ |
+| Ao nuôi | 39–52 | 30–40 | Không | 14 × 11 ô, bo góc |
+| Sông | Quanh cột 56–62 | 0–47 | Không | Chảy từ bắc xuống nam, rộng 4 ô |
+| Cầu | 56–62 | 23–25 | Có | Chỗ duy nhất qua sông |
+| Lối ra Làng | 67 | 23 | Có | Lối chính. Trước bước 6 mọi lối ra đều bị mép bản đồ chặn lại |
+| Lối ra Rừng Lá Đỏ | 32 | 0 | Có | Đường mòn xuyên rừng thông lẫn cây lá đỏ |
+| Lối ra Bờ Biển | 48 | 47 | Có | Đường mòn đi dọc sông |
 | Đồ trang trí, vật nuôi | | | Chỉ chặn ở chân | Vị trí ghi trong `props` của `src/data/areas/farm.ts`. Tán cây che nhân vật thì mờ đi. Vật nuôi mới đứng yên để đối chiếu tỷ lệ |
 | Rau mẫu | Ba luống | | Có | Chỉ để trang trí, đổi theo mùa, bước 2 thay bằng cây trồng thật |
 
-Khi vào game, nhân vật đứng ở ô (16, 17) trước cửa nhà, nhìn xuống dưới. Màu từng loại ô nằm trong `src/render/tokens/ground.ts`.
+Khi vào game, nhân vật đứng ở ô (14, 16) trước cửa nhà, nhìn xuống dưới. Màu từng loại ô nằm trong `src/render/tokens/ground.ts`.
 
 ## Giao diện
 

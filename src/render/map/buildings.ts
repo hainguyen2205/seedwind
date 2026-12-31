@@ -8,6 +8,7 @@ import { addGreatWindmill } from "../objects/buildings/great-windmill";
 import { addHouse } from "../objects/buildings/house";
 import { shop } from "../objects/buildings/shop";
 import { storytellerHouse } from "../objects/buildings/storyteller-house";
+import { addWindmill } from "../objects/buildings/windmill";
 import type { Stage } from "../objects/shared/stage";
 
 type BuildingBuilder = (stage: Stage, plot: TileRect) => { chimney?: PixelPoint };
@@ -16,6 +17,7 @@ const BUILDERS: Partial<Record<BuildingKind, BuildingBuilder>> = {
     farmhouse: addHouse,
     coop: addCoop,
     barn: addBarn,
+    windmill: addWindmill,
     great_windmill: addGreatWindmill,
     shop,
     carpenter_house: carpenterHouse,

@@ -2,14 +2,16 @@
 
 > **Đang làm:** thiết kế 3 map đợt 1 (Nông Trại, Đồi Gió, Làng) trong `src/view/`, trước khi làm tiếp bước 1.
 > Nông trại:
-> - [x] Bố cục 80 × 60, tỷ lệ theo nhân vật, độ nét gấp đôi.
+> - [x] Bố cục 68 × 48, tỷ lệ theo nhân vật, độ nét gấp đôi.
 > - [x] Nền, sông, cầu, đường mòn, rừng bao quanh, ba lối ra.
-> - [x] Nhà, cối xay gió, chuồng gà, chuồng lớn, rào cho từng khu.
+> - [x] Nhà, cối xay gió kèm nhà kho, chuồng gà, chuồng lớn, rào cho từng khu.
 > - [x] Cây, bụi, đá, đồ nhỏ, rau mẫu, lá súng và lau sậy.
 > - [x] Nhân vật đi lại trên map, camera đi theo.
 > - [x] Cách vẽ mềm, theo nét cọ, cho cả bốn mùa.
+> - [x] Khớp câu chuyện: cánh cối gỗ cũ, góc của gió, cây lá đỏ phía bắc, bãi cát phía nam, lá trôi trên sông.
+> - [x] Chia bốn tầng cao thấp: đồi nhà và cối xay, thềm giữa, tầng ruộng và ao, vũng cát.
 > - [ ] Vẽ lại nhân vật, bù nhìn, gà, vịt theo nét mới.
-> - [ ] Nối lại đổi mùa và thời tiết trên map mới.
+> - [x] Nối lại đổi mùa và thời tiết trên map mới, có thanh công cụ để xem thử.
 >
 > Làng:
 > - [x] Nền, quảng trường tròn, năm con đường, suối, cầu, rừng, khung giữ chỗ cho công trình.
@@ -17,7 +19,10 @@
 > - [x] Chong chóng, đèn, luống hoa, giếng, bảng tin.
 > - [x] Cối xay gió lớn có chong chóng chỉ hướng trên đỉnh, bốn trụ gió khắc tinh linh.
 > - [x] Cửa hàng và bốn nhà dân, mỗi nhà một dáng và một màu mái.
-> - [ ] Chuông gió, dây cờ, diều, tượng chỉ hướng gió trên mái.
+> - [x] Khớp câu chuyện: nền nhà cũ, lối đá vào Phố Cũ, góc của gió, thác Suối Cối, đàn gió, dây cờ, diều mắc cây, bốn mép map đổi dần theo vùng kế bên.
+> - [x] Dọn quảng trường: cối xay lùi lên bệ đá riêng, bốn trụ gió đứng đúng hướng, giếng và bảng tin dời ra ngoài.
+> - [x] Chia làng thành bốn tầng cao thấp có vách, lối lên và bóng đổ.
+> - [ ] Tượng chỉ hướng gió trên mái các nhà.
 >
 > Thứ tự làm map nằm trong [05-ban-do.md](../game/05-ban-do.md).
 
@@ -91,7 +96,7 @@ app.ticker.add((ticker) => {
 
 ### 1c. Bối cảnh nông trại
 
-- [x] Ghi bản đồ nông trại (nay là 80 × 60) vào `data/areas/farm.ts` theo mục "Bối cảnh nông trại" trong [07-luat-choi-v1.md](../game/07-luat-choi-v1.md).
+- [x] Ghi bản đồ nông trại (nay là 68 × 48) vào `data/areas/farm.ts` theo mục "Bối cảnh nông trại" trong [07-luat-choi-v1.md](../game/07-luat-choi-v1.md).
 - [x] Vẽ nền: cỏ, đường, nước, đất trồng. Vẽ sẵn thành một ảnh lớn lúc khởi động, không vẽ lại từng ô mỗi khung hình.
 - [x] Vẽ nhà, cây to và hàng rào thành vật thể riêng, không vẽ chung với nền.
 - [x] Vật ở dưới màn hình che vật ở trên, dùng `sortableChildren` và `zIndex`.
@@ -118,7 +123,7 @@ app.ticker.add((ticker) => {
 - Quên `await app.init()`. Trang trắng trên GitHub Pages vì quên đặt `base`.
 - `npm run build` không kiểm tra kiểu, nên build xong vẫn có thể còn lỗi kiểu mà chỉ `npm run check` mới báo.
 - Lẫn lộn pixel gốc với pixel màn hình. Chọn pixel gốc cho mọi thứ trong `core/`, chỉ nhân hệ số phóng ở `world.scale`.
-- Bản đồ phóng 3 lần rộng 1920 × 1440. Màn hình lớn hơn thế thì đặt bản đồ vào giữa, vì camera không còn chỗ để đi.
+- Bản đồ phóng 3 lần rộng 3264 × 2304. Màn hình lớn hơn thế thì đặt bản đồ vào giữa, vì camera không còn chỗ để đi.
 - Giữ phím Space làm động tác chạy liên tục. Chỉ xử lý lần nhấn đầu (`event.repeat` bằng `false`).
 
 **Xong khi:** mở link công khai, đi 8 hướng khắp nông trại không xuyên tường, không kẹt góc, camera dừng ở mép bản đồ,

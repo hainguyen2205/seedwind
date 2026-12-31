@@ -24,6 +24,8 @@ const STEP_COLORS: Record<StepSurface, string[]> = {
     water: ["#BFE6F2"],
     yard: ["#F6ECD0", "#EBD8A8"],
     stone: ["#D8D6CC", "#C4C2B8"],
+    sand: ["#F6ECD0", "#EBD8A8"],
+    old_paving: ["#D8D6CC", "#C4C2B8"],
     plaza: ["#D8D6CC", "#C4C2B8"],
     stairs: ["#D8D6CC", "#C4C2B8"],
     cliff: ["#D8D6CC", "#C4C2B8"],

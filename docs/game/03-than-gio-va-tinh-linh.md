@@ -107,7 +107,7 @@ Chỉ lấy cảm hứng. Tên gọi, hình dáng và câu chuyện trong game �
 | Chuyện thủy thủ Bắc Âu: mua gió thắt trong nút dây | **Dây nút gió**: gỡ một nút để nhờ gió nhẹ, hai nút gió vừa, ba nút gió mạnh | Người đánh cá |
 | Việt Nam: Thần Gió có chiếc quạt màu nhiệm | **Quạt lá**: quạt một cái, lá và hạt quanh người chơi bay lên | Bà kể chuyện |
 | Việt Nam: cây ngải gió báo trời sắp nổi gió | **Cỏ báo gió**: lá cuộn lại từ chiều nếu mai gió mạnh. Chỉ biết mạnh hay nhẹ, muốn biết hướng thì phải lên xem cối xay cổ | Nông Trại, Đồi Gió |
-| Hy Lạp: cây đàn tự ngân khi gió thổi qua | **Đàn gió** trên hiên nhà, mỗi hướng gió một giai điệu | Nhà bà kể chuyện |
+| Hy Lạp: cây đàn tự ngân khi gió thổi qua | **Đàn gió** bên đường lên đồi, mỗi hướng gió một giai điệu | Đối diện nhà bà kể chuyện |
 
 Ở v1 tất cả chỉ là cảnh vật. Vật phẩm và luật về gió bắt đầu từ v2.
 

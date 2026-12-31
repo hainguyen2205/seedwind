@@ -1,10 +1,12 @@
 import { Application } from "pixi.js";
+import { mount } from "svelte";
 import "./app.css";
 import { createGame } from "./core/game";
 import { farm } from "./data/areas/farm";
 import { village } from "./data/areas/village";
 import { listenToKeyboard, onKeyPress, readMoveInput } from "./input/keyboard";
 import { SCREEN_BACKDROP } from "./render/tokens/light";
+import SeasonPicker from "./ui/SeasonPicker.svelte";
 import { createView } from "./view/view";
 
 const LONGEST_STEP = 0.1;
@@ -28,6 +30,8 @@ const game = createGame(area);
 const { state } = game;
 const view = createView(area, state.environment.season, state.player);
 app.stage.addChild(view.container);
+game.subscribe(view.handleEvent);
+mount(SeasonPicker, { target: document.body, props: { game } });
 
 let isWholeMapShown = false;
 listenToKeyboard();

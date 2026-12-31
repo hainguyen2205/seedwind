@@ -1,20 +1,23 @@
 import { Sprite } from "pixi.js";
-import { bottomCenterOf, CLIFF_HEIGHT, curveDistance, isGrassAround, plazaDistance, pondDistance, TILE_SIZE, tileKindAt, toBox, uplandDistance } from "../../core/grid";
+import { bottomCenterOf, curveDistance, isGrassAround, plazaDistance, pondDistance, TILE_SIZE, tileKindAt, toBox } from "../../core/grid";
 import { createRandom } from "../../core/rng";
-import { distanceToBox } from "../../core/shapes";
+import { blendAll, distanceToBox } from "../../core/shapes";
 import type { Distance } from "../../core/shapes";
 import type { AreaDef, PropDef, Season, ZoneDef } from "../../core/types";
-import { blade, brushTexture, dab } from "../art/brush";
+import { blade, brushTexture, dab, line } from "../art/brush";
 import type { Brush } from "../art/brush";
 import { createCanvas } from "../art/canvas";
 import { smoothNoise } from "../art/random";
-import { CLIFF, EDGE, ROUNDING, SCATTER } from "../tokens/detail";
-import { GROUND_COLORS } from "../tokens/ground";
+import { EDGE, OLD_PAVING, PLAZA, ROUNDING, SAND_DRIFT, SCATTER, SLOPE } from "../tokens/detail";
+import { GROUND_COLORS, SHELLS } from "../tokens/ground";
 import type { GroundColors } from "../tokens/ground";
 import { FALLEN_LEAVES } from "../tokens/plants";
 import { GROUND_DENSITY } from "../tokens/scale";
-import { bankPainter, cliffPainter, meadowPainter, pathShader, waterPainter, ZONE_SHADERS } from "./shaders";
-import { blendAll, reachingMapEdge, sampled } from "./shapes";
+import { paintPlazaMarks } from "./plaza-marks";
+import { createRelief } from "./relief";
+import type { Passage, Relief } from "./relief";
+import { bankPainter, cutStonePainter, cuttingPainter, meadowPainter, pathShader, waterPainter, ZONE_SHADERS } from "./shaders";
+import { reachingMapEdge, sampled } from "./shapes";
 
 const BANK_REACH = 5.6;
 const WASH_DENSITY = 2;
@@ -28,12 +31,20 @@ export function createGround(area: AreaDef, props: PropDef[], season: Season): S
     const colors = GROUND_COLORS[season];
     const width = area.columns * TILE_SIZE;
     const height = area.rows * TILE_SIZE;
-    const terrain = createTerrain(area, colors, width, height);
+    const relief = createRelief(area, colors, width, height);
+    const terrain = createTerrain(area, colors, relief, width, height);
     const texture = brushTexture(width, height, (brush) => {
         brush.drawImage(paintTerrain(terrain, width, height), 0, 0, width, height);
+        for (const zone of area.zones.filter(({ ground }) => ground === "plaza")) paintPlazaMarks(brush, zone, props);
+        relief.paintLight(brush);
         paintGrassMarks(brush, area, colors);
         paintFringe(brush, terrain, colors, width, height);
         paintFallenLeaves(brush, area, props, season);
+        for (const zone of area.zones.filter(({ ground }) => ground === "sand")) {
+            const distance = zoneDistance(zone, area);
+            paintBlownSand(brush, area, zone, distance, colors);
+            paintShells(brush, zone, distance);
+        }
     }, GROUND_DENSITY);
     return new Sprite(texture);
 }
@@ -62,15 +73,33 @@ function packColor(color: string): number {
 
 function zoneDistance(zone: ZoneDef, area: AreaDef): Distance {
     if (zone.ground === "plaza") return plazaDistance(zone);
+    if (zone.ground === "sand") return sandDistance(zone, area);
+    if (zone.ground === "old_paving") return oldPavingDistance(zone);
     return distanceToBox(toBox(reachingMapEdge(zone, area)), zone.ground === "soil" ? ROUNDING.field : ROUNDING.yard);
 }
 
-function createTerrain(area: AreaDef, colors: GroundColors, width: number, height: number): Terrain {
-    const pathDistance = sampled(blendAll(area.paths.map(curveDistance)), width, height);
+function oldPavingDistance(zone: ZoneDef): Distance {
+    const toBoxEdge = distanceToBox(toBox(zone), OLD_PAVING.rounding);
+    return (x, y) => toBoxEdge(x, y) + (smoothNoise(x / 13, y / 11 + 6) - 0.35) * OLD_PAVING.raggedness;
+}
+
+function sandDistance(zone: ZoneDef, area: AreaDef): Distance {
+    const isAtMapEnd = zone.row + zone.rows === area.rows;
+    const rows = zone.rows + (isAtMapEnd ? SAND_DRIFT.rowsPastMapEnd : 0);
+    const toBoxEdge = distanceToBox(toBox({ ...zone, rows }), SAND_DRIFT.rounding);
+    return (x, y) => toBoxEdge(x, y) + (smoothNoise(x / 38, y / 30 + 12) - 0.35) * SAND_DRIFT.reach;
+}
+
+function createTerrain(area: AreaDef, colors: GroundColors, relief: Relief, width: number, height: number): Terrain {
+    const pathDistance = sampled(blendAll(area.paths.map(curveDistance), EDGE.pathBlend), width, height);
     const zones = area.zones.map((zone) => ({
+        ground: zone.ground,
         distance: zoneDistance(zone, area),
         shade: ZONE_SHADERS[zone.ground](colors, zone),
+        widensPaths: zone.ground !== "sand" && zone.ground !== "old_paving",
+        kerb: zone.ground === "plaza" ? PLAZA.kerb : 0,
     }));
+    const kerbAt = cutStonePainter(PLAZA.kerb);
     const waters = [
         ...area.ponds.map((pond) => ({ distance: pondDistance(pond), reach: (Math.min(pond.columns, pond.rows) / 2) * TILE_SIZE })),
         ...area.streams.map((stream) => ({ distance: curveDistance(stream), reach: (stream.width / 2) * TILE_SIZE })),
@@ -78,9 +107,7 @@ function createTerrain(area: AreaDef, colors: GroundColors, width: number, heigh
     const shadePath = pathShader(colors.path);
     const grassAt = meadowPainter(colors.grass);
     const bankAt = bankPainter(colors);
-    const cliffAt = cliffPainter(colors);
-    const upland = sampled(uplandDistance(area), width, height);
-    const hasUpland = area.uplands.length > 0;
+    const cuttingAt = cuttingPainter(colors);
 
     const wobbleAt = (x: number, y: number) => (smoothNoise(x / 7, y / 7) - 0.5) * 5 + (smoothNoise(x / 2.4, y / 2.4) - 0.5) * 1.6;
     const shoreAt = (x: number, y: number) => wobbleAt(x, y) * 0.5 + (smoothNoise(x / 34, y / 34) - 0.5) * 8;
@@ -101,41 +128,61 @@ function createTerrain(area: AreaDef, colors: GroundColors, width: number, heigh
         }
 
         const wobble = wobbleAt(x, y);
-        let glow = 0;
-        if (hasUpland) {
-            const toUpland = upland(x, y) + wobble * 0.5;
-            const toFoot = upland(x, y - CLIFF_HEIGHT) + wobble * 0.5;
-            if (toUpland >= 0 && toFoot < 0) return cliffAt(x, y, Math.min(1, toUpland / CLIFF_HEIGHT));
-            if (toUpland < 0) glow = Math.max(0, 1 + toUpland / CLIFF.lip) * CLIFF.lipGlow;
-            else toEdge = Math.min(toEdge, toFoot);
-        }
+        const wall = relief.wallAt(x, y, wobble);
+        const passage = relief.passageAt(x, y, pathDistance(x, y) + wobble * 0.7);
+        if (passage && (wall || passage.toSide < 0)) return passageColor(x, y, passage);
+        if (wall) return wall;
+        toEdge = Math.min(toEdge, relief.distanceToWall(x, y, wobble));
         let toZone = Infinity;
-        for (const { distance, shade } of zones) {
+        for (const { distance, shade, widensPaths, kerb } of zones) {
             const inside = distance(x, y) + wobble * 0.4;
             if (inside < 0) return shade(x, y, inside, turfShadeOf(distance(x, y - EDGE.turfHeight) + wobble * 0.4));
-            toZone = Math.min(toZone, inside);
+            const toFoot = kerb > 0 ? distance(x, y - kerb) + wobble * 0.4 : inside;
+            if (toFoot < 0) return kerbAt(x, y, Math.min(1, inside / kerb));
+            if (widensPaths) toZone = Math.min(toZone, inside, toFoot);
+            else toEdge = Math.min(toEdge, inside);
         }
 
         const toPath = pathDistance(x, y) + wobble * 0.7;
         const isJunction = toPath < EDGE.junctionReach && toZone < EDGE.junctionReach && toPath + toZone < EDGE.junctionReach + 2;
         if (isJunction) return shadePath(x, y, -EDGE.junctionReach, 0);
         if (toPath < 0) return shadePath(x, y, toPath, turfShadeOf(pathDistance(x, y - EDGE.turfHeight) + wobble * 0.7));
-        return grassAt(x, y, Math.min(toEdge, toZone, toPath), glow);
+        return grassAt(x, y, Math.min(toEdge, toZone, toPath), relief.lipGlowAt(x, y, wobble));
+    }
+
+    function driftedSandAt(x: number, y: number): string | undefined {
+        const reach = SLOPE.sandReach * smoothNoise(x / 6, y / 4);
+        const sand = zones.find(({ ground, distance }) => ground === "sand" && distance(x, y) < reach);
+        return sand?.shade(x, y, -EDGE.softness, 0);
+    }
+
+    function passageColor(x: number, y: number, { look, along, toSide, bank }: Passage): string {
+        const steepness = Math.sin(Math.PI * along);
+        if (look === "old_stone") return grassAt(x, y, 0, -steepness * 0.1);
+        if (toSide >= 0) return grassAt(x, y, toSide, -steepness * 0.12);
+        const driftedSand = driftedSandAt(x, y);
+        if (driftedSand) return driftedSand;
+        if (toSide > -bank) {
+            const isFacingSun = pathDistance(x + 1, y) > pathDistance(x - 1, y);
+            return cuttingAt(x, y, 1 + toSide / bank, isFacingSun);
+        }
+        const sag = (toSide * toSide) / 60 + (smoothNoise(x / 6, y / 9) - 0.5) * 5;
+        const ridge = ((((y + sag) / SLOPE.ridgeGap) % 1) + 1) % 1;
+        const ridgeShade = look === "slope" ? Math.max(0, 1 - ridge * 3.2) * steepness * SLOPE.ridgeShade : 0;
+        return shadePath(x, y, toSide + bank, steepness * SLOPE.shade + ridgeShade);
     }
 
     function grassDepthAt(x: number, y: number): number {
         const wobble = wobbleAt(x, y);
         const toWater = Math.min(...waters.map(({ distance }) => distance(x, y))) + shoreAt(x, y) - BANK_REACH;
-        const toZone = Math.min(...zones.map(({ distance }) => distance(x, y))) + wobble * 0.4;
+        const nearestZone = (isWidening: boolean) =>
+            Math.min(...zones.filter(({ widensPaths }) => widensPaths === isWidening).map(({ distance, kerb }) => Math.min(distance(x, y), distance(x, y - kerb)))) + wobble * 0.4;
+        const toZone = nearestZone(true);
         const toPath = pathDistance(x, y) + wobble * 0.7;
         const isJunction = toPath + toZone < EDGE.junctionReach + 2;
-        return isJunction ? -1 : Math.min(toWater, toZone, toPath, cliffDepthAt(x, y, wobble));
-    }
-
-    function cliffDepthAt(x: number, y: number, wobble: number): number {
-        if (!hasUpland) return Infinity;
-        const toUpland = upland(x, y) + wobble * 0.5;
-        return toUpland < 0 ? -toUpland : upland(x, y - CLIFF_HEIGHT) + wobble * 0.5;
+        const passage = relief.passageAt(x, y, toPath);
+        if (passage && (passage.toSide < 0 || relief.wallAt(x, y, wobble))) return passage.toSide;
+        return isJunction ? -1 : Math.min(toWater, toZone, nearestZone(false), toPath, relief.distanceToWall(x, y, wobble));
     }
 
     return { colorAt, grassDepthAt };
@@ -191,7 +238,7 @@ function paintFallenLeaves(brush: Brush, area: AreaDef, props: PropDef[], season
     const fallenLeaves = FALLEN_LEAVES[season];
     const random = createRandom(43);
     for (const prop of props) {
-        if (prop.kind !== "cherry_tree" && prop.kind !== "oak_tree") continue;
+        if (prop.kind !== "cherry_tree" && prop.kind !== "oak_tree" && prop.kind !== "maple_tree") continue;
         const colors = fallenLeaves[prop.kind];
         if (colors.length === 0) continue;
         const foot = bottomCenterOf(prop);
@@ -204,5 +251,42 @@ function paintFallenLeaves(brush: Brush, area: AreaDef, props: PropDef[], season
             if (ground !== "grass" && ground !== "path") continue;
             dab(brush, x, y, 1, 0.6, colors[Math.floor(random() * colors.length)], random() * Math.PI);
         }
+    }
+}
+
+function paintBlownSand(brush: Brush, area: AreaDef, zone: ZoneDef, distance: Distance, { sand }: GroundColors): void {
+    const random = createRandom(71);
+    const { x: left, y: top, width, height } = toBox(zone);
+    const reach = SAND_DRIFT.blownReach;
+    const margin = reach + SAND_DRIFT.reach / 2;
+    for (let index = 0; index < zone.columns * zone.rows * SAND_DRIFT.blownPerTile; index++) {
+        const x = left - margin + random() * (width + margin * 2);
+        const y = top - margin + random() * (height + margin);
+        const size = 0.3 + random() * 0.6;
+        const nearness = 1 - distance(x, y) / reach;
+        if (nearness > 1.05 || random() > nearness ** 2 || !isGrassOrSand(area, x, y)) continue;
+        brush.globalAlpha = 0.3 + nearness * 0.4;
+        dab(brush, x, y, size * 1.5, size * 0.7, sand.base);
+    }
+    brush.globalAlpha = 1;
+}
+
+function isGrassOrSand(area: AreaDef, x: number, y: number): boolean {
+    const ground = tileKindAt(area, Math.floor(x / TILE_SIZE), Math.floor(y / TILE_SIZE));
+    return ground === "grass" || ground === "sand";
+}
+
+function paintShells(brush: Brush, zone: ZoneDef, distance: Distance): void {
+    const random = createRandom(67);
+    const { x: left, y: top, width, height } = toBox(zone);
+    for (let index = 0; index < zone.columns * zone.rows * SAND_DRIFT.shellsPerTile; index++) {
+        const x = left + random() * width;
+        const y = top + random() * height;
+        const angle = random() * Math.PI;
+        const { shade, base } = SHELLS[index % SHELLS.length];
+        if (distance(x, y) > -TILE_SIZE / 2) continue;
+        dab(brush, x + 0.3, y + 0.5, 1.9, 1.4, shade, angle);
+        dab(brush, x, y, 1.5, 1.1, base, angle);
+        for (const spread of [-0.5, 0, 0.5]) line(brush, [[x, y], [x + Math.cos(angle + spread) * 1.3, y + Math.sin(angle + spread) * 1.3]], 0.25, shade);
     }
 }

@@ -103,16 +103,42 @@ export const BUSH_BLOOMS: Record<Season, BloomColors> = {
     winter: { petal: "#CF4A4E", center: "#FFC2B8" },
 };
 
-export const FALLEN_LEAVES: Record<Season, { cherry_tree: string[]; oak_tree: string[]; countPerTree: number }> = {
-    spring: { cherry_tree: ["#FCDCE6", "#F3B4CB", "#E99CBA"], oak_tree: [], countPerTree: 34 },
-    summer: { cherry_tree: [], oak_tree: [], countPerTree: 0 },
+export const MAPLE_LEAVES: Record<Season, LeafShades[] | null> = {
+    spring: [["#702F3D", "#A24446", "#CB6152", "#E68B6C", "#F8BC98"]],
+    summer: [["#642838", "#92383F", "#B94E47", "#D8745A", "#F0A480"]],
+    autumn: [["#64202E", "#942D32", "#C23E38", "#E06247", "#F79A6E"]],
+    winter: null,
+};
+
+type LeafyTree = "cherry_tree" | "oak_tree" | "maple_tree";
+
+export const FALLEN_LEAVES: Record<Season, Record<LeafyTree, string[]> & { countPerTree: number }> = {
+    spring: {
+        cherry_tree: ["#FCDCE6", "#F3B4CB", "#E99CBA"],
+        oak_tree: [],
+        maple_tree: ["#D9705A", "#B94E47", "#EE9A78"],
+        countPerTree: 34,
+    },
+    summer: { cherry_tree: [], oak_tree: [], maple_tree: ["#C95C4C", "#A8443F", "#E08A66"], countPerTree: 26 },
     autumn: {
         cherry_tree: ["#D9622B", "#BF4A2A", "#EE8A3C"],
         oak_tree: ["#F2C548", "#E0A52E", "#C98722"],
+        maple_tree: ["#C23E38", "#A02E30", "#E8694A"],
         countPerTree: 70,
     },
-    winter: { cherry_tree: [], oak_tree: [], countPerTree: 0 },
+    winter: { cherry_tree: [], oak_tree: [], maple_tree: [], countPerTree: 0 },
 };
+
+export const FLOATING_LEAF = { outline: "#8C3436", base: "#D4574A", light: "#F09A76" };
+
+export const TALL_GRASS: Record<Season, { dark: string; base: string; light: string; plume: string; plumeShine: string; height: number }> = {
+    spring: { dark: "#5C9C48", base: "#83BE56", light: "#BDE07C", plume: "#E6DDAA", plumeShine: "#FFF8DA", height: 15 },
+    summer: { dark: "#3F8240", base: "#65A64B", light: "#A2CC66", plume: "#E9D594", plumeShine: "#FFF2C4", height: 17 },
+    autumn: { dark: "#98793A", base: "#C09E4C", light: "#E4C878", plume: "#F2E2B6", plumeShine: "#FFF9E6", height: 17 },
+    winter: { dark: "#9A8F78", base: "#BDB194", light: "#DAD1BA", plume: "#F0F4F7", plumeShine: "#FFFFFF", height: 11 },
+};
+
+export const STRANGE_SEED = { outline: "#7A5226", wing: "#F6E2A6", vein: "#CFA85A", nut: "#C08A3E", shine: "#FFF1C4" };
 
 export const REEDS: Record<Season, { head: string; light: string; dark: string }> = {
     spring: { head: "#8A5A38", light: "#8CBF58", dark: "#5A9148" },

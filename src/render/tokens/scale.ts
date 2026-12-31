@@ -14,6 +14,7 @@ export const HEIGHT = {
     mailbox: people(0.8),
     oak: people(3.8),
     cherry: people(3.2),
+    maple: people(3.5),
     pine: people(4.2),
     bush: people(0.8),
     cow: people(0.9),
@@ -23,6 +24,11 @@ export const HEIGHT = {
     well: people(1.9),
     windPillar: people(2.4),
     villageHouse: people(5.4),
+    storehouse: people(4.3),
     greatWindmill: people(10),
     noticeBoard: people(1.35),
+    brokenPillar: people(1.9),
+    windHarp: people(2.2),
 };
+
+export const RUIN = { wall: 70, stub: 28, side: 44 };

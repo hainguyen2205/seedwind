@@ -1,10 +1,9 @@
-import { CLIFF_HEIGHT } from "../../core/grid";
+import { RISE_HEIGHT } from "../../core/grid";
 import type { Distance } from "../../core/shapes";
 import type { AreaDef, TileRect } from "../../core/types";
-import { EDGE } from "../tokens/detail";
 
 const FIELD_CELL = 4;
-const FIELD_MARGIN = Math.ceil(CLIFF_HEIGHT / FIELD_CELL) + 1;
+const FIELD_MARGIN = Math.ceil((RISE_HEIGHT.cliff * 2) / FIELD_CELL) + 1;
 
 export function reachingMapEdge(rect: TileRect, area: AreaDef): TileRect {
     const left = rect.column === 0 ? rect.column - 1 : rect.column;
@@ -12,16 +11,6 @@ export function reachingMapEdge(rect: TileRect, area: AreaDef): TileRect {
     const right = rect.column + rect.columns + (rect.column + rect.columns === area.columns ? 1 : 0);
     const bottom = rect.row + rect.rows + (rect.row + rect.rows === area.rows ? 1 : 0);
     return { column: left, row: top, columns: right - left, rows: bottom - top };
-}
-
-export function blendAll(distances: Distance[]): Distance {
-    return (x, y) => distances.reduce((nearest, distance) => blend(nearest, distance(x, y)), Infinity);
-}
-
-function blend(a: number, b: number): number {
-    if (a === Infinity) return b;
-    const closeness = Math.max(EDGE.pathBlend - Math.abs(a - b), 0) / EDGE.pathBlend;
-    return Math.min(a, b) - (closeness * closeness * EDGE.pathBlend) / 4;
 }
 
 // Measuring every curve for each of the ground's millions of pixels takes seconds, so distances are read off a coarse grid.

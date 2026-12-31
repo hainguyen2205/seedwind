@@ -28,14 +28,14 @@ describe("farm map", () => {
     });
 
     test("stands the windmill in its yard", () => {
-        const windmills = farm.props.filter(({ kind }) => kind === "windmill");
+        const windmills = farm.buildings.filter(({ kind }) => kind === "windmill");
 
         expect(windmills).toHaveLength(1);
-        expect(tileKindAt(farm, windmills[0].column, windmills[0].row)).toBe("stone");
+        expect(tileKindAt(farm, windmills[0].column, windmills[0].row + windmills[0].rows)).toBe("stone");
     });
 
     test("leads a path to every exit", () => {
-        for (const { column, row } of farm.exits) expect(tileKindAt(farm, column, row)).toBe("path");
+        for (const { leadsTo, column, row } of farm.exits) expect(tileKindAt(farm, column, row)).toBe(leadsTo === "beach" ? "sand" : "path");
     });
 
     test("keeps trees and props off the paths, the bridge and the water", () => {
@@ -58,6 +58,15 @@ describe("farm map", () => {
         const village = farm.exits.find(({ leadsTo }) => leadsTo === "village")!;
 
         expect(reachableTiles(farm, buildObstacles(withoutBridge))).not.toContain(`${village.column},${village.row}`);
+    });
+
+    test("raises the house and the windmill above the fields, reached only by stairs", () => {
+        const reached = reachableTiles({ ...farm, stairs: [] });
+
+        expect(reached).toContain(`${farm.start.column},${farm.start.row}`);
+        expect(reached).toContain("22,15");
+        expect(reached).not.toContain("14,21");
+        expect(reached).not.toContain("14,28");
     });
 
     test("fences in the crops and the animals, not the whole map", () => {

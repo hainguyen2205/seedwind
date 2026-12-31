@@ -1,6 +1,7 @@
 import type { Texture } from "pixi.js";
 import { paintTexture } from "../art/pixels";
 import { between } from "../art/random";
+import { amountToFill } from "./effect";
 import type { WeatherEffect, WeatherFrame } from "./effect";
 import { createFlakes } from "./flakes";
 
@@ -19,7 +20,7 @@ export function createRain(splashOnGround: (x: number, y: number) => void): Weat
     function update(frame: WeatherFrame): void {
         const { environment, view, dt } = frame;
         drops.update(frame);
-        splashesDue = environment.weather === "rain" ? splashesDue + SPLASHES_PER_SECOND * dt : 0;
+        splashesDue = environment.weather === "rain" ? splashesDue + amountToFill(view, SPLASHES_PER_SECOND) * dt : 0;
         for (; splashesDue >= 1; splashesDue--) {
             splashOnGround(view.left + Math.random() * view.width, view.top + Math.random() * view.height);
         }

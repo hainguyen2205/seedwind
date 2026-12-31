@@ -9,8 +9,8 @@ describe("village map", () => {
     test("leads a walkable path to every exit", () => {
         const reached = reachableTiles(village);
 
-        for (const { column, row } of village.exits) {
-            expect(tileKindAt(village, column, row)).toBe("path");
+        for (const { leadsTo, column, row } of village.exits) {
+            expect(tileKindAt(village, column, row)).toBe(leadsTo === "beach" ? "sand" : "path");
             expect(reached).toContain(`${column},${row}`);
         }
     });
@@ -19,7 +19,7 @@ describe("village map", () => {
         const reached = reachableTiles(village);
 
         for (const { column, row, columns, rows } of village.buildings) {
-            expect(reached).toContain(`${Math.floor(column + columns / 2)},${row + rows}`);
+            expect(reached).toContain(`${Math.floor(column + columns / 2)},${Math.ceil(row + rows)}`);
         }
     });
 
@@ -40,14 +40,25 @@ describe("village map", () => {
         expect(reachableTiles(withoutStairs)).not.toContain(`${windHill.column},${windHill.row}`);
     });
 
-    test("gathers the great windmill and the four wind pillars on the round square", () => {
-        const { column, row, columns, rows } = village.buildings.find(({ kind }) => kind === "great_windmill")!;
-        const pillars = village.props.filter(({ kind }) => kind.endsWith("_pillar"));
+    test("stands each wind pillar on the side its spirit blows from", () => {
+        const plaza = village.zones.find(({ ground }) => ground === "plaza")!;
+        const middle = { column: plaza.column + plaza.columns / 2, row: plaza.row + plaza.rows / 2 };
+        const sideOf = (kind: string) => {
+            const { column, row } = village.props.find((prop) => prop.kind === kind)!;
+            expect(tileKindAt(village, column, Math.floor(row))).toBe("plaza");
+            return [Math.round((column + 0.5 - middle.column) / 6), Math.round((row + 1 - middle.row) / 6)];
+        };
 
-        expect(tileKindAt(village, column, row)).toBe("plaza");
-        expect(tileKindAt(village, column + columns - 1, row + rows - 1)).toBe("plaza");
-        expect(pillars).toHaveLength(4);
-        for (const pillar of pillars) expect(tileKindAt(village, pillar.column, Math.floor(pillar.row))).toBe("plaza");
-        expect(tileKindAt(village, 22, 16)).toBe("grass");
+        expect(sideOf("owl_pillar")).toEqual([0, -1]);
+        expect(sideOf("fox_pillar")).toEqual([1, 0]);
+        expect(sideOf("fish_pillar")).toEqual([0, 1]);
+        expect(sideOf("deer_pillar")).toEqual([-1, 0]);
+    });
+
+    test("keeps the great windmill on its own terrace, off the round square", () => {
+        const { column, row, columns, rows } = village.buildings.find(({ kind }) => kind === "great_windmill")!;
+
+        expect(tileKindAt(village, column, row)).toBe("stone");
+        expect(tileKindAt(village, column + columns - 1, row + rows - 1)).toBe("stone");
     });
 });

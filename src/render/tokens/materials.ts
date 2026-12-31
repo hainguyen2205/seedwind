@@ -8,12 +8,17 @@ export interface RoofShades extends GroundShades {
 
 export const WOOD = { outline: "#6B4434", dark: "#8F5F40", base: "#B98455", light: "#DDAE78" };
 export const BARK = { outline: "#4B3432", dark: "#5F4440", base: "#7C5A4C", light: "#A07A62" };
+export const AGED_WOOD = { outline: "#3E2C2A", dark: "#543C36", base: "#6E5044", light: "#8F6B58" };
 export const WALL = { outline: "#8C6E58", deep: "#BDA684", dark: "#DAC6A0", base: "#F1E3C4", light: "#FCF3DC" };
 export const STONE = { outline: "#6C6E7E", dark: "#8E91A0", base: "#B0B2BC", light: "#D2D2D6", deep: "#7A7D8E" };
 export const SANDSTONE = { outline: "#7D6A60", deep: "#A48E7C", dark: "#C2AC90", base: "#DCCAA8", light: "#F2E6CA" };
+export const MOSS = { dark: "#4F7F45", base: "#74A855", light: "#A5CF72" };
+export const HARP_STRING = { still: "#F4E3AE", singing: "#FFFDF0" };
+export const KITE = { rose: "#E9879F", gold: "#F0B84E", sky: "#6FB6CF", cream: "#F6EBD2" };
 export const GLASS = { dark: "#3F7FA6", base: "#5FA3C7", light: "#9AD3EA", shine: "#E3F6FC" };
 export const LAMP = { glow: "#FFE9A8", core: "#FFD86B" };
 export const CLOTH = { light: "#FFFAEC", fold: "#F6EAD0", dark: "#E4D3B4" };
+export const AGED_CLOTH = { light: "#E9D3A2", fold: "#D9BF8A", dark: "#BFA273" };
 export const PAINTED_WOOD = { deep: "#3A5F47", dark: "#38613F", base: "#4F7F5B", light: "#74A67B" };
 export const BARN_PAINT = { outline: "#6B3630", dark: "#944438", base: "#B45A48", light: "#CE7860" };
 export const HAY = { outline: "#7A5A24", dark: "#C9983F", base: "#E4BC5C", light: "#F5DB8B" };

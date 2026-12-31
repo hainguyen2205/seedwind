@@ -12,6 +12,7 @@ const emptyArea: AreaDef = {
     exits: [],
     paths: [],
     streams: [],
+    waterfalls: [],
     bridges: [],
     uplands: [],
     stairs: [],
@@ -22,6 +23,9 @@ const emptyArea: AreaDef = {
     buildings: [],
     props: [],
     crops: [],
+    buntings: [],
+    tallGrass: [],
+    flowerFields: [],
     butterflies: [],
 };
 

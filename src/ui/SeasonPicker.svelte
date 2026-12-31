@@ -19,7 +19,7 @@
 
     function handleKey(event: KeyboardEvent): void {
         if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-        if (event.code === "KeyM") game.dispatch({ type: "changeSeason", season: seasonAfter(shown.season) });
+        if (event.code === "KeyN") game.dispatch({ type: "changeSeason", season: seasonAfter(shown.season) });
         if (event.code === "KeyT") toggleWeather();
     }
 </script>
@@ -33,7 +33,7 @@
                 {i18n.text.seasons[season]}
             </button>
         {/each}
-        <kbd>M</kbd>
+        <kbd>N</kbd>
     </div>
     <div class="group" role="group" aria-label={i18n.text.weatherLabel}>
         {#each ["sunny", wetWeather] as const as weather (weather)}
@@ -63,8 +63,9 @@
         gap: 4px;
         padding: 5px;
         background: #f6e9cb;
-        border: 3px solid #4a2f1e;
-        box-shadow: inset 0 -3px 0 #d9bf90;
+        border: 2px solid #6b4a30;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px #1c2a2a55;
     }
 
     button {
@@ -73,6 +74,7 @@
         color: #4a2f1e;
         background: transparent;
         border: 0;
+        border-radius: 7px;
         cursor: pointer;
     }
 
@@ -94,6 +96,7 @@
         font: inherit;
         font-size: 12px;
         color: #6b4f3a;
-        border: 2px solid #cdb48a;
+        border: 1px solid #cdb48a;
+        border-radius: 5px;
     }
 </style>

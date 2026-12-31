@@ -1,11 +1,12 @@
-import { distanceToBox, distanceToCurve } from "./shapes";
+import { blendAll, distanceToBox, distanceToCurve } from "./shapes";
 import type { Box, Distance } from "./shapes";
-import type { AreaDef, CurveDef, PixelPoint, PondDef, TileKind, TilePoint, TileRect, ZoneDef } from "./types";
+import type { AreaDef, CurveDef, PixelPoint, PondDef, RiseKind, TileKind, TilePoint, TileRect, UplandDef, ZoneDef } from "./types";
 
 export const TILE_SIZE = 16;
-export const CLIFF_HEIGHT = 22;
+export const RISE_HEIGHT: Record<RiseKind, number> = { cliff: 30, terrace: 13, ledge: 16 };
 const POND_ROUNDNESS = 0.875;
-const UPLAND_ROUNDING = 40;
+const RISE_ROUNDING: Record<RiseKind, number> = { cliff: 40, terrace: 6, ledge: 40 };
+const UPLAND_BLEND = 32;
 const CLIFF_EDGE_THICKNESS = 5;
 
 export function bottomCenterOf(tile: TilePoint): PixelPoint {
@@ -42,11 +43,6 @@ export function pondDistance(pond: PondDef): Distance {
     return distanceToBox(toBox(pond), (Math.min(pond.columns, pond.rows) / 2) * TILE_SIZE * POND_ROUNDNESS);
 }
 
-export function uplandDistance(area: AreaDef): Distance {
-    const uplands = area.uplands.map((upland) => distanceToBox(toBox(upland), UPLAND_ROUNDING));
-    return (x, y) => uplands.reduce((nearest, distance) => Math.min(nearest, distance(x, y)), Infinity);
-}
-
 export function plazaDistance(zone: ZoneDef): Distance {
     return distanceToBox(toBox(zone), (Math.min(zone.columns, zone.rows) / 2) * TILE_SIZE);
 }
@@ -56,9 +52,31 @@ function isInZone(zone: ZoneDef, column: number, row: number): boolean {
     return zone.ground !== "plaza" || plazaDistance(zone)((column + 0.5) * TILE_SIZE, (row + 0.5) * TILE_SIZE) < 0;
 }
 
+export interface Elevation {
+    rise: RiseKind;
+    level: number;
+    height: number;
+    distance: Distance;
+}
+
+function createElevations(area: AreaDef): Elevation[] {
+    const tiers = new Map<string, UplandDef[]>();
+    for (const upland of area.uplands) {
+        const tier = `${upland.level} ${upland.rise}`;
+        tiers.set(tier, [...(tiers.get(tier) ?? []), upland]);
+    }
+    return [...tiers.values()]
+        .map((uplands) => {
+            const [{ rise, level }] = uplands;
+            const boxes = uplands.map((upland) => distanceToBox(toBox(upland), RISE_ROUNDING[rise]));
+            return { rise, level, height: RISE_HEIGHT[rise], distance: blendAll(boxes, UPLAND_BLEND) };
+        })
+        .sort((a, b) => b.level - a.level);
+}
+
 interface AreaShapes {
     water: Distance[];
-    upland: Distance;
+    elevations: Elevation[];
     paths: Distance[];
 }
 
@@ -69,7 +87,7 @@ function shapesOf(area: AreaDef): AreaShapes {
     if (known) return known;
     const shapes = {
         water: [...area.ponds.map(pondDistance), ...area.streams.map(curveDistance)],
-        upland: uplandDistance(area),
+        elevations: createElevations(area),
         paths: area.paths.map(curveDistance),
     };
     shapesByArea.set(area, shapes);
@@ -81,14 +99,23 @@ export function isWaterAt(area: AreaDef, x: number, y: number, margin = 0): bool
     return !isOnBridge && shapesOf(area).water.some((distance) => distance(x, y) < margin);
 }
 
-export function isCliffAt(area: AreaDef, x: number, y: number): boolean {
-    const { upland } = shapesOf(area);
-    return upland(x, y) >= 0 && upland(x, y - CLIFF_HEIGHT) < 0;
+export function elevationsOf(area: AreaDef): Elevation[] {
+    return shapesOf(area).elevations;
+}
+
+function slopeAt(area: AreaDef, x: number, y: number): "wall" | "edge" | "flat" {
+    for (const { distance, height } of elevationsOf(area)) {
+        const toEdge = distance(x, y);
+        if (toEdge >= 0 && distance(x, y - height) < 0) return "wall";
+        if (Math.abs(toEdge) < CLIFF_EDGE_THICKNESS) return "edge";
+        if (toEdge < 0) return "flat";
+    }
+    return "flat";
 }
 
 export function isCliffInTheWay(area: AreaDef, x: number, y: number): boolean {
     const isOnStairs = area.stairs.some((stairs) => distanceToBox(toBox(stairs), 0)(x, y) < TILE_SIZE / 2);
-    return !isOnStairs && (isCliffAt(area, x, y) || Math.abs(shapesOf(area).upland(x, y)) < CLIFF_EDGE_THICKNESS);
+    return !isOnStairs && slopeAt(area, x, y) !== "flat";
 }
 
 export function tileKindAt(area: AreaDef, column: number, row: number): TileKind {
@@ -97,7 +124,7 @@ export function tileKindAt(area: AreaDef, column: number, row: number): TileKind
     if (area.bridges.some((bridge) => isInside(bridge, column, row))) return "bridge";
     if (area.stairs.some((stairs) => isInside(stairs, column, row))) return "stairs";
     if (isWaterAt(area, x, y)) return "water";
-    if (isCliffAt(area, x, y)) return "cliff";
+    if (slopeAt(area, x, y) === "wall") return "cliff";
     const zone = area.zones.find((candidate) => isInZone(candidate, column, row));
     if (zone) return zone.ground;
     if (shapesOf(area).paths.some((distance) => distance(x, y) < 0)) return "path";

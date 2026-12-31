@@ -6,7 +6,7 @@
 
 | Map | Tên tiếng Anh | Mã | Cỡ (ô) | Mùa đẹp nhất | Điểm mốc | Bản |
 |---|---|---|---|---|---|---|
-| Nông Trại | Farm | `farm` | 80 × 60 | | Cối xay nhỏ | v1 |
+| Nông Trại | Farm | `farm` | 68 × 48 | | Cối xay nhỏ | v1 |
 | Đồi Gió | Wind Hill | `wind_hill` | 48 × 40 | | Cối xay cổ | v1 |
 | Làng Hội Gió | Windmeet Village | `village` | 64 × 48 | | Cối xay lớn | v1 |
 | Rừng Lá Đỏ | Red Forest | `red_forest` | 60 × 50 | Thu | Cây Sáo | v2 |
@@ -35,7 +35,7 @@ Từ cao xuống thấp: Núi Tuyết, Cao Nguyên Lặng, Đồi Gió, Rừng L
 
 | Dòng nước | Đường đi | Trên map đã vẽ |
 |---|---|---|
-| **Sông Lá** | Sườn tây Núi Tuyết → Rừng Lá Đỏ → phía đông Nông Trại → Bờ Biển | Sông ở cột 63 đến 69 của Nông Trại, chảy từ bắc xuống nam |
+| **Sông Lá** | Sườn tây Núi Tuyết → Rừng Lá Đỏ → phía đông Nông Trại → Bờ Biển | Sông ở cột 56 đến 62 của Nông Trại, chảy từ bắc xuống nam |
 | **Suối Cối** | Sườn nam Núi Tuyết → rìa đông Đồi Gió → thác → phía đông Làng → Bờ Biển | Suối ở cột 50 đến 54 của Làng, chảy từ bắc xuống nam |
 | **Suối Gương** | Sườn đông Núi Tuyết → thác → Hồ Gương → biển | Chưa vẽ |
 
@@ -55,13 +55,13 @@ Tốc độ 5 ô mỗi giây, một ngày 324 giây. Đoạn trong Nông Trại 
 | Tới | Một chiều | Giờ trong game | Phần của một ngày |
 |---|---|---|---|
 | Giữa Rừng Lá Đỏ (lối tắt) | 14 giây | 50 phút | 4% |
-| Quảng trường Làng | 20 giây | 1 giờ 10 | 6% |
-| Bờ Biển (lối tắt) | 21 giây | 1 giờ 10 | 6% |
+| Quảng trường Làng | 18 giây | 1 giờ | 6% |
+| Bờ Biển (lối tắt) | 18 giây | 1 giờ | 6% |
 | Cao Nguyên Lặng (qua rừng) | 27 giây | 1 giờ 30 | 8% |
-| Đỉnh Đồi Gió | 30 giây | 1 giờ 40 | 9% |
-| Hồ Gương | 33 giây | 1 giờ 50 | 10% |
-| Phố Cũ | 33 giây | 1 giờ 50 | 10% |
-| Đỉnh Núi Tuyết | 51 giây | 2 giờ 50 | 16% |
+| Đỉnh Đồi Gió | 28 giây | 1 giờ 30 | 9% |
+| Hồ Gương | 31 giây | 1 giờ 40 | 10% |
+| Phố Cũ | 31 giây | 1 giờ 40 | 10% |
+| Đỉnh Núi Tuyết | 49 giây | 2 giờ 40 | 15% |
 
 Chuyến xa nhất, cả đi và về, hết khoảng một phần ba ngày.
 
@@ -84,12 +84,13 @@ Chữ v1, v2... sau mỗi hoạt động là bản dự kiến có hoạt độn
 
 ### Nông Trại
 
-- **Vị trí:** tây nam, thấp và phẳng, bên bờ Sông Lá. Đông qua cầu gỗ tới Làng là đường chính, bắc vào Rừng Lá Đỏ và nam ra Bờ Biển là hai lối mòn.
+- **Vị trí:** tây nam, vùng đất thấp bên bờ Sông Lá. Đông qua cầu gỗ tới Làng là đường chính, bắc vào Rừng Lá Đỏ và nam ra Bờ Biển là hai lối mòn.
 - **Bối cảnh:** nhà của dòng họ giữ cối, dọn tới đây sau Đêm Gặt Bão.
 - **Địa hình, khí hậu:** khoảng đất trống giữa rừng, đất phù sa do sông bồi. Rừng che ba mặt nên gió nhẹ, mùa đông ít lạnh hơn Làng.
-- **Công trình:** nhà mái đỏ, cối xay nhỏ, khu gia cầm và gia súc ở phía bắc đường lớn. Khu trồng trọt và ao nuôi ở phía nam.
+  Đất thấp dần ra biển theo bốn tầng, nối nhau bằng dốc đất và bậc đất chặn gỗ: đồi có nhà và cối xay, thềm giữa có đường lớn và chuồng, tầng ruộng và ao, rồi vũng cát phía nam.
+- **Công trình:** nhà mái đỏ và cối xay nhỏ ghép liền nhà kho, chung một sân đá trên đồi, khu gia cầm và gia súc dưới chân đồi, phía bắc đường lớn. Khu trồng trọt và ao nuôi ở phía nam. Trên sân có chiếc xe kéo đổi đồ chở theo mùa.
   **Điểm mốc:** cối xay nhỏ cạnh nhà. Bước ra cửa là thấy cánh quay, biết hôm nay gió hướng nào, mạnh hay nhẹ.
-- **Sinh vật, tài nguyên:** anh đào, sồi, thông, sen, lau. Gà, bò, bướm. Đất trồng, nước sông.
+- **Sinh vật, tài nguyên:** anh đào, sồi, thông, vài cây lá đỏ phía bắc, sen, lau. Gà, bò, bướm. Đất trồng, nước sông.
 - **Hoạt động:** trồng trọt, trồng hạt giống lạ (v1), xem gió hôm nay, nhặt đồ gió mang tới (v2).
 - **Vai trò:** nhà. Nơi an toàn và quen thuộc nhất, và là nơi thấy rõ nhất thế giới đang hồi lại.
 - **Góc khuất:** **góc của gió**, một góc cỏ sát ruộng được chừa lại. Hạt giống lạ trồng ở đây.
@@ -99,16 +100,19 @@ Chữ v1, v2... sau mỗi hoạt động là bản dự kiến có hoạt độn
 
 - **Vị trí:** trung tâm, trên bậc đất dưới chân Đồi Gió. Tây nam về Nông Trại, tây bắc vào Rừng Lá Đỏ, bắc lên Đồi Gió, đông tới Thung Lũng Hoa, nam ra Bờ Biển. Suối Cối chảy ở phía đông.
 - **Bối cảnh:** phần lõi còn lại của Thành Hội Gió. Bốn ngọn gió gặp nhau ở đây, nên thành phố mới được dựng ở đây.
-- **Địa hình, khí hậu:** phẳng, thoáng, đủ gió bốn phía. Triền đồi có vách đá ở phía bắc chắn bớt gió lạnh, đi lên bằng bậc thang.
-- **Công trình:** quảng trường tròn lát hoa văn bốn hướng gió, cửa hàng, bốn nhà dân, bốn trụ gió, bảng tin.
+- **Địa hình, khí hậu:** thoáng, đủ gió bốn phía, thấp dần từ bắc xuống nam theo bốn tầng. Lối lên mỗi chỗ một kiểu: bậc đất chặn gỗ lên Đồi Gió, bậc đá đẽo ở bệ cối xay, dốc đất ra biển, bậc đá cũ vỡ xuống Phố Cũ:
+  triền đồi có vách đá chắn gió lạnh ở phía bắc, bệ cối xay và gò rừng phía tây, nền làng, rồi vùng thấp gồm bãi cát phía nam và lối vào Phố Cũ.
+- **Công trình:** quảng trường tròn lát hoa văn bốn hướng gió, cửa hàng, bốn nhà dân, bảng tin cạnh cửa hàng, giếng cạnh nhà người đánh cá.
+  Bốn trụ gió đứng đúng hướng gió của mình: cú ở bắc, cáo ở đông, cá chuồn ở nam, hươu ở tây. Giữa quảng trường để trống cho sạp hàng và khách sau này.
   Nhà mỗi người nằm trên con đường dẫn tới vùng của họ: thợ mộc phía Rừng Lá Đỏ, bà kể chuyện phía Đồi Gió, cô nuôi ong phía Thung Lũng Hoa, người đánh cá phía Bờ Biển.
-  **Điểm mốc:** cối xay lớn ở phía bắc quảng trường, cao khoảng 10 lần nhân vật, vẫn quay và xay bột cho cả làng.
-- **Sinh vật, tài nguyên:** hai ruộng lúa mì, luống hoa, chim én. Ít đồ nhặt, nhiều người.
+  Đàn gió đứng bên đường lên đồi, đối diện nhà bà kể chuyện. Hai nền nhà cũ phủ rêu còn lại ở tây nam và đông quảng trường.
+  **Điểm mốc:** cối xay lớn trên bệ đá riêng ở phía bắc quảng trường, tựa lưng vào vách đồi, cao khoảng 10 lần nhân vật, vẫn quay và xay bột cho cả làng.
+- **Sinh vật, tài nguyên:** hai ruộng lúa mì, mỗi ruộng chừa một góc của gió, luống hoa, chim én. Ít đồ nhặt, nhiều người.
 - **Hoạt động:** mua bán (v1), trò chuyện, tặng quà (v2), bốn lễ hội (v3).
 - **Vai trò:** trung tâm của thế giới. Mọi con đường gặp nhau ở quảng trường, nên chuyến đi nào cũng gặp dân làng.
   **Làng lớn lên theo câu chuyện:** mỗi tinh linh trở về thì trụ của nó sáng lên, và quảng trường có thêm thứ gì đó, như một sạp hàng, dây cờ, khách từ xa.
-- **Bí ẩn:** bốn trụ gió đứng lệch một phần tám vòng so với hướng thật, vì ngày xưa dùng để bắt gió chứ không phải để chào.
-- **Góc khuất:** khoảng trống đông nam bên kia suối. Dưới cỏ có mép đá lát, là đường vào Phố Cũ.
+- **Bí ẩn:** thân bốn trụ gió có vết dây hằn sâu vào đá, giống các cột gãy ở lối vào Phố Cũ, vì ngày xưa trụ dùng để buộc gió chứ không phải để chào.
+- **Góc khuất:** khoảng trống đông nam bên kia suối. Dưới cỏ có mép đá lát và ba cột gãy, là đường vào Phố Cũ.
 - Vị trí chi tiết nằm trong `src/data/areas/village.ts`.
 
 ### Đồi Gió

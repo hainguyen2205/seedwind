@@ -53,13 +53,22 @@ Muốn đổi cả game thì sửa token. Muốn vẽ thứ mới thì ghép t�
 | Bóng tròn, bóng hộp, bóng theo dáng vật | `castRoundShadow`, `castBoxShadow`, `castSilhouette` | `objects/shared/stage.ts` |
 | Cây nhỏ đung đưa theo gió | `plantSwaying` | `objects/shared/swaying.ts` |
 | Mờ đi khi che nhân vật | `fadeWhenHidingPlayer` | `objects/shared/cover.ts` |
-| Nền cỏ, đường, ruộng, sân, đá lát, quảng trường tròn, vách đá, nước | Tự có khi khai báo map | `map/ground.ts` |
+| Nền cỏ, đường, ruộng, sân, đá lát, quảng trường tròn, cát có vỏ sò, vách đá, nước | Tự có khi khai báo map | `map/ground.ts` |
+| Các tầng cao thấp, có vách và bóng đổ | Khai báo `uplands` với `level` và `rise`: `cliff` (vách cao), `ledge` (vách thấp), `terrace` (bệ đá đẽo). Nối bằng `stairs` cùng `rise` | `map/relief.ts` |
+| Lối lên giữa hai tầng | Chọn `look` trong `stairs`: `slope` (dốc đất, mặc định cho đường mòn), `log_steps` (bậc đất chặn gỗ, chỗ dốc hoặc gần nhà), `old_stone` (chỉ ở phế tích), `cut_stone` (chỉ ở công trình lớn). Đặt đúng chỗ `paths` cắt vách | `map/relief.ts`, `objects/buildings/stairs.ts` |
+| Đám cỏ cao để hoang | Khai báo `tallGrass` trong map, tự chừa chỗ quanh đồ vật | `map/plants.ts` |
+| Đồng hoa dại dày | Khai báo `flowerFields` trong map, mùa đông tự trống | `map/plants.ts` |
+| Đường đá cũ sứt mẻ lẫn cỏ | Khai báo khu có `ground: "old_paving"` | `map/shaders.ts` |
+| Thác nước | Khai báo `waterfalls` ở chỗ suối cắt mép `uplands`, mùa đông tự đóng băng | `map/waterfall.ts` |
+| Dây cờ | Khai báo `buntings`, nối từ cột đèn này sang cột đèn kia | `objects/decor/bunting.ts` |
+| Phế tích | Ghép `ruin_wall`, `ruin_side`, `ruin_stub`, `broken_pillar`, `fallen_pillar` trong `props` | `objects/decor/ruin.ts` |
+| Lá trôi theo dòng nước | `carriesLeaves: true` ở `streams` | `map/stream.ts` |
 | Vật quay hoặc lay theo gió | `createGustMeter` | `objects/shared/wind.ts` |
 
 ## Thêm một map
 
 Tạo một file trong `src/data/areas/`, khai báo đường, sông, vùng đất, cây và đồ vật. Nền, bóng, màu theo mùa tự lấy từ bộ chung, không viết code vẽ.
-Map cần loại đất mới (cát, bùn) thì thêm màu vào `tokens/ground.ts` và một hàm vào `map/shaders.ts`.
+Map cần loại đất mới (như bùn) thì thêm màu vào `tokens/ground.ts` và một hàm vào `map/shaders.ts`.
 
 ## Thêm một vật thể
 

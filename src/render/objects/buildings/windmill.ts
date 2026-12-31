@@ -1,16 +1,18 @@
 import { Graphics } from "pixi.js";
 import type { Texture } from "pixi.js";
-import type { Season } from "../../../core/types";
+import { toBox } from "../../../core/grid";
+import type { Season, TileRect } from "../../../core/types";
 import { paintTexture } from "../../art/pixels";
 import type { PixelPainter } from "../../art/pixels";
 import { grain, hash } from "../../art/random";
 import { OBJECT_SHADE } from "../../tokens/light";
-import { BRASS, CLOTH, GLASS, IRON, ROOF_COLORS, STONE, WALL, WOOD } from "../../tokens/materials";
+import { AGED_CLOTH, AGED_WOOD, BRASS, CLOTH, GLASS, IRON, ROOF_COLORS, STONE, WALL, WOOD } from "../../tokens/materials";
 import type { RoofShades } from "../../tokens/materials";
 import { SAILS } from "../../tokens/motion";
 import { fadeWhenHidingPlayer } from "../shared/cover";
 import { shingleColor } from "../shared/masonry";
-import type { PropBuilder } from "../shared/prop";
+import type { Stage } from "../shared/stage";
+import { STOREHOUSE_WALL_LEFT, storehouseTexture } from "./mill-storehouse";
 
 const UNIT_SIZE = 1.5;
 const TOWER_SIZE = { width: 72, height: 112 };
@@ -20,47 +22,63 @@ const STONE_BASE = { top: 88, bottom: 105, half: 23 };
 const BALCONY = { y: 68, half: 27, curve: 7 };
 const CAP = { top: 6, bottom: 34, half: 20, curve: 5 };
 
+const STOREHOUSE_SETBACK = 4;
+
 const SAIL_REACH = 40;
 const SAILS_SIZE = SAIL_REACH * 2 + 4;
 
 const SAILS_HEIGHT = TOWER_SIZE.height - 32;
 
-export const windmill: PropBuilder = (stage) => {
+export function addWindmill(stage: Stage, plot: TileRect): Record<string, never> {
+    const { x, y, width, height } = toBox(plot);
+    const baseY = y + height;
+    addStorehouse(stage, x, baseY);
+    addTower(stage, x + width - STONE_BASE.half * UNIT_SIZE, baseY);
+    return {};
+}
+
+function addStorehouse(stage: Stage, wallLeft: number, baseY: number): void {
+    const texture = stage.withSnow(storehouseTexture(stage.season), 2);
+    const x = wallLeft - STOREHOUSE_WALL_LEFT + texture.width / 2;
+    stage.castBoxShadow(wallLeft - 1, baseY - 8, texture.width - STOREHOUSE_WALL_LEFT, 10);
+    const storehouse = stage.place(texture, x, baseY - STOREHOUSE_SETBACK, 1);
+    fadeWhenHidingPlayer(stage, { sprites: [storehouse], x, baseY, width: texture.width, height: texture.height });
+}
+
+function addTower(stage: Stage, x: number, baseY: number): void {
     const towerTexture = stage.withSnow(paintTower(stage.season), 2);
     const sailsTexture = paintSails();
-    return ({ x, y: baseY }) => {
-        stage.castSilhouette(towerTexture, x, baseY - 5);
-        const sailsShadow = stage.castSilhouette(sailsTexture, x, baseY - 5, SAILS_HEIGHT * UNIT_SIZE);
-        stage.castRoundShadow(x + 3, baseY - 6, 40, 12);
-        const tower = stage.place(towerTexture, x, baseY, 1);
+    stage.castSilhouette(towerTexture, x, baseY - 5);
+    const sailsShadow = stage.castSilhouette(sailsTexture, x, baseY - 5, SAILS_HEIGHT * UNIT_SIZE);
+    stage.castRoundShadow(x + 3, baseY - 6, 40, 12);
+    const tower = stage.place(towerTexture, x, baseY, 1);
 
-        const sailsShade = stage.place(sailsTexture, x + 6, baseY);
-        const towerShape = new Graphics()
-            .poly([-17, -78, 17, -78, 20, -20, -20, -20])
-            .fill();
-        towerShape.scale.set(UNIT_SIZE);
-        towerShape.position.set(x, baseY);
-        stage.objects.addChild(towerShape);
-        sailsShade.anchor.set(0.5);
-        sailsShade.y = baseY - (SAILS_HEIGHT - 6) * UNIT_SIZE;
-        sailsShade.zIndex = baseY + 0.1;
-        sailsShade.tint = OBJECT_SHADE.color;
-        sailsShade.alpha = OBJECT_SHADE.alpha;
-        sailsShade.mask = towerShape;
+    const sailsShade = stage.place(sailsTexture, x + 6, baseY);
+    const towerShape = new Graphics()
+        .poly([-17, -78, 17, -78, 20, -20, -20, -20])
+        .fill();
+    towerShape.scale.set(UNIT_SIZE);
+    towerShape.position.set(x, baseY);
+    stage.objects.addChild(towerShape);
+    sailsShade.anchor.set(0.5);
+    sailsShade.y = baseY - (SAILS_HEIGHT - 6) * UNIT_SIZE;
+    sailsShade.zIndex = baseY + 0.1;
+    sailsShade.tint = OBJECT_SHADE.color;
+    sailsShade.alpha = OBJECT_SHADE.alpha;
+    sailsShade.mask = towerShape;
 
-        const sails = stage.place(sailsTexture, x, baseY);
-        sails.anchor.set(0.5);
-        sails.y = baseY - SAILS_HEIGHT * UNIT_SIZE;
-        sails.zIndex = baseY + 0.2;
-        stage.animate(({ seconds }) => {
-            const windTurn = seconds * SAILS.speed + Math.sin(seconds * SAILS.driftSpeed) * SAILS.drift;
-            sails.rotation = windTurn;
-            sailsShade.rotation = windTurn;
-            sailsShadow.rotation = windTurn;
-        });
-        fadeWhenHidingPlayer(stage, { sprites: [tower, sails], x, baseY, width: towerTexture.width, height: towerTexture.height });
-    };
-};
+    const sails = stage.place(sailsTexture, x, baseY);
+    sails.anchor.set(0.5);
+    sails.y = baseY - SAILS_HEIGHT * UNIT_SIZE;
+    sails.zIndex = baseY + 0.2;
+    stage.animate(({ seconds }) => {
+        const windTurn = seconds * SAILS.speed + Math.sin(seconds * SAILS.driftSpeed) * SAILS.drift;
+        sails.rotation = windTurn;
+        sailsShade.rotation = windTurn;
+        sailsShadow.rotation = windTurn;
+    });
+    fadeWhenHidingPlayer(stage, { sprites: [tower, sails], x, baseY, width: towerTexture.width, height: towerTexture.height });
+}
 
 function paintTower(season: Season): Texture {
     return paintTexture(TOWER_SIZE.width, TOWER_SIZE.height, (painter) => {
@@ -227,7 +245,7 @@ function paintSails(): Texture {
             const across = pixelY - center;
             if (Math.abs(along) > reach && Math.abs(across) > reach) return null;
             return (
-                sailColor(along, across) ?? sailColor(across, -along) ?? sailColor(-along, -across) ?? sailColor(-across, along)
+                sailColor(along, across, AGED_WOOD, AGED_CLOTH) ?? sailColor(across, -along) ?? sailColor(-along, -across) ?? sailColor(-across, along)
             );
         });
         painter.disc(center, center, 4.8, 4.8, WOOD.outline);
@@ -236,18 +254,18 @@ function paintSails(): Texture {
     }, UNIT_SIZE);
 }
 
-function sailColor(along: number, across: number): string | null {
+function sailColor(along: number, across: number, wood = WOOD, cloth = CLOTH): string | null {
     const line = 0.6;
     if (along < 0 || along > SAIL_REACH + line) return null;
-    if (Math.abs(across) <= 1) return along < SAIL_REACH ? WOOD.base : WOOD.outline;
+    if (Math.abs(across) <= 1) return along < SAIL_REACH ? wood.base : wood.outline;
     const isOnCloth = along > 10 && along < SAIL_REACH && across > 0 && across < 10;
     if (!isOnCloth) {
         const isOutline = Math.abs(across) <= 1 + line || (along > 10 - line && across > 0 && across < 10 + line);
-        return isOutline ? WOOD.outline : null;
+        return isOutline ? wood.outline : null;
     }
     const rung = (along - 10) % 6;
     const isFrame = across > 9.2 || along < 10.9 || along > SAIL_REACH - 0.9 || rung < 0.7 || Math.abs(across - 5) < 0.35;
-    if (isFrame) return WOOD.light;
-    if (across < 2.6) return CLOTH.dark;
-    return rung > 4.8 ? CLOTH.fold : CLOTH.light;
+    if (isFrame) return wood.light;
+    if (across < 2.6) return cloth.dark;
+    return rung > 4.8 ? cloth.fold : cloth.light;
 }

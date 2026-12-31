@@ -39,7 +39,7 @@ export interface SeasonDef {
     isSnowy: boolean;
 }
 
-export type ZoneGround = "soil" | "stone" | "plaza" | "yard" | "pasture";
+export type ZoneGround = "soil" | "stone" | "plaza" | "yard" | "pasture" | "sand" | "old_paving";
 export type TileKind = "grass" | "path" | "water" | "bridge" | "cliff" | "stairs" | ZoneGround;
 export type CropKind =
     | "sprout"
@@ -66,6 +66,7 @@ export type BuildingKind =
     | "farmhouse"
     | "coop"
     | "barn"
+    | "windmill"
     | "great_windmill"
     | "shop"
     | "carpenter_house"
@@ -90,17 +91,19 @@ export type PropKind =
     | "cherry_tree"
     | "oak_tree"
     | "pine_tree"
+    | "maple_tree"
     | "bush"
     | "rock"
     | "stump"
     | "mailbox"
     | "barrel"
+    | "cart"
+    | "crates"
     | "sign"
     | "scarecrow"
     | "hay"
     | "cow"
     | "chicken"
-    | "windmill"
     | "pinwheel"
     | "lamp_post"
     | "flower_bed"
@@ -109,7 +112,15 @@ export type PropKind =
     | "fox_pillar"
     | "fish_pillar"
     | "deer_pillar"
-    | "owl_pillar";
+    | "owl_pillar"
+    | "strange_seed"
+    | "ruin_wall"
+    | "ruin_stub"
+    | "ruin_side"
+    | "broken_pillar"
+    | "fallen_pillar"
+    | "wind_harp"
+    | "stuck_kite";
 
 export interface PropDef extends TilePoint {
     kind: PropKind;
@@ -118,6 +129,34 @@ export interface PropDef extends TilePoint {
 export interface CurveDef {
     width: number;
     points: [column: number, row: number][];
+}
+
+export interface StreamDef extends CurveDef {
+    carriesLeaves: boolean;
+}
+
+export type RiseKind = "cliff" | "terrace" | "ledge";
+
+export interface UplandDef extends TileRect {
+    rise: RiseKind;
+    level: number;
+}
+
+export type StairsLook = "slope" | "log_steps" | "old_stone" | "cut_stone";
+
+export interface StairsDef extends TileRect {
+    rise: RiseKind;
+    look: StairsLook;
+}
+
+export interface WaterfallDef extends TilePoint {
+    rise: RiseKind;
+    columns: number;
+}
+
+export interface BuntingDef {
+    from: TilePoint;
+    to: TilePoint;
 }
 
 export interface FenceDef extends TileRect {
@@ -141,10 +180,11 @@ export interface AreaDef {
     start: TilePoint;
     exits: ExitDef[];
     paths: CurveDef[];
-    streams: CurveDef[];
+    streams: StreamDef[];
+    waterfalls: WaterfallDef[];
     bridges: TileRect[];
-    uplands: TileRect[];
-    stairs: TileRect[];
+    uplands: UplandDef[];
+    stairs: StairsDef[];
     zones: ZoneDef[];
     fences: FenceDef[];
     ponds: PondDef[];
@@ -152,5 +192,8 @@ export interface AreaDef {
     buildings: BuildingDef[];
     props: PropDef[];
     crops: CropRow[];
+    buntings: BuntingDef[];
+    tallGrass: TileRect[];
+    flowerFields: TileRect[];
     butterflies: TilePoint[];
 }

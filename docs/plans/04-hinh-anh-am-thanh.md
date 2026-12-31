@@ -71,7 +71,7 @@ Nhân vật rộng 1 ô, cao khoảng 1,5 ô kể cả mũ. Mọi thứ khác t�
 | Cửa chuồng lớn | 1,8 |
 | Giếng | 1,9 |
 | Trụ gió | 2,4 |
-| Cây anh đào, sồi, thông | 3,2 đến 4,2 |
+| Cây anh đào, lá đỏ, sồi, thông | 3,2 đến 4,2 |
 | Chuồng gà | Khoảng 3 |
 | Chuồng lớn | Khoảng 5 |
 | Nhà ở nông trại | Khoảng 5,8 |

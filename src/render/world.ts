@@ -3,6 +3,7 @@ import { TILE_SIZE, tileKindAt } from "../core/grid";
 import type { AreaDef, Environment, GameEvent, GameState, PlayerState, Season } from "../core/types";
 import { SEASONS } from "../data/seasons";
 import { GROUND_COLORS } from "./tokens/ground";
+import { SEASON_FADE_SECONDS } from "./tokens/motion";
 import { createCamera } from "./camera";
 import { createPlayerView } from "./characters/player";
 import { createEffects } from "./effects";
@@ -12,7 +13,6 @@ import { createWeather } from "./weather/weather";
 
 const WORLD_SCALE = 3;
 const SECONDS_BETWEEN_SMOKE = 0.35;
-const SEASON_FADE_SECONDS = 0.7;
 
 export function createWorld(area: AreaDef, state: GameState) {
     const container = new Container();
